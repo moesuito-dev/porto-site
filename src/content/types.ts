@@ -16,13 +16,45 @@ export interface Titled {
   text: string
 }
 
+export interface BenchText {
+  title: string
+  intro: string
+  preview: string
+  how: string
+  noData: string
+  filterRt: [string, string, string]
+  filterDays: [string, string, string]
+  tiles: { testers: string; tests: string; hours: string; fps: string; ms: string; crashFree: string }
+  world: { title: string; sub: string; median: string; range: string; worst: string; best: string; histNote: string }
+  rt: { title: string; sub: string; none: string; head: [string, string, string, string] }
+  gpu: { title: string; sub: string }
+  cpu: { title: string }
+  daily: { title: string; sub: string }
+  upscaler: { title: string; sub: string }
+  ram: { title: string; sub: string }
+  crashes: { title: string; sub: string; total: string; perHour: string; free: string }
+  ladder: { title: string; sub: string; steps: [string, string, string, string, string, string] }
+  memory: { title: string; sub: string; vram: string; ram: string; vramOut: string; ramFull: string }
+  picture: { title: string; sub: string; steps: [string, string, string, string, string] }
+  features: { title: string; sub: string; head: [string, string, string, string]; items: [string, string, string, string, string, string, string, string, string, string, string] }
+  latest: { title: string; head: [string, string, string, string, string, string] }
+  vendors: { title: string; sub: string; gpuTitle: string; cpuTitle: string; drag: string; best: string; median: string; lead: string; caveat: string; ariaGpu: string; ariaCpu: string }
+  soon: { title: string; intro: string; items: string[]; steps: string[]; stepsTitle: string }
+  tests: string
+}
+
+type ReportKey = 'title' | 'intro' | 'privacy' | 'pcTitle' | 'pcSub' | 'gpu' | 'pick' | 'other' | 'gpuOther' | 'cpu' | 'cpuHint' | 'ram' | 'os' | 'settingsTitle' | 'settingsSub' | 'upscaler' | 'none' | 'fg' | 'off' | 'on' | 'rt' | 'res' | 'logTitle' | 'logSub' | 'logGame' | 'logWhere' | 'logCsv' | 'logBad' | 'logWait' | 'low' | 'samples' | 'manualTitle' | 'manualHint' | 'avg' | 'min' | 'max' | 'minutes' | 'stepTitle' | 'stepSub' | 'crashes' | 'memTitle' | 'memSub' | 'vramUsed' | 'ramUsed' | 'vramOut' | 'ramFull' | 'picTitle' | 'picSub' | 'yes' | 'partly' | 'no' | 'extraTitle' | 'link' | 'linkHint' | 'linkBad' | 'notes' | 'nick' | 'nickHint' | 'agree' | 'sendTitle' | 'missing' | 'preview' | 'sendGithub' | 'download' | 'copy' | 'sentGithub' | 'sentDownload' | 'sentCopy' | 'after' | 'issueIntro'
+export type ReportText = Record<ReportKey, string> & { steps: string[]; picSteps: string[]; features: string[] }
+
 export interface Content {
+  report: ReportText
+  bench: BenchText
   meta: {
     htmlTitle: string
     description: string
     updated: string
     lastMerge: string
-    tabs: { simple: { label: string; hint: string }; advanced: { label: string; hint: string } }
+    tabs: { simple: { label: string; hint: string }; advanced: { label: string; hint: string }; bench: { label: string; hint: string }; report: { label: string; hint: string } }
     language: string
     skip: string
     discord: string
