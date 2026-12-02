@@ -39,11 +39,12 @@ export interface BenchText {
   features: { title: string; sub: string; head: [string, string, string, string]; items: [string, string, string, string, string, string, string, string, string, string, string] }
   latest: { title: string; head: [string, string, string, string, string, string] }
   vendors: { title: string; sub: string; gpuTitle: string; cpuTitle: string; drag: string; best: string; median: string; lead: string; caveat: string; ariaGpu: string; ariaCpu: string }
+  engine: { filter: [string, string, string]; title: string; sub: string; empty: string; head: [string, string, string, string]; baseTitle: string; baseText: string; waiting: string; victory: string; porto: string }
   soon: { title: string; intro: string; items: string[]; steps: string[]; stepsTitle: string }
   tests: string
 }
 
-type ReportKey = 'title' | 'intro' | 'privacy' | 'pcTitle' | 'pcSub' | 'gpu' | 'pick' | 'other' | 'gpuOther' | 'cpu' | 'cpuHint' | 'ram' | 'os' | 'settingsTitle' | 'settingsSub' | 'upscaler' | 'none' | 'fg' | 'off' | 'on' | 'rt' | 'res' | 'logTitle' | 'logSub' | 'logGame' | 'logWhere' | 'logCsv' | 'logBad' | 'logWait' | 'low' | 'samples' | 'manualTitle' | 'manualHint' | 'avg' | 'min' | 'max' | 'minutes' | 'stepTitle' | 'stepSub' | 'crashes' | 'memTitle' | 'memSub' | 'vramUsed' | 'ramUsed' | 'vramOut' | 'ramFull' | 'picTitle' | 'picSub' | 'yes' | 'partly' | 'no' | 'extraTitle' | 'link' | 'linkHint' | 'linkBad' | 'notes' | 'nick' | 'nickHint' | 'agree' | 'sendTitle' | 'missing' | 'preview' | 'sendGithub' | 'download' | 'copy' | 'sentGithub' | 'sentDownload' | 'sentCopy' | 'after' | 'issueIntro'
+type ReportKey = 'title' | 'intro' | 'privacy' | 'pcTitle' | 'pcSub' | 'gpu' | 'pick' | 'other' | 'gpuOther' | 'cpu' | 'cpuHint' | 'ram' | 'os' | 'settingsTitle' | 'settingsSub' | 'upscaler' | 'none' | 'fg' | 'off' | 'on' | 'rt' | 'res' | 'logTitle' | 'logSub' | 'logGame' | 'logWhere' | 'logCsv' | 'logBad' | 'logWait' | 'low' | 'samples' | 'manualTitle' | 'manualHint' | 'avg' | 'min' | 'max' | 'minutes' | 'stepTitle' | 'stepSub' | 'crashes' | 'memTitle' | 'memSub' | 'vramUsed' | 'ramUsed' | 'vramOut' | 'ramFull' | 'picTitle' | 'picSub' | 'yes' | 'partly' | 'no' | 'extraTitle' | 'link' | 'linkHint' | 'linkBad' | 'notes' | 'nick' | 'nickHint' | 'agree' | 'sendTitle' | 'missing' | 'preview' | 'sendGithub' | 'download' | 'copy' | 'sentGithub' | 'sentDownload' | 'sentCopy' | 'after' | 'issueIntro' | 'engineTitle' | 'engineSub' | 'engineVictory' | 'enginePorto'
 export type ReportText = Record<ReportKey, string> & { steps: string[]; picSteps: string[]; features: string[] }
 
 export interface Content {

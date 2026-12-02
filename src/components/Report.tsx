@@ -115,7 +115,7 @@ const PIC = [0, 0.25, 0.5, 0.75, 1]
 export function Report({ c }: { c: Content }) {
   const t = c.report
   const [f, setF] = useState({
-    gpu: '', gpuOther: '', cpu: '', ram: 0, os: 'Windows', up: '', fg: '', rt: '', res: '', console: '',
+    gpu: '', gpuOther: '', cpu: '', ram: 0, os: 'Windows', up: '', fg: '', rt: '', res: '', console: '', engine: '' as '' | 'victory' | 'porto',
     step: null as number | null, crashes: 0, vramUsed: '', ramUsed: '', vramOut: false, ramFull: false,
     picture: null as number | null, features: {} as Record<string, number>, evidence: '', notes: '', nick: '', agree: false,
     mFps: '', mMin: '', mMax: '', mMinutes: '',
@@ -154,6 +154,7 @@ export function Report({ c }: { c: Content }) {
   if (!gpu) missing.push(t.gpu)
   if (!f.cpu.trim()) missing.push(t.cpu)
   if (!f.ram) missing.push(t.ram)
+  if (!f.engine) missing.push(t.engineTitle)
   if (!f.up) missing.push(t.upscaler)
   if (!f.rt) missing.push(t.rt)
   if (!perf && !manual) missing.push(t.logTitle)
@@ -166,6 +167,7 @@ export function Report({ c }: { c: Content }) {
     return {
       v: 1,
       date: new Date().toISOString().slice(0, 19),
+      engine: f.engine || undefined,
       gpu, cpu: f.cpu.trim(), ram: f.ram, os: f.os, up: f.up, fg: f.fg || 'Desligada', rt: f.rt, res: f.res, console: f.console || undefined,
       fps: base.fps, ms: base.ms, low: base.low, min: base.min, max: base.max, minutes: base.minutes, samples: base.n,
       crashes: f.crashes, crash: f.crashes > 0, errors: base.errors, source: perf ? 'log' : 'manual',
@@ -181,7 +183,7 @@ export function Report({ c }: { c: Content }) {
   const json = JSON.stringify(payload, null, 1)
   const slim = JSON.stringify({ ...payload, series: undefined, hist: undefined })
   const body = `${t.issueIntro}\n\n\`\`\`json\n${json.length < 5000 ? json : slim}\n\`\`\``
-  const issueUrl = `https://github.com/moesuito-dev/porto-site/issues/new?labels=${encodeURIComponent('teste')}&title=${encodeURIComponent(`Teste: ${gpu || '?'} / ${f.up || '?'} / ${payload.fps} fps`)}&body=${encodeURIComponent(body)}`
+  const issueUrl = `https://github.com/moesuito-dev/porto-site/issues/new?labels=${encodeURIComponent('teste')}&title=${encodeURIComponent(`Teste (${f.engine || '?'}): ${gpu || '?'} / ${f.up || '?'} / ${payload.fps} fps`)}&body=${encodeURIComponent(body)}`
   const ready = missing.length === 0
 
   const download = () => {
@@ -221,6 +223,7 @@ export function Report({ c }: { c: Content }) {
         </Step>
 
         <Step n={2} title={t.settingsTitle} sub={t.settingsSub}>
+          <Field label={t.engineTitle} hint={t.engineSub}><Chips label={t.engineTitle} value={f.engine || null} onChange={(v) => set('engine', v)} items={[['victory', t.engineVictory], ['porto', t.enginePorto]]} /></Field>
           <Field label={t.upscaler}><Chips label={t.upscaler} value={f.up || null} onChange={(v) => set('up', v)} items={UPS.map((u) => [u, u === 'Nenhum' ? t.none : u])} /></Field>
           <Field label={t.fg}><Chips label={t.fg} value={f.fg || null} onChange={(v) => set('fg', v)} items={[['Desligada', t.off], ['Ligada', t.on]]} /></Field>
           <Field label={t.rt}><Chips label={t.rt} value={f.rt || null} onChange={(v) => set('rt', v)} items={[['Desligado', t.off], ['Ligado', t.on]]} /></Field>

@@ -44,6 +44,8 @@ export const en: Content = {
     sentCopy: 'Copied. Paste it in the Discord tests channel.',
     after: 'The test shows up in the Tests tab after a maintainer checks it. Nothing is published right away.',
     issueIntro: 'Test sent from the site form. The data is below; a maintainer checks it before publishing.',
+    engineTitle: 'Base tested', engineSub: 'Which version of the project you ran. Older Victory tests count too: they are the comparison.',
+    engineVictory: 'Victory (baseline)', enginePorto: 'Porto',
   },
   bench: {
     title: 'Tests on PCs',
@@ -68,6 +70,18 @@ export const en: Content = {
     features: { title: 'What works', sub: 'Each part of the picture, compared with the Series X.', head: ['Part', 'Yes', 'Partly', 'No'], items: ['Lighting', 'Shadows', 'Textures at full detail', 'Characters and faces', 'Trees and grass', 'Water', 'Sky, clouds and weather', 'Reflections', 'Ray tracing', 'Vehicles', 'HUD, map and phone'] },
     latest: { title: 'Latest tests', head: ['Date', 'Card', 'Processor', 'Upscaler', 'FPS', 'RT'] },
     vendors: { title: 'NVIDIA x AMD x Intel', sub: 'Median FPS by maker and, behind them, each maker\'s best models. Drag to rotate. The top three models are in gold.', gpuTitle: 'Graphics cards: NVIDIA x AMD x Intel Arc', cpuTitle: 'Processors: Intel x AMD', drag: 'Drag to rotate', best: 'top performer', median: 'median', lead: '{a} leads: {p}% more FPS than {b}.', caveat: 'Every PC and every setting is different. Compare with care: hover a bar to see how many tests it has.', ariaGpu: '3D chart of FPS by graphics card maker', ariaCpu: '3D chart of FPS by processor maker' },
+    engine: {
+      filter: ['Victory and Porto', 'Victory (baseline)', 'Porto'],
+      title: 'Victory (baseline) x Porto',
+      sub: 'Victory emulates the console and is the starting point. Porto replaces that emulation with a native PC backend. Each card shows the median FPS on both, to see how much Porto changes.',
+      empty: 'No card has tests on both yet.',
+      head: ['Card', 'Victory (baseline)', 'Porto', 'Difference'],
+      baseTitle: 'Victory baseline data',
+      baseText: 'moesuito has already run Victory tests on his PC. Those numbers go in here as the **baseline**, and Porto tests will be compared against them, on the same PC with the same settings. Until then the Porto column stays empty.',
+      waiting: 'waiting for Porto tests',
+      victory: 'Victory',
+      porto: 'Porto',
+    },
     soon: {
       title: 'What will be tested',
       intro: 'This tab is a **proposal**. What shows up in it already works; what is missing is real tests. When they arrive, the sample numbers go away and the real ones take their place.',

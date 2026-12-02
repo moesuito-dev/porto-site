@@ -41,6 +41,7 @@ interface Row {
   up: string
   fg: string
   rt: string
+  engine?: 'victory' | 'porto'
   fps: number
   ms: number
   low: number
@@ -165,7 +166,18 @@ export function Bench({ c }: { c: Content }) {
     const last = Math.max(...rows.map((r) => new Date(r.date + 'Z').getTime()))
     return days ? rows.filter((r) => new Date(r.date + 'Z').getTime() >= last - days * 864e5) : rows
   }, [days])
-  const a = useMemo(() => all.filter((r) => rt === 'all' || (rt === 'off' ? r.rt === 'Desligado' : r.rt === 'Ligado')), [all, rt])
+  const [eng, setEng] = useState<'all' | 'victory' | 'porto'>('all')
+  const a = useMemo(
+    () => all.filter((r) => (rt === 'all' || (rt === 'off' ? r.rt === 'Desligado' : r.rt === 'Ligado')) && (eng === 'all' || (r.engine ?? 'victory') === eng)),
+    [all, rt, eng],
+  )
+  // same card on the baseline (Victory) and on Porto
+  const vsRows = groupBy(all.filter((r) => rt === 'all' || (rt === 'off' ? r.rt === 'Desligado' : r.rt === 'Ligado')), (r) => r.gpu).map(([k, v]) => {
+    const vic = v.filter((r) => (r.engine ?? 'victory') === 'victory')
+    const por = v.filter((r) => r.engine === 'porto')
+    return { k, vic: vic.length ? median(vic.map((r) => r.fps)) : null, nv: vic.length, por: por.length ? median(por.map((r) => r.fps)) : null, np: por.length }
+  }).filter((r) => r.nv + r.np > 0).sort((x, y) => (y.vic ?? 0) - (x.vic ?? 0))
+  const portoTests = all.filter((r) => r.engine === 'porto').length
 
   const fps = a.map((r) => r.fps)
   const hours = a.reduce((s, r) => s + r.minutes, 0) / 60
@@ -219,6 +231,7 @@ export function Bench({ c }: { c: Content }) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Seg value={rt} onChange={setRt} items={[['all', t.filterRt[0]], ['off', t.filterRt[1]], ['on', t.filterRt[2]]]} />
             <Seg value={days} onChange={setDays} items={[[7, t.filterDays[0]], [30, t.filterDays[1]], [0, t.filterDays[2]]]} />
+            <Seg value={eng} onChange={setEng} items={[['all', t.engine.filter[0]], ['victory', t.engine.filter[1]], ['porto', t.engine.filter[2]]]} />
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
             <Tile label={t.tiles.testers} value={new Set(a.map((r) => r.t)).size} />
@@ -250,6 +263,36 @@ export function Bench({ c }: { c: Content }) {
                 </li>
               ))}
             </ol>
+          </Card>
+        </div>
+      </Section>
+
+      <Section title={t.engine.title} intro={t.engine.sub}>
+        <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+          <Card className="overflow-x-auto p-0 sm:p-0">
+            {vsRows.length ? (
+              <table className="w-full min-w-[32rem] text-left text-sm">
+                <thead><tr className="border-b border-line text-xs uppercase tracking-wide text-muted">{t.engine.head.map((h) => <th key={h} className="px-5 py-3 font-medium">{h}</th>)}</tr></thead>
+                <tbody>
+                  {vsRows.slice(0, 12).map((r) => {
+                    const d = r.vic != null && r.por != null ? r.por - r.vic : null
+                    return (
+                      <tr key={r.k} className="border-b border-line-soft last:border-0">
+                        <td className="px-5 py-3 text-ink">{r.k}</td>
+                        <td className="num px-5 py-3 text-ink-2">{r.vic != null ? <>{f1(r.vic)} FPS <small className="text-muted">({r.nv})</small></> : '—'}</td>
+                        <td className="num px-5 py-3 text-ink-2">{r.por != null ? <>{f1(r.por)} FPS <small className="text-muted">({r.np})</small></> : <span className="text-xs text-amber-200/80">{t.engine.waiting}</span>}</td>
+                        <td className={`num px-5 py-3 font-medium ${d == null ? 'text-muted' : d >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{d == null ? '—' : `${d >= 0 ? '+' : ''}${f1(d)}`}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            ) : <p className="p-5 text-sm text-muted">{t.engine.empty}</p>}
+          </Card>
+          <Card>
+            <h3 className="mb-3 text-sm font-semibold text-ink">{t.engine.baseTitle}</h3>
+            <p className="text-sm leading-relaxed text-ink-2"><Inline text={t.engine.baseText} /></p>
+            <p className="num mt-4 text-xs text-muted">{t.engine.victory}: {all.filter((r) => (r.engine ?? 'victory') === 'victory').length} · {t.engine.porto}: {portoTests}</p>
           </Card>
         </div>
       </Section>

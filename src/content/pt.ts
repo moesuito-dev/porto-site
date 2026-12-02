@@ -45,6 +45,8 @@ export const pt: Content = {
     sentCopy: 'Copiado. Cole no canal de testes do Discord.',
     after: 'O teste aparece na aba Testes depois que um mantenedor confere. Nada é publicado na hora.',
     issueIntro: 'Teste enviado pelo formulário do site. Os dados estão abaixo; um mantenedor confere antes de publicar.',
+    engineTitle: 'Base testada', engineSub: 'Qual versão do projeto você rodou. Testes antigos do Victory também valem: servem de comparação.',
+    engineVictory: 'Victory (base)', enginePorto: 'Porto',
   },
   bench: {
     title: 'Testes em PCs',
@@ -69,6 +71,18 @@ export const pt: Content = {
     features: { title: 'O que funciona', sub: 'Cada parte da imagem, comparada com o Series X.', head: ['Parte', 'Sim', 'Em parte', 'Não'], items: ['Iluminação', 'Sombras', 'Texturas em detalhe total', 'Personagens e rostos', 'Árvores e grama', 'Água', 'Céu, nuvens e clima', 'Reflexos', 'Ray tracing', 'Veículos', 'HUD, mapa e celular'] },
     latest: { title: 'Últimos testes', head: ['Data', 'Placa', 'Processador', 'Upscaler', 'FPS', 'RT'] },
     vendors: { title: 'NVIDIA x AMD x Intel', sub: 'Mediana de FPS por fabricante e, atrás, os melhores modelos de cada um. Arraste para girar. Os três melhores modelos ficam em dourado.', gpuTitle: 'Placas de vídeo: NVIDIA x AMD x Intel Arc', cpuTitle: 'Processadores: Intel x AMD', drag: 'Arraste para girar', best: 'melhor desempenho', median: 'mediana', lead: '{a} lidera: {p}% mais FPS que {b}.', caveat: 'Cada PC e cada ajuste é diferente. Compare com cuidado: o número de testes aparece ao passar o mouse.', ariaGpu: 'Gráfico 3D de FPS por fabricante de placa de vídeo', ariaCpu: 'Gráfico 3D de FPS por fabricante de processador' },
+    engine: {
+      filter: ['Victory e Porto', 'Victory (base)', 'Porto'],
+      title: 'Victory (base) x Porto',
+      sub: 'O Victory emula o console e é o ponto de partida. O Porto troca essa emulação por um backend nativo de PC. Cada placa aparece com a mediana de FPS nos dois, para ver quanto o Porto muda.',
+      empty: 'Sem placa com testes nos dois ainda.',
+      head: ['Placa', 'Victory (base)', 'Porto', 'Diferença'],
+      baseTitle: 'Dados da base Victory',
+      baseText: 'O moesuito já rodou testes do Victory no PC dele. Esses números entram aqui como **linha de base**, e os testes do Porto serão comparados com eles, no mesmo PC e com os mesmos ajustes. Enquanto isso, a coluna do Porto fica vazia.',
+      waiting: 'aguardando testes do Porto',
+      victory: 'Victory',
+      porto: 'Porto',
+    },
     soon: {
       title: 'O que vai ser testado',
       intro: 'Esta aba é uma **proposta**. O que aparece nela já funciona; o que falta é receber testes de verdade. Quando eles chegarem, os números de exemplo saem e entram os reais.',

@@ -34,6 +34,20 @@ npm run preview    # serves dist/ at http://localhost:4173/porto-site/
 
 After a change, commit and push to `main`; the workflow in `.github/workflows/pages.yml` publishes the page.
 
+## Test data (Tests tab)
+
+The Tests tab reads `src/content/bench.json`. **Everything in it today is sample data** (the page says so); replace it with real tests, then set `"preview": false`.
+
+Each row has `engine: "victory"` (the baseline: the console emulation) or `engine: "porto"` (the native backend), so the page can show both side by side on the same card.
+
+To bring in tests that were already run on Victory, no typing needed:
+
+```bash
+node scripts/bench-import.mjs <logs-folder> --gpu "RTX 4090" --cpu "Ryzen 7 7800X3D" --ram 32 --engine victory > rows.json
+```
+
+It reads the game's own logs (`%LOCALAPPDATA%\victory\logs`), keeps only numbers and settings, and prints rows to paste into `sessions`. Paths and file names are not copied. The same form on the **Send a test** tab does this one test at a time.
+
 ## What never goes in
 
 Nothing that helps anyone obtain the game (links, release names, folders), no personal data or machine paths, no code or strings from the executable, nothing under NDA, no names taken from the executable. Numbers come from the `porto` repository (`PLAN.md`, `docs/STATUS.md`) with their evidence level (measured, estimate, target); an unvalidated result does not go in as a result.
