@@ -1,7 +1,8 @@
 import type { Content } from './types'
 
 // Rules for what goes in here (as on the VIctory PRD): nothing that helps anyone obtain the game,
-// no people, no machine paths, nothing under NDA, no names taken from the executable.
+// no people (except the public GitHub login and avatar in the contributor ranking), no machine paths,
+// nothing under NDA, no names taken from the executable.
 // Every number comes from the porto repository (PLAN.md, docs/STATUS.md) with its evidence level.
 
 export const pt: Content = {
@@ -14,6 +15,7 @@ export const pt: Content = {
     tabs: {
       simple: { label: 'Simples', hint: 'para todo mundo' },
       advanced: { label: 'Avançado', hint: 'para quem desenvolve' },
+      ranking: { label: 'Ranking', hint: 'quem contribui' },
     },
     language: 'Idioma',
     skip: 'Pular para o conteúdo',
@@ -53,6 +55,21 @@ export const pt: Content = {
     note: 'O progresso conta tarefas, não esforço: uma tarefa de estudo e o núcleo inteiro valem 1 cada.',
   },
 
+  ranking: {
+    eyebrow: 'Quem contribui',
+    title: 'Ranking de contribuidores',
+    intro:
+      'Todo mundo que já teve um PR mesclado ou revisou o PR de outra pessoa nos repositórios do projeto: `porto`, `victory-native`, `porto-site` e `victory-native-prd`. A lista é recalculada a cada merge.',
+    rule: [
+      '**1 ponto** por PR mesclado que a pessoa abriu.',
+      '**0,5 ponto** por PR mesclado de outra pessoa que ela revisou (uma revisão ou um comentário de revisão), contado uma vez por PR.',
+      '**Empate:** fica na frente quem teve um PR mesclado primeiro.',
+      '**Fora da lista:** o mantenedor (os agentes também abrem PRs com a conta dele) e bots.',
+    ],
+    head: { rank: '#', person: 'Pessoa', points: 'Pontos', prs: 'PRs', review: 'revisão', reviews: 'revisões' },
+    generated: 'Calculado em',
+    empty: 'O ranking ainda não foi calculado. Ele aparece no próximo merge.',
+  },
   effort: {
     title: 'Onde está o esforço (estimativa)',
     intro:

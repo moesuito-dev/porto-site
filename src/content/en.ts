@@ -1,6 +1,7 @@
 import type { Content } from './types'
 
-// Same rules as pt.ts: nothing that helps anyone obtain the game, no people, no machine paths,
+// Same rules as pt.ts: nothing that helps anyone obtain the game, no people (except the public GitHub
+// login and avatar in the contributor ranking), no machine paths,
 // nothing under NDA, no names taken from the executable; every number with its evidence level.
 
 export const en: Content = {
@@ -13,6 +14,7 @@ export const en: Content = {
     tabs: {
       simple: { label: 'Simple', hint: 'for everyone' },
       advanced: { label: 'Advanced', hint: 'for developers' },
+      ranking: { label: 'Ranking', hint: 'who contributes' },
     },
     language: 'Language',
     skip: 'Skip to content',
@@ -52,6 +54,21 @@ export const en: Content = {
     note: 'Progress counts tasks, not effort: a study and the whole command core count as 1 each.',
   },
 
+  ranking: {
+    eyebrow: 'Who contributes',
+    title: 'Contributor ranking',
+    intro:
+      "Everyone who has had a pull request merged or reviewed another person's pull request in the project repositories: `porto`, `victory-native`, `porto-site` and `victory-native-prd`. The list is recomputed on every merge.",
+    rule: [
+      '**1 point** per merged pull request the person opened.',
+      '**0.5 point** per merged pull request of someone else that the person reviewed (a review or a review comment), counted once per pull request.',
+      '**Ties:** whoever had a pull request merged first goes ahead.',
+      '**Not listed:** the maintainer (the agents also open pull requests with that account) and bots.',
+    ],
+    head: { rank: '#', person: 'Person', points: 'Points', prs: 'PRs', review: 'review', reviews: 'reviews' },
+    generated: 'Computed',
+    empty: 'The ranking has not been computed yet. It shows up after the next merge.',
+  },
   effort: {
     title: 'Where the effort is (estimate)',
     intro:

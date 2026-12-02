@@ -48,3 +48,20 @@ export function countBy(list: Task[]) {
   for (const t of list) n[t.state]++
   return n
 }
+
+// Contributor ranking, computed by scripts/sync.mjs (scripts/ranking.mjs). Only public logins and avatar URLs.
+export interface RankingRow {
+  rank: number
+  login: string
+  avatar: string
+  points: number
+  prs: number
+  reviews: number
+  firstMerge: string | null
+}
+export interface Ranking {
+  generatedAt: string
+  repos: string[]
+  rows: RankingRow[]
+}
+export const ranking = ((data as { ranking?: Ranking }).ranking ?? null) as Ranking | null

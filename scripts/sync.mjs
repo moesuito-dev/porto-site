@@ -1,6 +1,7 @@
 // Pulls the public progress data from a local checkout of the (private) porto repository
 // into src/content/data.json: task IDs, titles, tracks, stages and states, and the gates.
-// Nothing else crosses: no people, no file paths, no issue text.
+// Nothing else crosses: no file paths, no issue text, and no people except the contributor
+// ranking (scripts/ranking.mjs), which keeps only public GitHub logins and avatar URLs.
 //
 //   PORTO_DIR=../porto npm run sync        (default: ../porto)
 //
@@ -10,6 +11,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { contributorRanking } from './ranking.mjs'
 
 const porto = resolve(process.env.PORTO_DIR ?? '../porto')
 if (!existsSync(join(porto, 'docs/tasks'))) {
@@ -117,7 +119,22 @@ for (const repo of ['moesuito-dev/porto', 'moesuito-dev/victory-native']) {
   if (pr && (!lastMerge || Date.parse(pr.at) > Date.parse(lastMerge.at))) lastMerge = pr
 }
 
-const data = { syncedAt: new Date().toISOString(), lastMerge, tasks: out, gates }
+// Contributor ranking over the four public-facing repositories. If gh fails, keep the last one.
+let ranking = null
+const rankingStart = Date.now()
+try {
+  ranking = contributorRanking()
+  console.log(`ranking: ${ranking.rows.length} people in ${((Date.now() - rankingStart) / 1000).toFixed(1)} s`)
+} catch (e) {
+  try {
+    ranking = JSON.parse(readFileSync('src/content/data.json', 'utf8')).ranking ?? null
+  } catch {
+    /* no previous data */
+  }
+  console.warn(`ranking not refreshed (${String(e.message ?? e).split(/\r?\n/)[0].slice(0, 200)}); ${ranking ? 'kept the previous one' : 'none yet'}`)
+}
+
+const data = { syncedAt: new Date().toISOString(), lastMerge, tasks: out, gates, ranking }
 writeFileSync('src/content/data.json', JSON.stringify(data, null, 2) + '\n')
 const count = (s) => out.filter((t) => t.state === s).length
 console.log(

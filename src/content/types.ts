@@ -22,7 +22,7 @@ export interface Content {
     description: string
     updated: string
     lastMerge: string
-    tabs: { simple: { label: string; hint: string }; advanced: { label: string; hint: string } }
+    tabs: Record<'simple' | 'advanced' | 'ranking', { label: string; hint: string }>
     language: string
     skip: string
     discord: string
@@ -45,6 +45,15 @@ export interface Content {
     gatesGreen: string
     gateStates: Record<string, string>
     note: string
+  }
+  ranking: {
+    eyebrow: string
+    title: string
+    intro: string
+    rule: string[]
+    head: { rank: string; person: string; points: string; prs: string; review: string; reviews: string }
+    generated: string
+    empty: string
   }
   effort: { title: string; intro: string; head: [string, string, string, string]; rows: [string, string, string, string][] }
   simple: {

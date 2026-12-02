@@ -2,15 +2,18 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 're
 import { content, lastMerge, links, syncedAt } from './content'
 import type { Lang } from './content/types'
 import { Advanced } from './components/Advanced'
+import { Ranking } from './components/Ranking'
 import { Simple } from './components/Simple'
 import { Inline } from './components/ui'
 
-type Tab = 'simple' | 'advanced'
-const tabIds: Tab[] = ['simple', 'advanced']
+type Tab = 'simple' | 'advanced' | 'ranking'
+const tabIds: Tab[] = ['simple', 'advanced', 'ranking']
 
 function tabFromHash(): Tab {
   const h = window.location.hash
-  return h === '#advanced' || h === '#avancado' ? 'advanced' : 'simple'
+  if (h === '#advanced' || h === '#avancado') return 'advanced'
+  if (h === '#ranking') return 'ranking'
+  return 'simple'
 }
 function initialLang(): Lang {
   const q = new URLSearchParams(window.location.search).get('lang')
@@ -42,7 +45,7 @@ function formatDateTime(iso: string, lang: Lang) {
 export default function App() {
   const [tab, setTab] = useState<Tab>(tabFromHash)
   const [lang, setLang] = useState<Lang>(initialLang)
-  const refs = useRef<Record<Tab, HTMLButtonElement | null>>({ simple: null, advanced: null })
+  const refs = useRef<Record<Tab, HTMLButtonElement | null>>({ simple: null, advanced: null, ranking: null })
   const c = content[lang]
 
   useEffect(() => {
@@ -64,7 +67,7 @@ export default function App() {
 
   const select = useCallback((next: Tab, focus = false) => {
     setTab(next)
-    const url = next === 'advanced' ? '#advanced' : window.location.pathname + window.location.search
+    const url = next === 'simple' ? window.location.pathname + window.location.search : `#${next}`
     window.history.replaceState(null, '', url)
     window.scrollTo({ top: 0 })
     if (focus) refs.current[next]?.focus()
@@ -156,7 +159,13 @@ export default function App() {
       </header>
 
       <main id="content" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={-1}>
-        {tab === 'simple' ? <Simple c={c} lang={lang} onAdvanced={() => select('advanced')} /> : <Advanced c={c} />}
+        {tab === 'simple' ? (
+          <Simple c={c} lang={lang} onAdvanced={() => select('advanced')} />
+        ) : tab === 'advanced' ? (
+          <Advanced c={c} />
+        ) : (
+          <Ranking c={c} lang={lang} />
+        )}
       </main>
 
       <footer className="border-t border-line-soft bg-panel/40">

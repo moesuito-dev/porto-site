@@ -1,6 +1,6 @@
 # Porto: the public page
 
-The public page of **Porto**, the native port that replaces VIctory's console emulation with a native PC backend. Two tabs (**Simple** for everyone, **Advanced** for developers), in Portuguese and English.
+The public page of **Porto**, the native port that replaces VIctory's console emulation with a native PC backend. Three tabs (**Simple** for everyone, **Advanced** for developers, **Ranking** of contributors), in Portuguese and English.
 
 Live: https://moesuito-dev.github.io/porto-site/
 
@@ -30,7 +30,9 @@ npm run preview    # serves dist/ at http://localhost:4173/porto-site/
   PORTO_DIR=../porto npm run sync
   ```
 
-  It copies only task IDs, titles, tracks, stages and states, and the gate states. No people, no paths, no issue text. The image has one renderer, in `porto`'s `tools/task.ps1`: `pwsh tools/task.ps1 progress -Out <file>` writes a copy wherever you ask. Do not draw it a second time here.
+  It copies only task IDs, titles, tracks, stages and states, and the gate states. No paths, no issue text, and no people except the contributor ranking below.
+
+  The same sync computes the **contributor ranking** (`scripts/ranking.mjs`): every merged PR of `porto`, `victory-native`, `porto-site` and `victory-native-prd` through `gh pr list --json number,author,mergedAt,reviews` (about 10 s). 1 point per merged PR authored, 0.5 per merged PR of someone else the person reviewed (once per PR), ties to the earlier first merge; the maintainer account and bots are left out. Only the public login and `https://github.com/<login>.png` are written to `data.json` (`ranking`), never the profile name. If `gh` fails, the previous ranking is kept. The page itself never calls the GitHub API. The image has one renderer, in `porto`'s `tools/task.ps1`: `pwsh tools/task.ps1 progress -Out <file>` writes a copy wherever you ask. Do not draw it a second time here.
 
 After a change, commit and push to `main`; the workflow in `.github/workflows/pages.yml` publishes the page.
 

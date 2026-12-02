@@ -1,11 +1,11 @@
 {
-  "syncedAt": "2026-12-02T21:42:42.054Z",
+  "syncedAt": "2026-12-02T22:12:29.145Z",
   "lastMerge": {
-    "at": "2026-12-02T21:41:42Z",
-    "repo": "moesuito-dev/porto",
-    "number": 279,
-    "title": "measurement: machine F (@NiceFeatures), first A/A pair accepted",
-    "url": "https://github.com/moesuito-dev/porto/pull/279"
+    "at": "2026-12-02T22:04:45Z",
+    "repo": "moesuito-dev/victory-native",
+    "number": 136,
+    "title": "harness: -WindowedKeepWait and -SwitchAfterSceneSec for M17 step 9, off by default (porto#268)",
+    "url": "https://github.com/moesuito-dev/victory-native/pull/136"
   },
   "tasks": [
     {
@@ -1120,5 +1120,178 @@
       "name": "Target written",
       "state": "not started"
     }
-  ]
+  ],
+  "ranking": {
+    "generatedAt": "2026-12-02T22:12:29.143Z",
+    "repos": [
+      "moesuito-dev/porto",
+      "moesuito-dev/victory-native",
+      "moesuito-dev/porto-site",
+      "moesuito-dev/victory-native-prd"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "login": "jabur42",
+        "avatar": "https://github.com/jabur42.png?size=96",
+        "points": 23,
+        "prs": 8,
+        "reviews": 30,
+        "firstMerge": "2026-11-30T21:44:51Z"
+      },
+      {
+        "rank": 2,
+        "login": "lucassoarescode",
+        "avatar": "https://github.com/lucassoarescode.png?size=96",
+        "points": 22,
+        "prs": 22,
+        "reviews": 0,
+        "firstMerge": "2026-11-30T20:21:34Z"
+      },
+      {
+        "rank": 3,
+        "login": "OnlyMaybe2030",
+        "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
+        "points": 12,
+        "prs": 11,
+        "reviews": 2,
+        "firstMerge": "2026-11-30T04:48:46Z"
+      },
+      {
+        "rank": 4,
+        "login": "Baronesy",
+        "avatar": "https://github.com/Baronesy.png?size=96",
+        "points": 10,
+        "prs": 10,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T17:39:00Z"
+      },
+      {
+        "rank": 5,
+        "login": "7lokii",
+        "avatar": "https://github.com/7lokii.png?size=96",
+        "points": 8.5,
+        "prs": 8,
+        "reviews": 1,
+        "firstMerge": "2026-12-01T00:00:03Z"
+      },
+      {
+        "rank": 6,
+        "login": "PedroHRamos",
+        "avatar": "https://github.com/PedroHRamos.png?size=96",
+        "points": 6.5,
+        "prs": 6,
+        "reviews": 1,
+        "firstMerge": "2026-12-01T18:49:22Z"
+      },
+      {
+        "rank": 7,
+        "login": "KidNamite",
+        "avatar": "https://github.com/KidNamite.png?size=96",
+        "points": 6,
+        "prs": 6,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T19:19:14Z"
+      },
+      {
+        "rank": 8,
+        "login": "mateuscolli",
+        "avatar": "https://github.com/mateuscolli.png?size=96",
+        "points": 6,
+        "prs": 6,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T22:59:30Z"
+      },
+      {
+        "rank": 9,
+        "login": "Personed",
+        "avatar": "https://github.com/Personed.png?size=96",
+        "points": 5,
+        "prs": 5,
+        "reviews": 0,
+        "firstMerge": "2026-11-30T00:32:47Z"
+      },
+      {
+        "rank": 10,
+        "login": "LightzzN0C0DE",
+        "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
+        "points": 5,
+        "prs": 5,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T21:19:43Z"
+      },
+      {
+        "rank": 11,
+        "login": "edoardu",
+        "avatar": "https://github.com/edoardu.png?size=96",
+        "points": 4,
+        "prs": 4,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T00:36:58Z"
+      },
+      {
+        "rank": 12,
+        "login": "mathz11",
+        "avatar": "https://github.com/mathz11.png?size=96",
+        "points": 4,
+        "prs": 4,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T00:55:53Z"
+      },
+      {
+        "rank": 13,
+        "login": "rafaelrabaco",
+        "avatar": "https://github.com/rafaelrabaco.png?size=96",
+        "points": 3,
+        "prs": 3,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T17:15:27Z"
+      },
+      {
+        "rank": 14,
+        "login": "Xurimga",
+        "avatar": "https://github.com/Xurimga.png?size=96",
+        "points": 3,
+        "prs": 3,
+        "reviews": 0,
+        "firstMerge": "2026-12-02T02:33:07Z"
+      },
+      {
+        "rank": 15,
+        "login": "contadetestes17-art",
+        "avatar": "https://github.com/contadetestes17-art.png?size=96",
+        "points": 1,
+        "prs": 1,
+        "reviews": 0,
+        "firstMerge": "2026-11-29T23:27:33Z"
+      },
+      {
+        "rank": 16,
+        "login": "vjsl",
+        "avatar": "https://github.com/vjsl.png?size=96",
+        "points": 1,
+        "prs": 1,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T05:02:18Z"
+      },
+      {
+        "rank": 17,
+        "login": "Buno-o",
+        "avatar": "https://github.com/Buno-o.png?size=96",
+        "points": 1,
+        "prs": 1,
+        "reviews": 0,
+        "firstMerge": "2026-12-01T19:15:56Z"
+      },
+      {
+        "rank": 18,
+        "login": "telleszin",
+        "avatar": "https://github.com/telleszin.png?size=96",
+        "points": 1,
+        "prs": 1,
+        "reviews": 0,
+        "firstMerge": "2026-12-02T21:49:12Z"
+      }
+    ]
+  }
 }
