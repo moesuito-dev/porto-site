@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type ComponentProps, type ReactNode } from 'react'
 import type { Content, Evidence, TaskState } from '../content/types'
 import { countBy, gates, stateOrder, tasks, trackOrder } from '../content'
 
@@ -48,7 +48,16 @@ export function StateBadge({ state, label }: { state: TaskState; label: string }
   )
 }
 
-const gateColor: Record<string, string> = { green: '#34d399', red: '#f87171', 'at risk': '#fb923c', 'in progress': '#facc15' }
+/** Gate pill colours, shared by the progress card and the gates table. */
+export const gateStyle: Record<string, { background: string; color: string }> = {
+  green: { background: '#34d399', color: '#0a0c10' },
+  red: { background: '#f87171', color: '#0a0c10' },
+  'at risk': { background: '#fb923c', color: '#0a0c10' },
+  'in progress': { background: '#facc15', color: '#0a0c10' },
+  // #c3cad5 on #475569 = 4.59:1, the bright states keep the near-black void text.
+  'not started': { background: '#475569', color: '#c3cad5' },
+}
+export const gateFallback = gateStyle['not started']
 
 export function Section({ id, eyebrow, title, intro, children }: { id?: string; eyebrow?: string; title: string; intro?: string; children: ReactNode }) {
   return (
@@ -67,8 +76,8 @@ export function Section({ id, eyebrow, title, intro, children }: { id?: string; 
   )
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-line bg-panel p-5 sm:p-6 ${className}`}>{children}</div>
+export function Card({ children, className = '', ...rest }: ComponentProps<'div'>) {
+  return <div className={`rounded-2xl border border-line bg-panel p-5 sm:p-6 ${className}`} {...rest}>{children}</div>
 }
 
 /** The plan's progress: stacked bar, per-track bars, gate pills. Same colours as the README card. */
@@ -129,16 +138,21 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         <span className="mr-1 text-sm text-muted">
           {c.progress.gatesTitle} <span className="num text-ink-2">{green}/{gates.length}</span> {c.progress.gatesGreen}
         </span>
-        {gates.map((g) => (
-          <span
-            key={g.id}
-            title={`${g.id} · ${g.name}: ${c.progress.gateStates[g.state] ?? g.state}`}
-            className="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-void"
-            style={{ background: gateColor[g.state] ?? '#475569' }}
-          >
-            {g.id}
-          </span>
-        ))}
+        {gates.map((g) => {
+          const label = c.progress.gateStates[g.state] ?? g.state
+          const style = gateStyle[g.state] ?? gateFallback
+          return (
+            <span
+              key={g.id}
+              title={`${g.id} · ${g.name}: ${label}`}
+              className="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold"
+              style={{ background: style.background, color: style.color }}
+            >
+              {g.id}
+              <span className="sr-only">: {label}</span>
+            </span>
+          )
+        })}
       </div>
 
       <p className="mt-5 text-sm text-muted">
@@ -155,7 +169,7 @@ export function EffortSection({ c, id, eyebrow }: { c: Content; id?: string; eye
   const e = c.effort
   return (
     <Section id={id} eyebrow={eyebrow} title={e.title} intro={e.intro}>
-      <Card className="overflow-x-auto p-0 sm:p-0">
+      <Card className="overflow-x-auto p-0 sm:p-0" role="region" aria-label={e.title} tabIndex={0}>
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead>
             <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">

@@ -16,6 +16,8 @@ export const en: Content = {
       advanced: { label: 'Advanced', hint: 'for developers' },
       ranking: { label: 'Ranking', hint: 'who contributes' },
     },
+    tabsLabel: 'Sections',
+    home: 'Porto — home',
     language: 'Language',
     skip: 'Skip to content',
     discord: 'Discord community',
@@ -322,8 +324,8 @@ export const en: Content = {
     },
     gates: {
       title: 'Gates',
-      intro: 'Criteria measured in VIctory, with logs. Image thresholds are written **before** the run. The **5 automated scenes** are street, interior, balcony-dense, cutscene and menus/map; none streams the world continuously, so driving is **one manual window**, needed only for the final green of G1 and G6 (ADR 0040). Stability evidence is measured in batches at **gate checkpoints**, not in each PR (ADR 0032). Each gate\'s live state is in the progress card.',
-      head: ['Gate', 'What', 'Criterion', 'If it fails'],
+      intro: 'Criteria measured in VIctory, with logs. Image thresholds are written **before** the run. The **5 automated scenes** are street, interior, balcony-dense, cutscene and menus/map; none streams the world continuously, so driving is **one manual window**, needed only for the final green of G1 and G6 (ADR 0040). Stability evidence is measured in batches at **gate checkpoints**, not in each PR (ADR 0032). Each gate\'s live state is in the progress card and in the State column.',
+      head: ['Gate', 'State', 'What', 'Criterion', 'If it fails'],
       items: [
         { id: 'G1', name: 'Hook coverage', criterion: '0 list, device or queue calls from unmapped title functions in the 5 automated scenes × 300 s, plus one manual driving window for the final green; the platform BVH builder library counts only under a named entry, with 0 orphan calls', ifFails: 'map the new callers; that path stays pass-through' },
         { id: 'G2', name: 'Context model', criterion: 'differential oracle: 0 divergences draw by draw, 3×300 s per automated scene', ifFails: 'the diverging group stays pass-through' },
@@ -350,7 +352,11 @@ export const en: Content = {
     tasks: {
       title: 'Every task',
       intro: 'Each task has a file with a closed scope and acceptance criteria, and an issue with its live state. One task, one owner: claims go through a script that refuses a task that is taken or blocked.',
-      all: 'All',
+      allTracks: 'All tracks',
+      allStates: 'All states',
+      byTrack: 'Filter by track',
+      byState: 'Filter by state',
+      results: 'tasks shown',
       empty: 'No task in this filter.',
     },
     decisions: {

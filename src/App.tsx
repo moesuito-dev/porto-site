@@ -1,20 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { content, lastMerge, links, syncedAt } from './content'
 import type { Lang } from './content/types'
+import { initialTab, isAdvancedSectionId, tabFromHash, tabIds, type Tab } from './content/sections'
 import { Advanced } from './components/Advanced'
 import { Ranking } from './components/Ranking'
 import { Simple } from './components/Simple'
 import { Inline } from './components/ui'
 
-type Tab = 'simple' | 'advanced' | 'ranking'
-const tabIds: Tab[] = ['simple', 'advanced', 'ranking']
-
-function tabFromHash(): Tab {
-  const h = window.location.hash
-  if (h === '#advanced' || h === '#avancado') return 'advanced'
-  if (h === '#ranking') return 'ranking'
-  return 'simple'
-}
 function initialLang(): Lang {
   const q = new URLSearchParams(window.location.search).get('lang')
   if (q === 'pt' || q === 'en') return q
@@ -43,13 +35,25 @@ function formatDateTime(iso: string, lang: Lang) {
 }
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>(tabFromHash)
+  const [tab, setTab] = useState<Tab>(initialTab)
   const [lang, setLang] = useState<Lang>(initialLang)
   const refs = useRef<Record<Tab, HTMLButtonElement | null>>({ simple: null, advanced: null, ranking: null })
   const c = content[lang]
 
+  // A cold load on a section id (#state, #gates, ...) must render Advanced before scrolling:
+  // the browser's own anchor scroll happens before React has rendered the section.
   useEffect(() => {
-    const onHash = () => setTab(tabFromHash())
+    const id = window.location.hash.slice(1)
+    if (tab !== 'advanced' || !isAdvancedSectionId(id)) return
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [tab])
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = tabFromHash()
+      if (next) setTab(next)
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -67,10 +71,20 @@ export default function App() {
 
   const select = useCallback((next: Tab, focus = false) => {
     setTab(next)
-    const url = next === 'simple' ? window.location.pathname + window.location.search : `#${next}`
+    // Keep the query string (?lang=...) so a tab switch does not drop the language.
+    const base = window.location.pathname + window.location.search
+    const url = next === 'simple' ? base : `${base}#${next}`
     window.history.replaceState(null, '', url)
-    window.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0, behavior: 'instant' })
     if (focus) refs.current[next]?.focus()
+  }, [])
+
+  const selectLang = useCallback((next: Lang) => {
+    setLang(next)
+    // Write the language into the URL so a copied link keeps it; localStorage stays the default.
+    const url = new URL(window.location.href)
+    url.searchParams.set('lang', next)
+    window.history.replaceState(null, '', url)
   }, [])
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -115,13 +129,13 @@ export default function App() {
       </div>
 
       <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 backdrop-blur-md">
-        <div className="wrap flex h-16 items-center gap-2 sm:gap-6">
-          <a href="./" onClick={(e) => { e.preventDefault(); select('simple') }} className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
+        <div className="wrap flex min-h-16 flex-wrap items-center gap-x-2 gap-y-2 py-2 sm:gap-x-6">
+          <a href="./" aria-label={c.meta.home} onClick={(e) => { e.preventDefault(); select('simple') }} className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
             <span className="hidden sm:inline">Porto</span>
           </a>
 
-          <div role="tablist" aria-label="Porto" className="flex rounded-xl border border-line bg-panel p-1">
+          <div role="tablist" aria-label={c.meta.tabsLabel} className="flex rounded-xl border border-line bg-panel p-1">
             {tabIds.map((id) => (
               <button
                 key={id}
@@ -130,14 +144,14 @@ export default function App() {
                 type="button"
                 id={`tab-${id}`}
                 aria-selected={tab === id}
-                aria-controls="content"
+                aria-controls="panel"
                 tabIndex={tab === id ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onKey}
                 className={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition sm:px-4 ${tab === id ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
               >
                 {c.meta.tabs[id].label}
-                <span className={`ml-1.5 hidden text-xs font-normal lg:inline ${tab === id ? 'text-accent-ink/70' : 'text-muted/70'}`}>· {c.meta.tabs[id].hint}</span>
+                <span className={`ml-1.5 hidden text-xs font-normal lg:inline ${tab === id ? 'text-accent-ink/70' : 'text-muted'}`}>· {c.meta.tabs[id].hint}</span>
               </button>
             ))}
           </div>
@@ -148,7 +162,7 @@ export default function App() {
                 key={l}
                 type="button"
                 aria-pressed={lang === l}
-                onClick={() => setLang(l)}
+                onClick={() => selectLang(l)}
                 className={`rounded-md px-2.5 py-1 font-semibold uppercase transition ${lang === l ? 'bg-line text-ink' : 'text-muted hover:text-ink'}`}
               >
                 {l}
@@ -158,14 +172,16 @@ export default function App() {
         </div>
       </header>
 
-      <main id="content" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={-1}>
-        {tab === 'simple' ? (
-          <Simple c={c} lang={lang} onAdvanced={() => select('advanced')} />
-        ) : tab === 'advanced' ? (
-          <Advanced c={c} />
-        ) : (
-          <Ranking c={c} lang={lang} />
-        )}
+      <main id="content" tabIndex={-1}>
+        <div role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabIndex={-1}>
+          {tab === 'simple' ? (
+            <Simple c={c} lang={lang} onAdvanced={() => select('advanced')} />
+          ) : tab === 'advanced' ? (
+            <Advanced c={c} />
+          ) : (
+            <Ranking c={c} lang={lang} />
+          )}
+        </div>
       </main>
 
       <footer className="border-t border-line-soft bg-panel/40">

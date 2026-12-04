@@ -207,7 +207,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             href={links.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-xl bg-[#ff0000] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#cc0000]"
+            className="shrink-0 rounded-xl bg-[#cc0000] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#a30000]"
           >
             {c.meta.youtube} ↗
           </a>
@@ -220,7 +220,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
           {s.faq.items.map((f) => (
             <details key={f.q} className="group rounded-2xl border border-line bg-panel p-5 open:border-accent/30">
               <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
-                <span className="mr-2 inline-block text-accent transition group-open:rotate-45">+</span>
+                <span className="mr-2 inline-block text-accent transition group-open:rotate-45" aria-hidden>+</span>
                 {f.q}
               </summary>
               <p className="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>

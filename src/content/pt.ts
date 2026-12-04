@@ -17,6 +17,8 @@ export const pt: Content = {
       advanced: { label: 'Avançado', hint: 'para quem desenvolve' },
       ranking: { label: 'Ranking', hint: 'quem contribui' },
     },
+    tabsLabel: 'Seções',
+    home: 'Porto — início',
     language: 'Idioma',
     skip: 'Pular para o conteúdo',
     discord: 'Comunidade no Discord',
@@ -323,8 +325,8 @@ export const pt: Content = {
     },
     gates: {
       title: 'Portões',
-      intro: 'Critérios medidos no VIctory, com logs. Os limiares de imagem são escritos **antes** do run. As **5 cenas automáticas** são rua, interior, varanda densa, cutscene e menus/mapa; nenhuma faz o mundo carregar sem parar, então dirigir é **uma janela manual**, exigida só para o verde final de G1 e G6 (ADR 0040). A evidência de estabilidade é medida em lotes nos **checkpoints de portões**, não em cada PR (ADR 0032). O estado ao vivo de cada portão está no cartão de progresso.',
-      head: ['Portão', 'O quê', 'Critério', 'Se falhar'],
+      intro: 'Critérios medidos no VIctory, com logs. Os limiares de imagem são escritos **antes** do run. As **5 cenas automáticas** são rua, interior, varanda densa, cutscene e menus/mapa; nenhuma faz o mundo carregar sem parar, então dirigir é **uma janela manual**, exigida só para o verde final de G1 e G6 (ADR 0040). A evidência de estabilidade é medida em lotes nos **checkpoints de portões**, não em cada PR (ADR 0032). O estado ao vivo de cada portão está no cartão de progresso e na coluna Estado.',
+      head: ['Portão', 'Estado', 'O quê', 'Critério', 'Se falhar'],
       items: [
         { id: 'G1', name: 'Cobertura dos ganchos', criterion: '0 chamadas de lista, device ou fila vindas de funções do jogo não mapeadas nas 5 cenas automáticas × 300 s, mais uma janela manual dirigindo para o verde final; a biblioteca de builder de BVH da plataforma só conta sob uma entrada nomeada, com 0 chamadas órfãs', ifFails: 'mapear os chamadores novos; aquele caminho fica pass-through' },
         { id: 'G2', name: 'Modelo do contexto', criterion: 'oráculo diferencial: 0 divergências draw a draw, 3×300 s por cena automática', ifFails: 'o grupo que diverge fica pass-through' },
@@ -351,7 +353,11 @@ export const pt: Content = {
     tasks: {
       title: 'Todas as tarefas',
       intro: 'Cada tarefa tem um arquivo com escopo fechado e critérios de aceite, e uma issue com o estado ao vivo. Uma tarefa, um dono: o claim é feito por um script que recusa tarefa ocupada ou bloqueada. Os nomes das tarefas estão em inglês, como no repositório.',
-      all: 'Todas',
+      allTracks: 'Todas as trilhas',
+      allStates: 'Todos os estados',
+      byTrack: 'Filtrar por trilha',
+      byState: 'Filtrar por estado',
+      results: 'tarefas exibidas',
       empty: 'Nenhuma tarefa neste filtro.',
     },
     decisions: {

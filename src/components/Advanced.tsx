@@ -1,25 +1,15 @@
 import { useMemo, useState } from 'react'
 import type { Content, TaskState, Track } from '../content/types'
 import { countBy, gates as gateStates, stateOrder, tasks, trackOrder } from '../content'
-import { Card, EffortSection, EvidenceBadge, Inline, ProgressCard, Section, StateBadge } from './ui'
-
-const nav: { id: string; key: keyof Content['advanced'] | 'effort' }[] = [
-  { id: 'state', key: 'state' },
-  { id: 'approach', key: 'approach' },
-  { id: 'architecture', key: 'architecture' },
-  { id: 'memory', key: 'memory' },
-  { id: 'rt', key: 'rt' },
-  { id: 'work', key: 'work' },
-  { id: 'gates', key: 'gates' },
-  { id: 'path', key: 'path' },
-  { id: 'tasks', key: 'tasks' },
-  { id: 'effort', key: 'effort' },
-  { id: 'decisions', key: 'decisions' },
-  { id: 'contribute', key: 'contribute' },
-]
+import { advancedSectionIds } from '../content/sections'
+import { Card, EffortSection, EvidenceBadge, Inline, ProgressCard, Section, StateBadge, gateFallback, gateStyle } from './ui'
 
 export function Advanced({ c }: { c: Content }) {
   const a = c.advanced
+  const gateStateLabel = (id: string) => {
+    const state = gateStates.find((g) => g.id === id)?.state ?? 'not started'
+    return c.progress.gateStates[state] ?? state
+  }
   return (
     <>
       <section className="relative overflow-hidden">
@@ -29,9 +19,9 @@ export function Advanced({ c }: { c: Content }) {
           <h1 className="enter enter-2 max-w-3xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{a.intro.title}</h1>
           <p className="enter enter-3 mt-6 max-w-3xl text-lg leading-relaxed text-ink-2"><Inline text={a.intro.lead} /></p>
           <nav className="enter enter-3 mt-8 flex flex-wrap gap-2" aria-label={a.intro.title}>
-            {nav.map((n) => (
-              <a key={n.id} href={`#${n.id}`} className="rounded-full border border-line bg-panel px-3 py-1 text-xs text-ink-2 transition hover:border-accent/50 hover:text-ink">
-                {n.key === 'effort' ? c.effort.title : (a[n.key] as { title: string }).title}
+            {advancedSectionIds.map((id) => (
+              <a key={id} href={`#${id}`} className="rounded-full border border-line bg-panel px-3 py-1 text-xs text-ink-2 transition hover:border-accent/50 hover:text-ink">
+                {id === 'effort' ? c.effort.title : (a[id] as { title: string }).title}
               </a>
             ))}
           </nav>
@@ -39,7 +29,7 @@ export function Advanced({ c }: { c: Content }) {
       </section>
 
       <Section id="state" eyebrow="STATUS.md" title={a.state.title} intro={a.state.intro}>
-        <Card className="overflow-x-auto p-0 sm:p-0">
+        <Card className="overflow-x-auto p-0 sm:p-0" role="region" aria-label={a.state.title} tabIndex={0}>
           <table className="w-full min-w-[36rem] text-left text-sm">
             <tbody>
               {a.state.rows.map((r) => (
@@ -91,7 +81,7 @@ export function Advanced({ c }: { c: Content }) {
       </Section>
 
       <Section id="memory" eyebrow="memory" title={a.memory.title} intro={a.memory.intro}>
-        <Card className="overflow-x-auto p-0 sm:p-0">
+        <Card className="overflow-x-auto p-0 sm:p-0" role="region" aria-label={a.memory.title} tabIndex={0}>
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">
@@ -131,7 +121,7 @@ export function Advanced({ c }: { c: Content }) {
           <div className="grid gap-3">
             {a.rt.gates.map((g) => (
               <Card key={g.id} className="flex gap-4 p-4 sm:p-4">
-                <GatePill id={g.id} />
+                <GatePill id={g.id} stateLabel={gateStateLabel(g.id)} />
                 <p className="text-sm leading-relaxed text-muted">{g.text}</p>
               </Card>
             ))}
@@ -162,7 +152,7 @@ export function Advanced({ c }: { c: Content }) {
       </Section>
 
       <Section id="gates" eyebrow="G1–G9" title={a.gates.title} intro={a.gates.intro}>
-        <Card className="overflow-x-auto p-0 sm:p-0">
+        <Card className="overflow-x-auto p-0 sm:p-0" role="region" aria-label={a.gates.title} tabIndex={0}>
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">
@@ -172,7 +162,8 @@ export function Advanced({ c }: { c: Content }) {
             <tbody>
               {a.gates.items.map((g) => (
                 <tr key={g.id} className="border-b border-line-soft align-top last:border-0">
-                  <td className="px-5 py-3"><GatePill id={g.id} /></td>
+                  <td className="px-5 py-3"><GatePill id={g.id} stateLabel={gateStateLabel(g.id)} /></td>
+                  <td className="px-5 py-3 text-ink-2">{gateStateLabel(g.id)}</td>
                   <td className="px-5 py-3 font-medium text-ink">{g.name}</td>
                   <td className="px-5 py-3 text-ink-2">{g.criterion}</td>
                   <td className="px-5 py-3 text-muted">{g.ifFails}</td>
@@ -266,16 +257,17 @@ export function Advanced({ c }: { c: Content }) {
   )
 }
 
-const gateColor: Record<string, string> = { green: '#34d399', red: '#f87171', 'at risk': '#fb923c', 'in progress': '#facc15' }
-function GatePill({ id }: { id: string }) {
+function GatePill({ id, stateLabel }: { id: string; stateLabel: string }) {
   const g = gateStates.find((x) => x.id === id)
+  const style = (g && gateStyle[g.state]) || gateFallback
   return (
     <span
-      className="inline-block shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-void"
-      style={{ background: (g && gateColor[g.state]) ?? '#475569' }}
-      title={g?.state}
+      className="inline-block shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold"
+      style={{ background: style.background, color: style.color }}
+      title={`${id} · ${stateLabel}`}
     >
       {id}
+      <span className="sr-only">: {stateLabel}</span>
     </span>
   )
 }
@@ -292,23 +284,24 @@ function TaskList({ c }: { c: Content }) {
     `rounded-full border px-3 py-1 text-xs transition ${active ? 'border-accent/60 bg-accent/10 text-ink' : 'border-line bg-panel text-muted hover:text-ink'}`
   return (
     <div className="mt-8">
-      <div className="flex flex-wrap gap-2">
-        <button type="button" className={chip(track === 'all')} onClick={() => setTrack('all')}>{c.advanced.tasks.all}</button>
+      <div role="group" aria-label={c.advanced.tasks.byTrack} className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={track === 'all'} className={chip(track === 'all')} onClick={() => setTrack('all')}>{c.advanced.tasks.allTracks}</button>
         {trackOrder.map((t) => (
-          <button key={t} type="button" className={chip(track === t)} onClick={() => setTrack(t)}>{c.tracks[t]}</button>
+          <button key={t} type="button" aria-pressed={track === t} className={chip(track === t)} onClick={() => setTrack(t)}>{c.tracks[t]}</button>
         ))}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className={chip(state === 'all')} onClick={() => setState('all')}>{c.advanced.tasks.all}</button>
+      <div role="group" aria-label={c.advanced.tasks.byState} className="mt-3 flex flex-wrap gap-2">
+        <button type="button" aria-pressed={state === 'all'} className={chip(state === 'all')} onClick={() => setState('all')}>{c.advanced.tasks.allStates}</button>
         {stateOrder.filter((s) => n[s]).map((s) => (
-          <button key={s} type="button" className={chip(state === s)} onClick={() => setState(s)}>
+          <button key={s} type="button" aria-pressed={state === s} className={chip(state === s)} onClick={() => setState(s)}>
             {c.states[s]} <span className="num text-muted">{n[s]}</span>
           </button>
         ))}
       </div>
+      <p role="status" className="sr-only">{list.length} {c.advanced.tasks.results}</p>
       <ul className="mt-5 grid gap-2 md:grid-cols-2">
         {list.map((t) => (
-          <li key={t.id} className="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3">
+          <li key={t.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3">
             <span className="w-12 shrink-0 font-mono text-sm font-semibold text-accent">{t.id}</span>
             <span className="min-w-0 flex-1 text-sm text-ink-2">
               {t.title}
