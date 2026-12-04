@@ -1,11 +1,21 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Content, TaskState, Track } from '../content/types'
 import { countBy, gates as gateStates, stateOrder, tasks, trackOrder } from '../content'
-import { advancedSectionIds } from '../content/sections'
+import { advancedSectionIds, isAdvancedSectionId } from '../content/sections'
 import { Card, EffortSection, EvidenceBadge, Inline, ProgressCard, Section, StateBadge, gateFallback, gateStyle } from './ui'
 
 export function Advanced({ c }: { c: Content }) {
   const a = c.advanced
+
+  // The lazy Advanced chunk mounts after App's first effect. Scroll here, once
+  // the section ids actually exist, so a cold #gates/#state link lands correctly.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!isAdvancedSectionId(id)) return
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   const gateStateLabel = (id: string) => {
     const state = gateStates.find((g) => g.id === id)?.state ?? 'not started'
     return c.progress.gateStates[state] ?? state
