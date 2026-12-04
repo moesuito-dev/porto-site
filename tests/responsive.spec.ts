@@ -22,6 +22,26 @@ test('320px: no horizontal page overflow and every tab still works', async ({ pa
   expect(widths.every((width) => width <= 320), `page widths: ${widths.join(', ')}`).toBe(true)
 })
 
+test('360px: the header stays on one row', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('?lang=en')
+
+  const layout = await page.evaluate(() => {
+    const header = document.querySelector('header')!
+    const tabs = header.querySelector('[role="tablist"]')!.getBoundingClientRect()
+    const language = header.querySelector('[role="group"]')!.getBoundingClientRect()
+    return {
+      headerHeight: header.getBoundingClientRect().height,
+      sameRow: language.top < tabs.bottom && language.bottom > tabs.top,
+      scrollWidth: document.documentElement.scrollWidth,
+    }
+  })
+
+  expect(layout.headerHeight).toBeLessThanOrEqual(70)
+  expect(layout.sameRow).toBe(true)
+  expect(layout.scrollWidth).toBeLessThanOrEqual(360)
+})
+
 test('320px: the language toggle updates the document language', async ({ page }) => {
   await page.goto('?lang=en')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')

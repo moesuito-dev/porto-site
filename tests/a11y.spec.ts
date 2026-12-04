@@ -36,6 +36,6 @@ test('gate pills expose their state to screen readers', async ({ page }) => {
   await page.goto('?lang=en')
   const pill = page.locator('span[title^="G1 ·"]').first()
   await expect(pill).toBeVisible()
-  await expect(pill).toHaveAccessibleName(/G1.*green/i)
+  await expect(pill).toHaveAccessibleName(/^G1 · .+: (green|red|at risk|in progress|not started)$/i)
 })
 

@@ -129,13 +129,13 @@ export default function App() {
       </div>
 
       <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 backdrop-blur-md">
-        <div className="wrap flex min-h-16 flex-wrap items-center gap-x-2 gap-y-2 py-2 sm:gap-x-6">
+        <div className="wrap flex min-h-16 flex-wrap items-center gap-x-1.5 gap-y-2 py-2 min-[360px]:flex-nowrap sm:gap-x-6">
           <a href="./" aria-label={c.meta.home} onClick={(e) => { e.preventDefault(); select('simple') }} className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
             <span className="hidden sm:inline">Porto</span>
           </a>
 
-          <div role="tablist" aria-label={c.meta.tabsLabel} className="flex rounded-xl border border-line bg-panel p-1">
+          <div role="tablist" aria-label={c.meta.tabsLabel} className="flex rounded-xl border border-line bg-panel p-0.5 sm:p-1">
             {tabIds.map((id) => (
               <button
                 key={id}
@@ -148,7 +148,7 @@ export default function App() {
                 tabIndex={tab === id ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onKey}
-                className={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition sm:px-4 ${tab === id ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
+                className={`rounded-lg px-2 py-1.5 text-[13px] font-medium transition sm:px-4 sm:text-sm ${tab === id ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
               >
                 {c.meta.tabs[id].label}
                 <span className={`ml-1.5 hidden text-xs font-normal lg:inline ${tab === id ? 'text-accent-ink/70' : 'text-muted'}`}>· {c.meta.tabs[id].hint}</span>
@@ -156,14 +156,14 @@ export default function App() {
             ))}
           </div>
 
-          <div className="ml-auto flex rounded-lg border border-line bg-panel p-0.5 text-xs" role="group" aria-label={c.meta.language}>
+          <div className="ml-auto flex rounded-lg border border-line bg-panel p-0.5" role="group" aria-label={c.meta.language}>
             {(['pt', 'en'] as Lang[]).map((l) => (
               <button
                 key={l}
                 type="button"
                 aria-pressed={lang === l}
                 onClick={() => selectLang(l)}
-                className={`rounded-md px-2.5 py-1 font-semibold uppercase transition ${lang === l ? 'bg-line text-ink' : 'text-muted hover:text-ink'}`}
+                className={`rounded-md px-2 py-1.5 text-[11px] leading-4 font-semibold uppercase transition sm:px-2.5 sm:text-xs ${lang === l ? 'bg-line text-ink' : 'text-muted hover:text-ink'}`}
               >
                 {l}
               </button>

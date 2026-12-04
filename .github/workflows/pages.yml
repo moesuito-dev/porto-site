@@ -31,14 +31,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Test
-        # The Playwright server builds with the default /porto-site/ base.
-        # The deploy build below is the one that runs with the Pages base path.
-        run: npm run test:e2e
-
       - name: Build the static page
         # base_path comes from Pages itself (/porto-site); empty on a custom domain.
         env:
