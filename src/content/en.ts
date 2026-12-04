@@ -8,7 +8,7 @@ export const en: Content = {
   meta: {
     htmlTitle: 'Porto — the native port',
     description:
-      'Porto: the Xbox Series build of an open-world game running natively on the PC, without emulating the console. The concept, the proposal, the plan and the progress.',
+      'Porto: the Xbox Series build of an open-world game running natively on PC, without emulating the console. The concept, the plan and the progress.',
     updated: 'Updated',
     lastMerge: 'Last merge:',
     tabs: {
