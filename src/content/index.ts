@@ -1,10 +1,10 @@
 import data from './data.json'
-import { en } from './en'
-import { pt } from './pt'
-import type { Content, GateState, Lang, TaskState, Track } from './types'
+import type { GateState, TaskState, Track } from './types'
 export type { GateState }
 
-export const content: Record<Lang, Content> = { pt, en }
+// English ships with the entry chunk; Portuguese is a lazy chunk loaded on demand
+// (`import('./pt')` in App), so an English visit never downloads the PT corpus.
+export { en } from './en'
 
 export const links = {
   discord: 'https://discord.gg/moesuito',

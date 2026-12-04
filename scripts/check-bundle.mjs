@@ -53,22 +53,35 @@ const preloaded = htmlRefs
   .map((r) => jsFiles.find((j) => j.name.endsWith(refName(r))))
   .filter(Boolean)
 const lazy = jsFiles.filter((j) => j !== entry && !preloaded.includes(j))
+// PT content is a dynamic import of its own (`src/content/pt.ts`). Identify it by
+// a sentence only the Portuguese corpus contains, so the check does not depend on
+// hashed chunk names.
+const ptMarker = 'Pular para o conteúdo'
+const isPtChunk = (j) => readFileSync(j.file, 'utf8').includes(ptMarker)
+const lazyContent = lazy.filter(isPtChunk)
+const lazyTabs = lazy.filter((j) => !isPtChunk(j))
 
 console.log('\nJS chunks')
 for (const j of jsFiles) {
-  const kind = j === entry ? 'entry' : preloaded.includes(j) ? 'preload' : 'lazy'
+  const kind = j === entry ? 'entry' : preloaded.includes(j) ? 'preload' : isPtChunk(j) ? 'content' : 'lazy'
   console.log(`  ${kind.padEnd(7)} ${j.name.padEnd(44)} ${String(KiB(j.raw).toFixed(2)).padStart(7)} KiB raw  ${String(KiB(j.gzip).toFixed(2)).padStart(6)} KiB gzip`)
 }
 
 const initialGzip = (entry?.gzip ?? 0) + preloaded.reduce((sum, j) => sum + j.gzip, 0)
 console.log(`\nInitial JS (entry + modulepreload): ${fmt(initialGzip)}`)
-console.log(`Lazy tab JS deferred:               ${fmt(lazy.reduce((sum, j) => sum + j.gzip, 0))}`)
+console.log(`Lazy PT content deferred:           ${fmt(lazyContent.reduce((sum, j) => sum + j.gzip, 0))}`)
+console.log(`Lazy tab JS deferred:               ${fmt(lazyTabs.reduce((sum, j) => sum + j.gzip, 0))}`)
 
 check(jsFiles.length >= 2, `at least 2 JS chunks exist (found ${jsFiles.length})`)
 check(Boolean(entry), 'entry chunk resolved from dist/index.html')
 check((entry?.gzip ?? Infinity) <= 100 * 1024, `entry JS gzip <= 100 KiB (${fmt(entry?.gzip ?? 0)})`)
-check(initialGzip <= 100 * 1024, `initial JS gzip <= 100 KiB (${fmt(initialGzip)})`)
-check(lazy.length >= 1, `lazy tab chunks are separate (found ${lazy.length})`)
+check(initialGzip <= 100 * 1024, `initial entry + vendor JS gzip <= 100 KiB (${fmt(initialGzip)})`)
+check(lazyTabs.length >= 1, `lazy tab chunks are separate (found ${lazyTabs.length})`)
+check(lazyContent.length >= 1, `PT content is a separate lazy chunk (found ${lazyContent.length})`)
+
+// The Portuguese corpus must not be reachable from what an English visit loads.
+const initialSources = [entry, ...preloaded].filter(Boolean)
+check(initialSources.every((j) => !isPtChunk(j)), 'initial JS does not inline the PT content')
 
 // Fonts: only the two self-hosted Latin variable subsets may ship.
 const fontFiles = walk(dist).filter((f) => f.endsWith('.woff2'))
