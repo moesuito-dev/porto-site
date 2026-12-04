@@ -1,5 +1,5 @@
-// Checks the metadata a shared link and a search engine read: the document head, robots.txt,
-// sitemap.xml and the social card. Dependency-free, so it runs anywhere Node 22 runs:
+// Checks the metadata a shared link reads: the document head and the social card.
+// Dependency-free, so it runs anywhere Node 22 runs:
 //
 //   npm run test:head
 //
@@ -11,7 +11,6 @@ const root = new URL('../', import.meta.url)
 const file = (name) => fileURLToPath(new URL(name, root))
 
 const ORIGIN = 'https://moesuito-dev.github.io/porto-site/'
-const SITEMAP_URL = `${ORIGIN}sitemap.xml`
 const OG_IMAGE = `${ORIGIN}og.png`
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
@@ -57,7 +56,7 @@ check(html !== null, 'index.html exists')
 
 if (html !== null) {
   const robots = meta(html, 'robots') ?? ''
-  check(!/noindex/i.test(robots), 'meta robots does not block indexing', robots ? `robots="${robots}"` : 'no meta robots (indexable)')
+  check(/noindex/i.test(robots), 'meta robots keeps the site out of search indexes', robots ? `robots="${robots}"` : 'no meta robots (indexable)')
 
   const description = meta(html, 'description')
   const descLen = description?.length ?? 0
@@ -103,24 +102,6 @@ if (og !== null && og.size > 0) {
   const height = hasHeader ? bytes.readUInt32BE(20) : 0
   eq(`${width}x${height}`, `${OG_WIDTH}x${OG_HEIGHT}`, 'public/og.png is 1200x630')
   check(og.size <= OG_MAX_BYTES, 'public/og.png is under 300 KB', `${Math.round(og.size / 1024)} KB`)
-}
-
-// --- public/robots.txt ------------------------------------------------------------------------
-const robotsTxt = read('public/robots.txt')
-check(robotsTxt !== null, 'public/robots.txt exists')
-if (robotsTxt !== null) {
-  check(/^\s*User-agent:\s*\*\s*$/im.test(robotsTxt), 'robots.txt has a User-agent: * group')
-  check(/^\s*Allow:\s*\/\s*$/im.test(robotsTxt), 'robots.txt allows all paths')
-  check(new RegExp(`^\\s*Sitemap:\\s*${SITEMAP_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'im').test(robotsTxt), 'robots.txt points to the sitemap', SITEMAP_URL)
-}
-
-// --- public/sitemap.xml -----------------------------------------------------------------------
-const sitemap = read('public/sitemap.xml')
-check(sitemap !== null, 'public/sitemap.xml exists')
-if (sitemap !== null) {
-  check(/<urlset\b[^>]*xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/.test(sitemap), 'sitemap.xml uses the sitemap 0.9 namespace')
-  check(sitemap.includes(`<loc>${ORIGIN}</loc>`), 'sitemap.xml lists the canonical URL', ORIGIN)
-  check(!/<loc>https?:\/\/(?!moesuito-dev\.github\.io\/porto-site\/)/.test(sitemap), 'sitemap.xml only lists production URLs')
 }
 
 // --- summary ----------------------------------------------------------------------------------
