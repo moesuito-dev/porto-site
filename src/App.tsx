@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { content, lastMerge, links, syncedAt } from './content'
 import type { Lang } from './content/types'
 import { initialTab, isAdvancedSectionId, tabFromHash, tabIds, type Tab } from './content/sections'
-import { Advanced } from './components/Advanced'
-import { Ranking } from './components/Ranking'
 import { Simple } from './components/Simple'
 import { Inline } from './components/ui'
+
+// Loaders are shared so the idle prefetch warms exactly the chunks `lazy` wants.
+const loadAdvanced = () => import('./components/Advanced').then((m) => ({ default: m.Advanced }))
+const loadRanking = () => import('./components/Ranking').then((m) => ({ default: m.Ranking }))
+const Advanced = lazy(loadAdvanced)
+const Ranking = lazy(loadRanking)
 
 function initialLang(): Lang {
   const q = new URLSearchParams(window.location.search).get('lang')
@@ -34,6 +38,15 @@ function formatDateTime(iso: string, lang: Lang) {
   }).format(new Date(iso))
 }
 
+function TabFallback({ lang }: { lang: Lang }) {
+  // Small fixed-height skeleton: no large shift when the real tab paints.
+  return (
+    <div role="status" aria-busy="true" aria-label={lang === 'pt' ? 'Carregando…' : 'Loading…'} className="wrap flex min-h-[50vh] items-center justify-center py-20">
+      <span aria-hidden className="size-6 animate-spin rounded-full border-2 border-line border-t-accent motion-reduce:animate-none" />
+    </div>
+  )
+}
+
 export default function App() {
   const [tab, setTab] = useState<Tab>(initialTab)
   const [lang, setLang] = useState<Lang>(initialLang)
@@ -56,6 +69,33 @@ export default function App() {
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // Warm Advanced and Ranking once the page is idle, so the first tab click does
+  // not wait on the network. Deliberately delayed: the initial view must not
+  // compete with it.
+  useEffect(() => {
+    let idleId: number | undefined
+    let timerId: number | undefined
+    let cancelled = false
+    const prefetch = () => {
+      if (cancelled) return
+      // A failed warm-up is harmless: `lazy` retries the import on click.
+      void loadAdvanced().catch(() => {})
+      void loadRanking().catch(() => {})
+    }
+    timerId = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(prefetch, { timeout: 2000 })
+      } else {
+        prefetch()
+      }
+    }, 1500)
+    return () => {
+      cancelled = true
+      if (timerId !== undefined) window.clearTimeout(timerId)
+      if (idleId !== undefined) window.cancelIdleCallback(idleId)
+    }
   }, [])
 
   useEffect(() => {
@@ -128,7 +168,7 @@ export default function App() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 md:backdrop-blur-md">
         <div className="wrap flex min-h-16 flex-wrap items-center gap-x-1.5 gap-y-2 py-2 min-[360px]:flex-nowrap sm:gap-x-6">
           <a href="./" aria-label={c.meta.home} onClick={(e) => { e.preventDefault(); select('simple') }} className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
@@ -174,13 +214,15 @@ export default function App() {
 
       <main id="content" tabIndex={-1}>
         <div role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabIndex={-1}>
-          {tab === 'simple' ? (
-            <Simple c={c} lang={lang} onAdvanced={() => select('advanced')} />
-          ) : tab === 'advanced' ? (
-            <Advanced c={c} />
-          ) : (
-            <Ranking c={c} lang={lang} />
-          )}
+          <Suspense fallback={<TabFallback lang={lang} />}>
+            {tab === 'simple' ? (
+              <Simple c={c} lang={lang} onAdvanced={() => select('advanced')} />
+            ) : tab === 'advanced' ? (
+              <Advanced c={c} />
+            ) : (
+              <Ranking c={c} lang={lang} />
+            )}
+          </Suspense>
         </div>
       </main>
 

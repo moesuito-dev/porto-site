@@ -14,4 +14,14 @@ function basePath(): string {
 export default defineConfig({
   base: basePath(),
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        // React lives in its own long-lived chunk; tab chunks stay lazy.
+        manualChunks(id: string) {
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react-vendor'
+        },
+      },
+    },
+  },
 })
