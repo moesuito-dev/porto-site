@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// Vite names the dynamic `import('./content/pt')` chunk after the module: `pt-<hash>.js`.
+// Vite names the dynamic imports after their modules.
 const PT_CHUNK = /\/assets\/pt-[^/]+\.js$/
+const ADVANCED_CHUNK = /\/assets\/Advanced-[^/]+\.js$/
 
 const EN = {
   hero: 'A console game running natively on the PC, without pretending the PC is a console.',
@@ -70,12 +71,14 @@ test.describe('lazy Portuguese content', () => {
     await page.getByRole('tab', { name: EN.tabs[1] }).click()
     await expect(page.getByRole('heading', { level: 1, name: EN.advanced })).toBeVisible()
 
-    await page.getByRole('button', { name: 'pt', exact: true }).click()
+    const ptButton = page.getByRole('button', { name: 'pt', exact: true })
+    await ptButton.click()
 
     await expect(page.getByRole('heading', { level: 1, name: PT.advanced })).toBeVisible()
     expect(scripts.some((url) => PT_CHUNK.test(url))).toBe(true)
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
     await expect(page.getByRole('tab', { name: PT.tabs[1] })).toHaveAttribute('aria-selected', 'true')
+    await expect(ptButton).toBeFocused()
   })
 
   test('a cold PT visit shows an accessible fallback and never flashes English', async ({ page }) => {
@@ -141,5 +144,44 @@ test.describe('lazy Portuguese content', () => {
     await expect(page.getByRole('heading', { level: 1, name: EN.hero })).toBeVisible()
 
     expect(errors).toEqual([])
+  })
+
+  test('a failed PT warm-up does not poison the later click', async ({ page }) => {
+    await page.route(PT_CHUNK, (route) => route.abort())
+    await page.goto('?lang=en')
+
+    const warmup = page.waitForRequest(PT_CHUNK)
+    await page.getByRole('button', { name: 'pt', exact: true }).hover()
+    await warmup
+    await page.waitForTimeout(100)
+    await page.unroute(PT_CHUNK)
+
+    await page.getByRole('button', { name: 'pt', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1, name: PT.hero })).toBeVisible()
+  })
+
+  test('a failed PT chunk shows an error and recovers on reload', async ({ page }) => {
+    await page.route(PT_CHUNK, (route) => route.abort())
+    await page.goto('?lang=pt')
+
+    await expect(page.getByRole('alert')).toBeVisible()
+    await expect(page.getByRole('button', { name: /reload/i })).toBeVisible()
+
+    await page.unroute(PT_CHUNK)
+    await page.getByRole('button', { name: /reload/i }).click()
+    await expect(page.getByRole('heading', { level: 1, name: PT.hero })).toBeVisible()
+  })
+
+  test('a failed Advanced chunk shows an error and recovers on reload', async ({ page }) => {
+    await page.route(ADVANCED_CHUNK, (route) => route.abort())
+    await page.goto('?lang=en')
+    await page.getByRole('tab', { name: EN.tabs[1] }).click()
+
+    await expect(page.getByRole('alert')).toBeVisible()
+    await expect(page.getByRole('button', { name: /reload/i })).toBeVisible()
+
+    await page.unroute(ADVANCED_CHUNK)
+    await page.getByRole('button', { name: /reload/i }).click()
+    await expect(page.getByRole('heading', { level: 1, name: EN.advanced })).toBeVisible()
   })
 })

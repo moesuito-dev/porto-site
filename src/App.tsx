@@ -1,8 +1,9 @@
-import { Suspense, lazy, use, useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { Suspense, lazy, startTransition, use, useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { en, lastMerge, links, syncedAt } from './content'
 import type { Content, Lang } from './content/types'
 import { initialTab, isAdvancedSectionId, tabFromHash, tabIds, type Tab } from './content/sections'
 import { Simple } from './components/Simple'
+import { LoadErrorBoundary } from './components/LoadError'
 import { Inline } from './components/ui'
 
 // Loaders are shared so the idle prefetch warms exactly the chunks `lazy` wants.
@@ -17,6 +18,9 @@ const Ranking = lazy(loadRanking)
 // both React StrictMode's double render and repeated language switches.
 let ptPromise: Promise<{ pt: Content }> | undefined
 const loadPt = () => (ptPromise ??= import('./content/pt'))
+const resetPt = () => {
+  ptPromise = undefined
+}
 
 function useContent(lang: Lang): Content {
   // `use` is allowed to be conditional: it suspends the nearest boundary only
@@ -113,9 +117,11 @@ export default function App() {
   // The Suspense boundary lives inside App so `main.tsx` keeps a plain render
   // root; it only catches the PT content promise.
   return (
-    <Suspense fallback={<AppFallback />}>
-      <Page />
-    </Suspense>
+    <LoadErrorBoundary>
+      <Suspense fallback={<AppFallback />}>
+        <Page />
+      </Suspense>
+    </LoadErrorBoundary>
   )
 }
 
@@ -128,7 +134,9 @@ function Page() {
   // Warm PT when the pointer or keyboard focus reaches the PT toggle: the first
   // real toggle is then instant, while an untouched EN page requests nothing.
   const warmPt = useCallback(() => {
-    if (lang !== 'pt') void loadPt().catch(() => {})
+    // A failed warm-up must not poison the click: forget it so the real
+    // selection starts a fresh request.
+    if (lang !== 'pt') void loadPt().catch(resetPt)
   }, [lang])
 
   // A cold load on a section id (#state, #gates, ...) must render Advanced before scrolling:
@@ -198,7 +206,9 @@ function Page() {
   }, [])
 
   const selectLang = useCallback((next: Lang) => {
-    setLang(next)
+    // Keep the current page interactive until the PT chunk is ready, so the
+    // focused toggle is not unmounted by the Suspense fallback.
+    startTransition(() => setLang(next))
     // Write the language into the URL so a copied link keeps it; localStorage stays the default.
     const url = new URL(window.location.href)
     url.searchParams.set('lang', next)

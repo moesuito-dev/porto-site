@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "sync": "node scripts/sync.mjs",
     "test:head": "node scripts/check-head.mjs",
+    "test:bundle": "node scripts/check-bundle.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },
