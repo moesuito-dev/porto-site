@@ -1,7 +1,8 @@
 import data from './data.json'
 import { en } from './en'
 import { pt } from './pt'
-import type { Content, Lang, TaskState, Track } from './types'
+import type { Content, GateState, Lang, TaskState, Track } from './types'
+export type { GateState }
 
 export const content: Record<Lang, Content> = { pt, en }
 
@@ -24,7 +25,7 @@ export interface Task {
 export interface Gate {
   id: string
   name: string
-  state: string
+  state: GateState
 }
 
 export const tasks = data.tasks as Task[]
@@ -35,7 +36,6 @@ export interface LastMerge {
   at: string
   repo: string
   number: number
-  title: string
   url: string
 }
 export const lastMerge = (data.lastMerge ?? null) as LastMerge | null
@@ -45,7 +45,10 @@ export const trackOrder: Track[] = ['bench', 'study', 'poc', 'core']
 
 export function countBy(list: Task[]) {
   const n = Object.fromEntries(stateOrder.map((s) => [s, 0])) as Record<TaskState, number>
-  for (const t of list) n[t.state]++
+  for (const t of list) {
+    // Data is validated at sync time; ignore unknown states at runtime instead of creating NaN.
+    if (Object.hasOwn(n, t.state)) n[t.state]++
+  }
   return n
 }
 

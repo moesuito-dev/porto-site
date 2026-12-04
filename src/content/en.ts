@@ -86,7 +86,7 @@ export const en: Content = {
   effort: {
     title: 'Where the effort is (estimate)',
     intro:
-      'The task count above counts tasks, and tasks are not equal: most done so far are studies and bench work. This is an effort-weighted estimate (an estimate, not a measurement), updated at each milestone. Last updated 2026-12-02: V2 closed; gates G1 and G8 are green (2 of the 6 the cut needs).',
+      'The task count above counts tasks, and tasks are not equal: most done so far are studies and bench work. This is an effort-weighted estimate (an estimate, not a measurement), updated at each milestone.',
     head: ['Stage', 'What it is', 'Done', 'Share of total effort'],
     rows: [
       ['0–1: Bench and studies', 'measuring (harness, scenes, crash rate) and mapping the engine (reverse engineering, probes)', '~85%', '~15%'],

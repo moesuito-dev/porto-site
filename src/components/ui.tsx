@@ -115,8 +115,8 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
               <div key={tr} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm sm:grid-cols-[13rem_1fr_3.5rem]">
                 <span className="truncate text-muted">{c.tracks[tr]}</span>
                 <div className="flex h-2 overflow-hidden rounded-full bg-line">
-                  <div style={{ width: `${(100 * tn.done) / list.length}%`, background: stateColor.done }} />
-                  <div style={{ width: `${(100 * tn['in-progress']) / list.length}%`, background: stateColor['in-progress'] }} />
+                  <div style={{ width: `${list.length ? (100 * tn.done) / list.length : 0}%`, background: stateColor.done }} />
+                  <div style={{ width: `${list.length ? (100 * tn['in-progress']) / list.length : 0}%`, background: stateColor['in-progress'] }} />
                 </div>
                 <span className="num text-right text-ink-2">{tn.done}/{list.length}</span>
               </div>

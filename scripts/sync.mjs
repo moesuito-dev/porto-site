@@ -7,31 +7,19 @@
 //
 // Task state: "done"/"dropped" come from the task files; "in-progress", "free", "blocked" and
 // "needs-maintainer" come from the GitHub issues when the `gh` CLI is available and
-// authenticated, otherwise every open task is reported as "open".
+// authenticated. If `gh` is unavailable the sync fails instead of regressing every open
+// task to "open", unless SYNC_ALLOW_NO_GH=1 is set explicitly.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { parseFrontMatter, requireKeys } from './frontmatter.mjs'
 import { contributorRanking } from './ranking.mjs'
+import { validateData } from './validate-data.mjs'
 
 const porto = resolve(process.env.PORTO_DIR ?? '../porto')
 if (!existsSync(join(porto, 'docs/tasks'))) {
   console.error(`porto checkout not found at ${porto}; set PORTO_DIR`)
   process.exit(1)
-}
-
-function frontMatter(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)
-  if (!m) return null
-  const out = {}
-  for (const line of m[1].split(/\r?\n/)) {
-    const kv = line.match(/^(\w+):\s*(.*?)\s*(#.*)?$/)
-    if (!kv) continue
-    let v = kv[2].trim()
-    if (v.startsWith('[')) v = v.slice(1, -1).split(',').map((x) => x.trim().replace(/^"|"$/g, '')).filter(Boolean)
-    else v = v.replace(/^"|"$/g, '')
-    out[kv[1]] = v
-  }
-  return out
 }
 
 const tasks = []
@@ -40,8 +28,10 @@ for (const dir of readdirSync(join(porto, 'docs/tasks'))) {
   if (!statSync(full).isDirectory()) continue
   for (const f of readdirSync(full)) {
     if (!/^[MEVN]\d{2}[a-z]?-.*\.md$/.test(f)) continue
-    const fm = frontMatter(readFileSync(join(full, f), 'utf8'))
+    const fm = parseFrontMatter(readFileSync(join(full, f), 'utf8'))
     if (!fm || fm.kind === 'parent') continue
+    requireKeys(fm, ['id', 'title', 'track', 'stage'], f)
+    const field = (key) => fm[key] ?? fm[key.replaceAll('_', '-')]
     tasks.push({
       id: fm.id,
       title: fm.title,
@@ -49,9 +39,9 @@ for (const dir of readdirSync(join(porto, 'docs/tasks'))) {
       stage: Number(fm.stage),
       status: fm.status,
       issue: Number(fm.issue),
-      blockedBy: fm.blocked_by ?? [],
-      gates: fm.requires_gates ?? [],
-      feeds: fm.feeds_gates ?? [],
+      blockedBy: field('blocked_by') ?? [],
+      gates: field('requires_gates') ?? [],
+      feeds: field('feeds_gates') ?? [],
     })
   }
 }
@@ -64,8 +54,12 @@ try {
   })
   issues = new Map(JSON.parse(raw).flat().filter((i) => !i.pull_request).map((i) => [i.number, i]))
 } catch {
-  console.warn('gh not available: open tasks are reported as "open"')
+  /* handled below: refuse to write unless explicitly allowed */
 }
+if (!issues && process.env.SYNC_ALLOW_NO_GH !== '1') {
+  throw new Error('gh unavailable: refusing to regress live task states to "open"; set SYNC_ALLOW_NO_GH=1 to force')
+}
+if (!issues) console.warn('gh not available (SYNC_ALLOW_NO_GH=1): open tasks are reported as "open"')
 
 function liveState(issue) {
   const labels = issue.labels.map((l) => l.name)
@@ -108,12 +102,12 @@ function lastMergedPr(repo) {
   try {
     // `gh pr list` orders by creation, not by merge time: take a window and keep the latest merge.
     const prs = JSON.parse(
-      execFileSync('gh', ['pr', 'list', '--repo', repo, '--state', 'merged', '--limit', '30', '--json', 'number,title,mergedAt,url'], {
+      execFileSync('gh', ['pr', 'list', '--repo', repo, '--state', 'merged', '--limit', '100', '--json', 'number,mergedAt,url'], {
         encoding: 'utf8',
       }),
     )
     const pr = prs.sort((x, y) => Date.parse(y.mergedAt) - Date.parse(x.mergedAt))[0]
-    return pr ? { at: pr.mergedAt, repo, number: pr.number, title: pr.title, url: pr.url } : null
+    return pr ? { at: pr.mergedAt, repo, number: pr.number, url: pr.url } : null
   } catch {
     return null
   }
@@ -143,6 +137,8 @@ try {
 }
 
 const data = { syncedAt: new Date().toISOString(), lastMerge, tasks: out, gates, ranking }
+// Refuse to publish broken data: a bad reference or state is a sync bug, not a page value.
+validateData(out, gates)
 writeFileSync('src/content/data.json', JSON.stringify(data, null, 2) + '\n')
 const count = (s) => out.filter((t) => t.state === s).length
 console.log(

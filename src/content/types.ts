@@ -5,6 +5,7 @@ export type Lang = 'pt' | 'en'
 export type Evidence = 'measured' | 'estimate' | 'target'
 export type Track = 'bench' | 'study' | 'poc' | 'core'
 export type TaskState = 'done' | 'in-progress' | 'free' | 'blocked' | 'needs-maintainer' | 'open'
+export type GateState = 'green' | 'red' | 'at risk' | 'in progress' | 'not started'
 
 export interface Stat {
   value: string
@@ -43,7 +44,7 @@ export interface Content {
     nothingInProgress: string
     gatesTitle: string
     gatesGreen: string
-    gateStates: Record<string, string>
+    gateStates: Record<GateState, string>
     note: string
   }
   ranking: {
