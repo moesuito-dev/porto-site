@@ -19,7 +19,7 @@ test('task filter chips are pressed buttons in two distinctly labelled groups', 
   await expect(allTracks).toHaveAttribute('aria-pressed', 'false')
 
   await expect(page.getByRole('status')).toBeAttached()
-  await expect(page.getByRole('status')).toContainText('task files shown')
+  await expect(page.getByRole('status')).toContainText('tasks shown')
 })
 
 test('filtering by state updates the pressed chip and the result count', async ({ page }) => {
@@ -31,5 +31,5 @@ test('filtering by state updates the pressed chip and the result count', async (
 
   await expect(done).toHaveAttribute('aria-pressed', 'true')
   await expect(states.getByRole('button', { name: 'All states' })).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByRole('status')).toContainText(/\d+ task files shown/)
+  await expect(page.getByRole('status')).toContainText(/\d+ tasks shown/)
 })
