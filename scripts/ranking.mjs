@@ -4,7 +4,9 @@
 //   - size 0-6, computed here: (added lines of code + half the added lines of Markdown) / 250;
 //   - difficulty 0-10 and tests and evidence 0-4, graded by AI without seeing the author.
 // Paperwork (difficulty 0 or 1): all of a person's paperwork merged in one week (Monday to Sunday, UTC) is worth 1 point.
-// Reviews of someone else's merged pull request are worth 0, 1 or 3 points, once per pull request.
+// Reviews of someone else's merged pull request are worth 0, 1, 2, 3 or 5 points, once per pull request: 0 if it found
+// nothing to fix, 1 for a point to fix, 3 for a real technical error that was fixed, plus 2 for a test on the
+// reviewer's own machine with the machine, what was run and the result posted.
 // Ties: whoever had a pull request merged first. Excluded: moesuito (the maintainer; the agents also
 // open pull requests with that account) and bots.
 //
@@ -186,7 +188,7 @@ export function contributorRanking({ previous = null, porto }) {
   const reviewFile = join(dir, 'reviews.csv')
   if (existsSync(reviewFile)) {
     for (const r of parseCsv(readFileSync(reviewFile, 'utf8'))) {
-      reviewPoints.set(`${r.repo}#${r.number} ${r.reviewer}`, clamp(Number(r.points), 0, 3))
+      reviewPoints.set(`${r.repo}#${r.number} ${r.reviewer}`, clamp(Number(r.points), 0, 5))
     }
   }
   // Review grades are not listed one by one in data.json: without the file, keep each person's published sum.
