@@ -139,9 +139,10 @@ export const en: Content = {
         {
           name: "Reviews of someone else's pull request",
           levels: [
-            ['0', 'An empty approval or a generic comment.'],
-            ['1', 'Concrete content about that pull request, or only a detail: a broken link, wording.'],
+            ['0', 'An approval, praise or a summary.'],
+            ['1', 'A point to fix: a bug, a broken link, wording.'],
             ['3', 'It found a real technical error, and the error was fixed.'],
+            ['+2', "Tested on the reviewer's own machine, with the machine, what was run and the result posted."],
           ],
         },
       ],

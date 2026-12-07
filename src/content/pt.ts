@@ -140,9 +140,10 @@ export const pt: Content = {
         {
           name: 'Revisões de PRs de outra pessoa',
           levels: [
-            ['0', 'Aprovação vazia ou comentário genérico.'],
-            ['1', 'Conteúdo concreto sobre aquele PR, ou só um detalhe: um link quebrado, um texto.'],
+            ['0', 'Aprovação, elogio ou resumo.'],
+            ['1', 'Um ponto a corrigir: um erro, um link quebrado, um texto.'],
             ['3', 'Achou um erro técnico real, e ele foi corrigido.'],
+            ['+2', 'Testado na máquina de quem revisou, com a máquina, o que rodou e o resultado postados.'],
           ],
         },
       ],
