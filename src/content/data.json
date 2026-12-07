@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-07T14:46:14.710Z",
+  "syncedAt": "2026-12-07T14:47:47.305Z",
   "lastMerge": {
     "at": "2026-12-07T13:12:27Z",
     "repo": "moesuito-dev/porto",
@@ -1157,7 +1157,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-07T14:46:14.709Z",
+    "generatedAt": "2026-12-07T14:47:47.304Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1810,7 +1810,7 @@
         "rank": 3,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 283,
+        "points": 291,
         "prs": 28,
         "reviews": 49,
         "reviewPoints": 91,
@@ -1831,6 +1831,14 @@
             "difficulty": 6,
             "evidence": 3,
             "total": 13.8
+          },
+          {
+            "repo": "larp",
+            "number": 47,
+            "size": 3.6,
+            "difficulty": 6,
+            "evidence": 2,
+            "total": 11.6
           },
           {
             "repo": "victory-native",
@@ -2015,14 +2023,6 @@
             "difficulty": 3,
             "evidence": 1,
             "total": 4
-          },
-          {
-            "repo": "larp",
-            "number": 47,
-            "size": 3.6,
-            "difficulty": null,
-            "evidence": null,
-            "total": 3.6
           },
           {
             "repo": "porto",
