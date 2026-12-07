@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-07T01:40:34.538Z",
+  "syncedAt": "2026-12-07T03:21:18.687Z",
   "lastMerge": {
-    "at": "2026-12-07T01:35:23Z",
+    "at": "2026-12-07T03:01:40Z",
     "repo": "moesuito-dev/porto",
-    "number": 676
+    "number": 683
   },
   "trackCounts": {
     "bench": {
@@ -13,14 +13,14 @@
     },
     "study": {
       "done": 45,
+      "needs-maintainer": 1,
       "in-progress": 6,
       "blocked": 1
     },
     "poc": {
       "done": 13,
-      "in-progress": 14,
-      "free": 1,
-      "blocked": 2
+      "blocked": 5,
+      "in-progress": 15
     },
     "core": {
       "done": 68,
@@ -636,6 +636,18 @@
       "state": "open"
     },
     {
+      "id": "E25",
+      "track": "study",
+      "stage": 1,
+      "status": "open",
+      "blockedBy": [
+        "M24"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "needs-maintainer"
+    },
+    {
       "id": "V1",
       "track": "poc",
       "stage": 2,
@@ -981,7 +993,7 @@
       ],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "V29",
@@ -994,6 +1006,46 @@
       "gates": [],
       "feeds": [],
       "state": "in-progress"
+    },
+    {
+      "id": "V30",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [
+        "M24"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "blocked"
+    },
+    {
+      "id": "V31",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [
+        "V21e"
+      ],
+      "gates": [],
+      "feeds": [
+        "G5"
+      ],
+      "state": "blocked"
+    },
+    {
+      "id": "V32",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [
+        "V21e"
+      ],
+      "gates": [],
+      "feeds": [
+        "G5"
+      ],
+      "state": "blocked"
     },
     {
       "id": "N9",
@@ -1105,7 +1157,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-07T01:40:34.536Z",
+    "generatedAt": "2026-12-07T03:21:18.686Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1120,7 +1172,7 @@
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
         "points": 355,
         "prs": 45,
-        "reviews": 5,
+        "reviews": 7,
         "reviewPoints": 11,
         "firstMerge": "2026-12-01T21:19:43Z",
         "list": [
@@ -1492,7 +1544,7 @@
         "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
         "points": 271.7,
         "prs": 27,
-        "reviews": 49,
+        "reviews": 51,
         "reviewPoints": 91,
         "firstMerge": "2026-11-30T04:48:46Z",
         "list": [
@@ -1718,8 +1770,8 @@
         "rank": 3,
         "login": "julianu37",
         "avatar": "https://github.com/julianu37.png?size=96",
-        "points": 255.7,
-        "prs": 15,
+        "points": 263.8,
+        "prs": 18,
         "reviews": 108,
         "reviewPoints": 166,
         "firstMerge": "2026-12-05T10:45:04Z",
@@ -1797,6 +1849,14 @@
             "total": 5.7
           },
           {
+            "repo": "larp",
+            "number": 29,
+            "size": 0.7,
+            "difficulty": 3,
+            "evidence": 2,
+            "total": 5.7
+          },
+          {
             "repo": "porto",
             "number": 626,
             "size": 0.1,
@@ -1835,6 +1895,22 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3.2
+          },
+          {
+            "repo": "larp",
+            "number": 28,
+            "size": 1.4,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1.4
+          },
+          {
+            "repo": "larp",
+            "number": 38,
+            "size": 0.4,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
           },
           {
             "repo": "porto",
@@ -2160,7 +2236,7 @@
         "avatar": "https://github.com/telleszin.png?size=96",
         "points": 226,
         "prs": 24,
-        "reviews": 37,
+        "reviews": 42,
         "reviewPoints": 69,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
@@ -3439,7 +3515,7 @@
         "avatar": "https://github.com/Personed.png?size=96",
         "points": 84.9,
         "prs": 14,
-        "reviews": 4,
+        "reviews": 7,
         "reviewPoints": 6,
         "firstMerge": "2026-11-30T00:32:47Z",
         "list": [
