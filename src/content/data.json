@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-06T23:40:31.764Z",
+  "syncedAt": "2026-12-07T00:44:20.735Z",
   "lastMerge": {
-    "at": "2026-12-06T23:36:05Z",
+    "at": "2026-12-06T23:54:13Z",
     "repo": "moesuito-dev/porto",
-    "number": 665
+    "number": 670
   },
   "trackCounts": {
     "bench": {
@@ -18,9 +18,8 @@
     },
     "poc": {
       "done": 13,
-      "in-progress": 10,
-      "blocked": 3,
-      "free": 1
+      "blocked": 6,
+      "in-progress": 11
     },
     "core": {
       "done": 68,
@@ -856,7 +855,7 @@
       "feeds": [
         "G5"
       ],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "V21c",
@@ -958,6 +957,42 @@
       "gates": [],
       "feeds": [],
       "state": "in-progress"
+    },
+    {
+      "id": "V27",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [
+        "M24"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "open"
+    },
+    {
+      "id": "V28",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [
+        "M24"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "open"
+    },
+    {
+      "id": "V29",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [
+        "M24"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "open"
     },
     {
       "id": "N9",
@@ -1069,7 +1104,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-06T23:40:31.763Z",
+    "generatedAt": "2026-12-07T00:44:20.733Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1990,10 +2025,10 @@
         "rank": 4,
         "login": "julianu37",
         "avatar": "https://github.com/julianu37.png?size=96",
-        "points": 249.7,
+        "points": 252.7,
         "prs": 15,
         "reviews": 105,
-        "reviewPoints": 160,
+        "reviewPoints": 163,
         "firstMerge": "2026-12-05T10:45:04Z",
         "list": [
           {
@@ -2270,10 +2305,10 @@
         "rank": 6,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 223,
+        "points": 224,
         "prs": 24,
         "reviews": 35,
-        "reviewPoints": 66,
+        "reviewPoints": 67,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
           {
@@ -3401,10 +3436,10 @@
         "rank": 15,
         "login": "Personed",
         "avatar": "https://github.com/Personed.png?size=96",
-        "points": 83.9,
+        "points": 84.9,
         "prs": 14,
         "reviews": 4,
-        "reviewPoints": 5,
+        "reviewPoints": 6,
         "firstMerge": "2026-11-30T00:32:47Z",
         "list": [
           {
