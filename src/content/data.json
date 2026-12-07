@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-07T14:42:06.707Z",
+  "syncedAt": "2026-12-07T14:46:14.710Z",
   "lastMerge": {
     "at": "2026-12-07T13:12:27Z",
     "repo": "moesuito-dev/porto",
@@ -1157,7 +1157,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-07T14:42:06.706Z",
+    "generatedAt": "2026-12-07T14:46:14.709Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -2046,10 +2046,10 @@
         "rank": 4,
         "login": "julianu37",
         "avatar": "https://github.com/julianu37.png?size=96",
-        "points": 265,
+        "points": 268,
         "prs": 21,
         "reviews": 117,
-        "reviewPoints": 135,
+        "reviewPoints": 138,
         "firstMerge": "2026-12-05T10:45:04Z",
         "list": [
           {
