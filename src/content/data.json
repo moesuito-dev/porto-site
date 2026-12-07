@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-07T19:15:22.217Z",
+  "syncedAt": "2026-12-07T19:31:35.131Z",
   "lastMerge": {
-    "at": "2026-12-07T19:08:13Z",
+    "at": "2026-12-07T19:28:50Z",
     "repo": "moesuito-dev/porto",
-    "number": 690
+    "number": 695
   },
   "trackCounts": {
     "bench": {
@@ -659,7 +659,7 @@
       ],
       "gates": [],
       "feeds": [],
-      "state": "open"
+      "state": "free"
     },
     {
       "id": "E27",
@@ -671,7 +671,7 @@
       ],
       "gates": [],
       "feeds": [],
-      "state": "open"
+      "state": "blocked"
     },
     {
       "id": "V1",
@@ -1084,7 +1084,7 @@
       ],
       "gates": [],
       "feeds": [],
-      "state": "open"
+      "state": "blocked"
     },
     {
       "id": "V34",
@@ -1096,7 +1096,7 @@
       ],
       "gates": [],
       "feeds": [],
-      "state": "open"
+      "state": "free"
     },
     {
       "id": "N9",
@@ -1208,7 +1208,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-07T19:15:22.216Z",
+    "generatedAt": "2026-12-07T19:31:35.130Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1221,8 +1221,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 404,
-        "prs": 52,
+        "points": 411.1,
+        "prs": 53,
         "reviews": 8,
         "reviewPoints": 17,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1458,6 +1458,14 @@
             "difficulty": 4,
             "evidence": 3,
             "total": 7.2
+          },
+          {
+            "repo": "larp",
+            "number": 57,
+            "size": 0.1,
+            "difficulty": 3,
+            "evidence": 4,
+            "total": 7.1
           },
           {
             "repo": "victory-native",
@@ -1877,10 +1885,10 @@
         "rank": 3,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 291,
+        "points": 292,
         "prs": 28,
-        "reviews": 54,
-        "reviewPoints": 91,
+        "reviews": 56,
+        "reviewPoints": 92,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
           {
