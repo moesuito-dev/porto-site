@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-08T15:32:45.179Z",
+  "syncedAt": "2026-12-08T16:31:32.730Z",
   "lastMerge": {
     "at": "2026-12-08T14:14:20Z",
     "repo": "moesuito-dev/porto",
@@ -1217,7 +1217,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T15:32:45.178Z",
+    "generatedAt": "2026-12-08T16:31:32.729Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1231,8 +1231,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 610.7,
-        "prs": 78,
+        "points": 626.4,
+        "prs": 80,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1479,6 +1479,14 @@
           },
           {
             "repo": "larp",
+            "number": 79,
+            "size": 0.7,
+            "difficulty": 5,
+            "evidence": 3,
+            "total": 8.7
+          },
+          {
+            "repo": "larp",
             "number": 74,
             "size": 0.5,
             "difficulty": 5,
@@ -1648,6 +1656,14 @@
           {
             "repo": "porto",
             "number": 441,
+            "size": 0,
+            "difficulty": 4,
+            "evidence": 3,
+            "total": 7
+          },
+          {
+            "repo": "porto-re",
+            "number": 16,
             "size": 0,
             "difficulty": 4,
             "evidence": 3,
@@ -1867,8 +1883,8 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 347.7,
-        "prs": 33,
+        "points": 358.5,
+        "prs": 34,
         "reviews": 73,
         "reviewPoints": 114,
         "firstMerge": "2026-12-02T21:49:12Z",
@@ -1896,6 +1912,14 @@
             "difficulty": 6,
             "evidence": 2,
             "total": 11.6
+          },
+          {
+            "repo": "larp",
+            "number": 80,
+            "size": 2.8,
+            "difficulty": 6,
+            "evidence": 2,
+            "total": 10.8
           },
           {
             "repo": "victory-native",
@@ -2145,7 +2169,7 @@
         "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
         "points": 325.7,
         "prs": 27,
-        "reviews": 75,
+        "reviews": 76,
         "reviewPoints": 145,
         "firstMerge": "2026-11-30T04:48:46Z",
         "list": [
@@ -4276,8 +4300,8 @@
       },
       {
         "rank": 17,
-        "login": "Hexcess",
-        "avatar": "https://github.com/Hexcess.png?size=96",
+        "login": "hexcess",
+        "avatar": "https://github.com/hexcess.png?size=96",
         "points": 71,
         "prs": 11,
         "reviews": 2,
