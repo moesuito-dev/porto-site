@@ -13,18 +13,17 @@
 <text class="big" x="24" y="46">81%</text>
 <text class="t" x="116" y="32">Porto progress</text>
 <text class="s" x="796" y="32" text-anchor="end">as of porto 17d2d70 · 2026-12-08</text>
-<text class="s" x="116" y="51">167 of 205 tasks done · 27 in progress · 1 free to claim</text>
+<text class="s" x="116" y="51">167 of 205 tasks done · 28 in progress · 0 free to claim</text>
 <rect class="bg" x="24" y="68" width="772" height="16" rx="8"/>
 <clipPath id="bar"><rect x="24" y="68" width="772" height="16" rx="8"/></clipPath>
 <g clip-path="url(#bar)">
 <rect x="24" y="68" width="628.9" height="16" fill="#7b2ff7"/>
-<rect x="652.9" y="68" width="101.7" height="16" fill="#f2b300"/>
-<rect x="754.6" y="68" width="3.8" height="16" fill="#05b8c6"/>
+<rect x="652.9" y="68" width="105.4" height="16" fill="#f2b300"/>
 <rect x="758.3" y="68" width="37.7" height="16" fill="#8c7ea8"/>
 </g>
 <rect x="24" y="98" width="11" height="11" rx="3" fill="#7b2ff7"/><text class="s" x="40" y="108">Done 167</text>
-<rect x="112" y="98" width="11" height="11" rx="3" fill="#f2b300"/><text class="s" x="128" y="108">In progress 27</text>
-<rect x="238" y="98" width="11" height="11" rx="3" fill="#05b8c6"/><text class="s" x="254" y="108">Free 1</text>
+<rect x="112" y="98" width="11" height="11" rx="3" fill="#f2b300"/><text class="s" x="128" y="108">In progress 28</text>
+<rect x="238" y="98" width="11" height="11" rx="3" fill="#05b8c6"/><text class="s" x="254" y="108">Free 0</text>
 <rect x="313" y="98" width="11" height="11" rx="3" fill="#8c7ea8"/><text class="s" x="329" y="108">Blocked 10</text>
 <rect x="413" y="98" width="11" height="11" rx="3" fill="#ff8c42"/><text class="s" x="429" y="108">Needs maintainer 0</text>
 <text class="s" x="24" y="150">Bench (M)</text><rect class="bg" x="214" y="140" width="512" height="10" rx="5"/>
@@ -34,7 +33,7 @@
 <clipPath id="cstudy"><rect x="214" y="166" width="512" height="10" rx="5"/></clipPath><g clip-path="url(#cstudy)"><rect x="214" y="166" width="418.9" height="10" fill="#7b2ff7"/><rect x="632.9" y="166" width="74.5" height="10" fill="#f2b300"/></g>
 <text class="s" x="796" y="176" text-anchor="end">45/55</text>
 <text class="s" x="24" y="202">Proofs: LARP and VIctory (V)</text><rect class="bg" x="214" y="192" width="512" height="10" rx="5"/>
-<clipPath id="cpoc"><rect x="214" y="192" width="512" height="10" rx="5"/></clipPath><g clip-path="url(#cpoc)"><rect x="214" y="192" width="219.4" height="10" fill="#7b2ff7"/><rect x="433.4" y="192" width="204.8" height="10" fill="#f2b300"/></g>
+<clipPath id="cpoc"><rect x="214" y="192" width="512" height="10" rx="5"/></clipPath><g clip-path="url(#cpoc)"><rect x="214" y="192" width="219.4" height="10" fill="#7b2ff7"/><rect x="433.4" y="192" width="219.4" height="10" fill="#f2b300"/></g>
 <text class="s" x="796" y="202" text-anchor="end">15/35</text>
 <text class="s" x="24" y="228">Porto core (N)</text><rect class="bg" x="214" y="218" width="512" height="10" rx="5"/>
 <clipPath id="ccore"><rect x="214" y="218" width="512" height="10" rx="5"/></clipPath><g clip-path="url(#ccore)"><rect x="214" y="218" width="476.9" height="10" fill="#7b2ff7"/><rect x="690.9" y="218" width="21" height="10" fill="#f2b300"/></g>
