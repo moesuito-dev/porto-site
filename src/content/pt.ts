@@ -75,7 +75,7 @@ export const pt: Content = {
     eyebrow: 'Quem contribui',
     title: 'Ranking de contribuidores',
     intro:
-      'Cada PR mesclado em `porto`, `victory-native`, `porto-site`, `victory-native-prd` e `larp` vale de **1 a 20 pontos**. Toque em uma pessoa para ver as notas de cada PR.',
+      'Cada PR mesclado em `porto`, `victory-native`, `porto-site`, `victory-native-prd`, `larp` e `porto-re` vale de **1 a 20 pontos**. Toque em uma pessoa para ver as notas de cada PR.',
     rule: [
       '**Tamanho, de 0 a 6:** as linhas de código adicionadas, mais metade das linhas de documentação, divididas por 250. Arquivos gerados e de dados não contam.',
       '**Dificuldade, de 0 a 10:** de um erro de digitação até algo que ninguém tinha conseguido.',

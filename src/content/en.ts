@@ -74,7 +74,7 @@ export const en: Content = {
     eyebrow: 'Who contributes',
     title: 'Contributor ranking',
     intro:
-      'Each pull request merged into `porto`, `victory-native`, `porto-site`, `victory-native-prd` and `larp` is worth **1 to 20 points**. Tap a person to see the grades of each pull request.',
+      'Each pull request merged into `porto`, `victory-native`, `porto-site`, `victory-native-prd`, `larp` and `porto-re` is worth **1 to 20 points**. Tap a person to see the grades of each pull request.',
     rule: [
       '**Size, 0 to 6:** the added lines of code, plus half the added lines of documentation, divided by 250. Generated and data files do not count.',
       '**Difficulty, 0 to 10:** from a typo to something nobody had managed.',
