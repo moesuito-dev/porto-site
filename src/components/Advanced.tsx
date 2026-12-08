@@ -22,15 +22,14 @@ export function Advanced({ c }: { c: Content }) {
   }
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-        <div className="wrap relative py-14 sm:py-20">
+      <section className="relative">
+        <div className="wrap relative pt-16 pb-14 sm:pt-28 sm:pb-20">
           <p className="enter mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">plan · v3</p>
-          <h1 className="enter enter-2 max-w-3xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{a.intro.title}</h1>
+          <h1 className="enter enter-2 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl">{a.intro.title}</h1>
           <p className="enter enter-3 mt-6 max-w-3xl text-lg leading-relaxed text-ink-2"><Inline text={a.intro.lead} /></p>
           <nav className="enter enter-3 mt-8 flex flex-wrap gap-2" aria-label={a.intro.title}>
             {advancedSectionIds.map((id) => (
-              <a key={id} href={`#${id}`} className="rounded-full border border-line bg-panel px-3 py-1 text-xs text-ink-2 transition hover:border-accent/50 hover:text-ink">
+              <a key={id} href={`#${id}`} className="glass rounded-full px-3.5 py-1.5 text-xs text-ink-2 shadow-none transition hover:text-white">
                 {id === 'effort' ? c.effort.title : (a[id] as { title: string }).title}
               </a>
             ))}
@@ -71,8 +70,8 @@ export function Advanced({ c }: { c: Content }) {
           {[...a.architecture.layers].reverse().map((l, i) => (
             <div
               key={l.name}
-              className="grid gap-2 rounded-xl border border-line bg-panel px-5 py-4 sm:grid-cols-[11rem_1fr_12rem] sm:items-center"
-              style={{ borderLeft: `3px solid rgb(94 234 212 / ${0.9 - i * 0.2})` }}
+              className="grid gap-2 glass rounded-2xl shadow-none px-5 py-4 sm:grid-cols-[11rem_1fr_12rem] sm:items-center"
+              style={{ borderLeft: `3px solid rgb(255 60 172 / ${0.9 - i * 0.2})` }}
             >
               <span className="font-mono text-sm font-semibold text-ink">{l.name}</span>
               <span className="text-sm text-ink-2">{l.what}</span>
@@ -152,7 +151,7 @@ export function Advanced({ c }: { c: Content }) {
         </div>
         <ol className="mt-6 grid gap-2">
           {a.work.stages.map((s) => (
-            <li key={s.name} className="grid gap-2 rounded-xl border border-line bg-panel px-5 py-4 md:grid-cols-[13rem_1fr_16rem]">
+            <li key={s.name} className="grid gap-2 glass rounded-2xl shadow-none px-5 py-4 md:grid-cols-[13rem_1fr_16rem]">
               <span className="font-semibold text-ink">{s.name}</span>
               <span className="text-sm text-ink-2"><Inline text={s.what} /></span>
               <span className="text-xs text-muted md:text-right"><Inline text={s.ends} /></span>
@@ -211,7 +210,7 @@ export function Advanced({ c }: { c: Content }) {
       <Section id="decisions" eyebrow="decisions" title={a.decisions.title} intro={a.decisions.intro}>
         <div className="grid gap-2 md:grid-cols-2">
           {a.decisions.items.map((d) => (
-            <div key={d.id} className="flex items-start gap-3 rounded-xl border border-line bg-panel px-4 py-3">
+            <div key={d.id} className="flex items-start gap-3 glass rounded-2xl shadow-none px-4 py-3">
               <span className="font-mono text-xs text-accent">ADR {d.id}</span>
               <span className="flex-1 text-sm text-ink-2"><Inline text={d.title} /></span>
               {d.proposed && <span className="rounded-full border border-dashed border-amber-300/50 px-2 py-0.5 text-[11px] text-amber-200">proposed</span>}
@@ -311,7 +310,7 @@ function TaskList({ c }: { c: Content }) {
       <p role="status" className="sr-only">{list.length} {c.advanced.tasks.results}</p>
       <ul className="mt-5 grid gap-2 md:grid-cols-2">
         {list.map((t) => (
-          <li key={t.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3">
+          <li key={t.id} className="flex flex-wrap items-center gap-3 glass rounded-2xl shadow-none px-4 py-3">
             <span className="w-12 shrink-0 font-mono text-sm font-semibold text-accent">{t.id}</span>
             <span className="min-w-0 flex-1 text-sm text-ink-2">
               {c.advanced.tasks.labels[t.id] ?? c.tracks[t.track]}

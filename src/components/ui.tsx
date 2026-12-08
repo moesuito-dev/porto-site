@@ -61,7 +61,7 @@ export const gateFallback = gateStyle['not started']
 
 export function Section({ id, eyebrow, title, intro, children }: { id?: string; eyebrow?: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-line-soft py-16 sm:py-20">
+    <section id={id} className="scroll-mt-24 py-20 sm:py-28">
       <div className="wrap">
         {eyebrow && <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent [text-shadow:0_0_12px_rgb(255_60_172/0.5)]">{eyebrow}</p>}
         <h2 className="max-w-3xl text-2xl font-semibold tracking-tight text-ink text-balance sm:text-3xl">{title}</h2>
@@ -77,7 +77,7 @@ export function Section({ id, eyebrow, title, intro, children }: { id?: string; 
 }
 
 export function Card({ children, className = '', ...rest }: ComponentProps<'div'>) {
-  return <div className={`rounded-2xl border border-line bg-panel bg-linear-to-b from-panel-2/70 to-panel p-5 sm:p-6 ${className}`} {...rest}>{children}</div>
+  return <div className={`glass rounded-[20px] p-5 sm:p-7 ${className}`} {...rest}>{children}</div>
 }
 
 /** The plan's progress: stacked bar, per-track bars, gate pills. Same colours as the README card. */
@@ -193,5 +193,23 @@ export function EffortSection({ c, id, eyebrow }: { c: Content; id?: string; eye
         </table>
       </Card>
     </Section>
+  )
+}
+
+/** Small line icons (our own drawings), sized by the parent's font size. */
+export function Icon({ name, className = 'size-4' }: { name: 'arrow' | 'chat' | 'play' | 'doc'; className?: string }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden {...common}>
+      {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
+      {name === 'chat' && <path d="M4 5h16v11H9l-5 4z M8 10h.01M12 10h.01M16 10h.01" />}
+      {name === 'play' && (
+        <>
+          <rect x="2.5" y="5" width="19" height="14" rx="4" />
+          <path d="M10 9.5v5l4.5-2.5z" fill="currentColor" />
+        </>
+      )}
+      {name === 'doc' && <path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6M10 17h6" />}
+    </svg>
   )
 }

@@ -1,64 +1,41 @@
 import type { Content, Lang } from '../content/types'
 import { links } from '../content'
-import { Card, EffortSection, EvidenceBadge, Inline, ProgressCard, Section } from './ui'
+import { Card, EffortSection, EvidenceBadge, Icon, Inline, ProgressCard, Section } from './ui'
 
 export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdvanced: () => void }) {
   const game = lang === 'pt' ? 'jogo' : 'game'
   const s = c.simple
   return (
     <>
-      {/* Hero: the logo over a neon Miami night (sky, sun, grid and palms drawn in CSS/SVG, see index.css) */}
-      <section className="relative overflow-hidden">
-        <div className="hero-sky pointer-events-none absolute inset-0" aria-hidden />
-        <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden>
-          <div className="hero-sun absolute bottom-10 left-1/2 -translate-x-1/2 sm:bottom-12" />
-          <Palms />
-          <div className="hero-floor absolute inset-x-0 bottom-0 h-20 overflow-hidden sm:h-24" />
-        </div>
-        <div className="wrap relative grid gap-12 pt-12 pb-80 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-          <div>
-            <img
-              src={`${import.meta.env.BASE_URL}brand/porto-logo.png`}
-              srcSet={`${import.meta.env.BASE_URL}brand/porto-logo.png 1x, ${import.meta.env.BASE_URL}brand/porto-logo@2x.png 2x`}
-              alt="Porto"
-              width={600}
-              height={359}
-              fetchPriority="high"
-              className="enter mb-8 h-auto w-60 drop-shadow-[0_0_28px_rgb(255_60_172/0.35)] sm:w-80"
-            />
-            <p className="enter mb-5 font-mono text-xs uppercase tracking-[0.2em] text-accent">{s.hero.eyebrow}</p>
-            <h1 className="enter enter-2 text-4xl font-semibold leading-[1.08] tracking-tight text-ink text-balance sm:text-5xl">{s.hero.title}</h1>
-            <p className="enter enter-3 mt-6 max-w-xl text-lg leading-relaxed text-ink-2 text-pretty">
-              <Inline text={s.hero.lead} />
-            </p>
-            <div className="enter enter-3 mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onAdvanced}
-                className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink shadow-[0_0_20px_rgb(255_60_172/0.45)] transition hover:bg-accent-strong"
-              >
-                {s.hero.ctaAdvanced} →
-              </button>
-              <a
-                href={links.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl border border-line bg-panel/80 px-5 py-3 text-sm font-semibold text-ink transition hover:border-[#5865f2] hover:text-white"
-              >
-                {s.hero.ctaDiscord} ↗
-              </a>
-              <a
-                href={links.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl border border-line bg-panel/80 px-5 py-3 text-sm font-semibold text-ink transition hover:border-[#ff0000] hover:text-white"
-              >
-                {s.hero.ctaYoutube} ↗
-              </a>
-            </div>
+      {/* Hero: the logo, a two-tone title and the calls to action over the photo backdrop (App renders it) */}
+      <section className="relative">
+        <div className="wrap flex min-h-[calc(100svh-7rem)] flex-col items-center justify-center pt-14 pb-20 text-center sm:pt-20">
+          <img
+            src={`${import.meta.env.BASE_URL}brand/porto-logo.png`}
+            srcSet={`${import.meta.env.BASE_URL}brand/porto-logo.png 1x, ${import.meta.env.BASE_URL}brand/porto-logo@2x.png 2x`}
+            alt="Porto"
+            width={600}
+            height={359}
+            fetchPriority="high"
+            className="enter mb-8 h-auto w-44 drop-shadow-[0_0_30px_rgb(255_60_172/0.4)] sm:w-56"
+          />
+          <p className="enter glass mb-7 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-2 shadow-none">{s.hero.eyebrow}</p>
+          <TwoToneTitle text={s.hero.title} />
+          <p className="enter enter-3 mt-7 max-w-2xl text-base leading-relaxed text-ink-2 text-pretty sm:text-lg">
+            <Inline text={s.hero.lead} />
+          </p>
+          <div className="enter enter-3 mt-9 flex flex-wrap justify-center gap-3">
+            <button type="button" onClick={onAdvanced} className="btn-primary">
+              {s.hero.ctaAdvanced} <Icon name="arrow" />
+            </button>
+            <a href={links.discord} target="_blank" rel="noopener noreferrer" className="btn-glass">
+              <Icon name="chat" /> {s.hero.ctaDiscord} <span aria-hidden className="text-muted">↗</span>
+            </a>
+            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="btn-glass">
+              <Icon name="play" /> {s.hero.ctaYoutube} <span aria-hidden className="text-muted">↗</span>
+            </a>
           </div>
-          <div className="enter enter-3">
+          <div className="enter enter-3 mt-16 w-full max-w-3xl text-left">
             <ProgressCard c={c} compact />
           </div>
         </div>
@@ -207,13 +184,13 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             </Card>
           ))}
         </div>
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#5865f2]/40 bg-[#5865f2]/10 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass mt-6 flex flex-col gap-4 rounded-[20px] p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-relaxed text-ink-2">{s.help.cta}</p>
           <a
             href={links.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-xl bg-[#5865f2] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#4752c4]"
+            className="shrink-0 rounded-full bg-[#5865f2] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#4752c4]"
           >
             {c.meta.discord} ↗
           </a>
@@ -221,7 +198,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             href={links.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-xl bg-[#cc0000] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#a30000]"
+            className="shrink-0 rounded-full bg-[#cc0000] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#a30000]"
           >
             {c.meta.youtube} ↗
           </a>
@@ -232,7 +209,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       <Section eyebrow="10" title={s.faq.title}>
         <div className="grid gap-3 md:grid-cols-2">
           {s.faq.items.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-line bg-panel p-5 open:border-accent/30">
+            <details key={f.q} className="glass group rounded-[20px] p-5">
               <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
                 <span className="mr-2 inline-block text-accent transition group-open:rotate-45" aria-hidden>+</span>
                 {f.q}
@@ -269,27 +246,21 @@ function FlowLine({ slow = false, game }: { slow?: boolean; game: string }) {
   )
 }
 
-/** Two palm silhouettes framing the hero sun (our own drawing, decorative). */
-function Palms() {
-  const palm = (
-    <>
-      <path d="M62 300 C64 230 70 160 92 92 L98 94 C78 160 72 230 72 300 Z" />
-      <path d="M95 92 C70 70 40 72 8 96 C40 82 66 84 92 98 Z" />
-      <path d="M95 92 C78 60 50 44 18 46 C50 56 72 72 90 98 Z" />
-      <path d="M95 92 C104 58 128 38 162 34 C132 50 112 70 100 98 Z" />
-      <path d="M95 92 C124 74 156 78 186 104 C156 92 126 90 100 100 Z" />
-      <path d="M95 92 C110 104 120 128 118 158 C108 130 100 112 92 100 Z" />
-      <path d="M95 92 C82 104 70 124 66 150 C64 124 76 104 90 96 Z" />
-    </>
-  )
+
+/** The hero title in two tones: up to the first comma in white, the rest in the sunset gradient. */
+function TwoToneTitle({ text }: { text: string }) {
+  const cut = text.indexOf(', ')
+  const first = cut > 0 ? text.slice(0, cut + 1) : text
+  const rest = cut > 0 ? text.slice(cut + 2) : ''
   return (
-    <>
-      <svg viewBox="0 0 200 300" className="absolute bottom-20 left-[2%] hidden h-48 fill-[#0b0419] sm:block md:left-[6%] sm:bottom-24 lg:h-56" aria-hidden>
-        {palm}
-      </svg>
-      <svg viewBox="0 0 200 300" className="absolute bottom-20 right-[3%] hidden h-36 -scale-x-100 fill-[#0b0419] sm:block md:right-[8%] sm:bottom-24 lg:h-44" aria-hidden>
-        {palm}
-      </svg>
-    </>
+    <h1 className="enter enter-2 max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">
+      <span className="text-white">{first}</span>
+      {rest && (
+        <>
+          {' '}
+          <span className="text-sunset block pb-1">{rest}</span>
+        </>
+      )}
+    </h1>
   )
 }

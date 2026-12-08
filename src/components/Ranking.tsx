@@ -50,11 +50,10 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
   const r = c.ranking
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-        <div className="wrap relative py-14 sm:py-20">
+      <section className="relative">
+        <div className="wrap relative pt-16 pb-14 sm:pt-28 sm:pb-20">
           <p className="enter mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">{r.eyebrow}</p>
-          <h1 className="enter enter-2 max-w-3xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{r.title}</h1>
+          <h1 className="enter enter-2 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl">{r.title}</h1>
           <p className="enter enter-3 mt-6 max-w-3xl text-lg leading-relaxed text-ink-2"><Inline text={r.intro} /></p>
           <ul className="enter enter-3 mt-6 max-w-3xl space-y-2 text-sm leading-relaxed text-muted">
             {r.rule.map((line) => (
@@ -67,18 +66,17 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
         </div>
       </section>
 
-      <section className="border-t border-line-soft py-12 sm:py-16" aria-label={r.title}>
+      <section className="py-10 sm:py-14" aria-label={r.title}>
         <div className="wrap">
         {!ranking || ranking.rows.length === 0 ? (
           <p className="text-muted">{r.empty}</p>
         ) : (
           <>
-            <Card className="p-0 sm:p-0">
-              <ol>
+            <ol className="grid gap-2.5">
                 {ranking.rows.map((row) => (
-                  <li key={row.login} className="border-b border-line-soft last:border-0">
+                  <li key={row.login} className="glass overflow-hidden rounded-2xl">
                     <details className="group">
-                      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 transition hover:bg-panel-2 sm:px-5 [&::-webkit-details-marker]:hidden">
+                      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 transition hover:bg-white/5 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
                         <span className={`num w-7 shrink-0 font-semibold ${podium[row.rank - 1] ?? 'text-muted'}`}>{row.rank}</span>
                         <img src={row.avatar} alt="" width={32} height={32} loading="lazy" className="size-8 shrink-0 rounded-full border border-line bg-panel-2" />
                         <span className="min-w-0 flex-1">
@@ -94,7 +92,7 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
                         <span className="shrink-0 text-muted transition group-open:rotate-90" aria-hidden>›</span>
                         <span className="sr-only">{r.detail.hint}</span>
                       </summary>
-                      <div className="border-t border-line-soft px-4 py-4 sm:px-5">
+                      <div className="border-t border-white/10 px-4 py-4 sm:px-6">
                         {row.list.length > 0 && <Grades row={row} c={c} lang={lang} />}
                         <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-muted">
                           <span>{r.detail.reviewPoints}: <span className="num text-ink-2">{formatPoints(row.reviewPoints, lang)}</span></span>
@@ -104,8 +102,7 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
                     </details>
                   </li>
                 ))}
-              </ol>
-            </Card>
+            </ol>
             <p className="mt-4 text-xs text-muted">
               {r.generated} <time dateTime={ranking.generatedAt}>{formatDateTime(ranking.generatedAt, lang)}</time>
             </p>
@@ -114,7 +111,7 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
         </div>
       </section>
 
-      <section className="border-t border-line-soft py-12 sm:py-16" aria-labelledby="ranking-prizes">
+      <section className="py-16 sm:py-24" aria-labelledby="ranking-prizes">
         <div className="wrap">
           <h2 id="ranking-prizes" className="text-2xl font-semibold tracking-tight text-ink">{r.prizes.title}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{r.prizes.intro}</p>
