@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-08T10:34:35.314Z",
+  "syncedAt": "2026-12-08T11:34:33.022Z",
   "lastMerge": {
-    "at": "2026-12-08T10:26:05Z",
+    "at": "2026-12-08T11:28:49Z",
     "repo": "moesuito-dev/porto",
-    "number": 707
+    "number": 709
   },
   "trackCounts": {
     "bench": {
@@ -1205,7 +1205,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T10:34:35.313Z",
+    "generatedAt": "2026-12-08T11:34:33.021Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1218,8 +1218,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 518.8,
-        "prs": 66,
+        "points": 533,
+        "prs": 68,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1473,6 +1473,14 @@
             "total": 8
           },
           {
+            "repo": "porto",
+            "number": 709,
+            "size": 0,
+            "difficulty": 5,
+            "evidence": 3,
+            "total": 8
+          },
+          {
             "repo": "larp",
             "number": 36,
             "size": 1.8,
@@ -1583,6 +1591,14 @@
             "difficulty": 3,
             "evidence": 3,
             "total": 6.5
+          },
+          {
+            "repo": "larp",
+            "number": 72,
+            "size": 0.2,
+            "difficulty": 3,
+            "evidence": 3,
+            "total": 6.2
           },
           {
             "repo": "porto",
@@ -1758,8 +1774,8 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 330,
-        "prs": 31,
+        "points": 340.6,
+        "prs": 32,
         "reviews": 73,
         "reviewPoints": 114,
         "firstMerge": "2026-12-02T21:49:12Z",
@@ -1795,6 +1811,14 @@
             "difficulty": 7,
             "evidence": 1,
             "total": 10.7
+          },
+          {
+            "repo": "larp",
+            "number": 69,
+            "size": 3.6,
+            "difficulty": 5,
+            "evidence": 2,
+            "total": 10.6
           },
           {
             "repo": "victory-native",
@@ -3525,10 +3549,10 @@
         "rank": 12,
         "login": "Personed",
         "avatar": "https://github.com/Personed.png?size=96",
-        "points": 124.7,
+        "points": 127.7,
         "prs": 18,
-        "reviews": 17,
-        "reviewPoints": 29,
+        "reviews": 18,
+        "reviewPoints": 32,
         "firstMerge": "2026-11-30T00:32:47Z",
         "list": [
           {
