@@ -17,7 +17,7 @@ npm run preview    # serves dist/ at http://localhost:4173/porto-site/
 
 ## Update the content
 
-- **The picture behind the top of the page:** put a new file in `public/hero/` (about 16:9, at most 300 KB, WebP or JPG) and point `heroImage` in `src/content/hero.ts` at it. Gameplay captures only, never the game's key art, logo or promo images.
+- **The picture behind the top of the page:** put a new file in `public/hero/` (about 16:9, at most 300 KB, WebP or JPG) and point `heroImage` in `src/content/hero.ts` at it. Gameplay captures or official screenshots (the maintainer's decision), never an image that is only the game's logo; note the source in the PR.
 - **Texts:** `src/content/pt.ts` and `src/content/en.ts`. Both follow `src/content/types.ts`, so the build fails if a text exists in one language and not in the other. Inside a text, `**bold**` and `` `code` `` are rendered.
 - **Progress (tasks and gates): two generated files, never edited by hand.**
   - `src/content/data.json`, the data behind the page;

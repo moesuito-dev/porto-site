@@ -45,7 +45,8 @@
 @layer base {
   html {
     color-scheme: dark;
-    scroll-behavior: smooth;
+    /* keyboard focus and anchors never land under the sticky header */
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -67,6 +68,10 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* scrollable regions (tables) clip an outside ring: draw it inside */
+  [role='region']:focus-visible {
+    outline-offset: -2px;
+  }
   code {
     @apply font-mono text-[0.86em] rounded-md bg-panel-2 px-1.5 py-0.5 text-ink-2 border border-line-soft;
     overflow-wrap: anywhere;
@@ -78,7 +83,12 @@
 
 @layer utilities {
   .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    /* no inner padding: the content's edges are the wrap's edges (equal margins, 112px at 1440) */
+    margin-inline: auto;
+    width: min(100% - 2.5rem, 76rem);
+    @media (width >= 40rem) {
+      width: min(100% - 4rem, 76rem);
+    }
   }
   .num {
     font-variant-numeric: tabular-nums;
@@ -147,8 +157,9 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  padding: 0.8rem 1.4rem;
-  font-size: 0.875rem;
+  min-height: 2.75rem;
+  padding: 0.62rem 1.15rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   transition:
     transform 0.15s,

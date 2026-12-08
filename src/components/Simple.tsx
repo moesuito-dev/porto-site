@@ -9,7 +9,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
     <>
       {/* Hero: the logo, a two-tone title and the calls to action over the photo backdrop (App renders it) */}
       <section className="relative">
-        <div className="wrap flex min-h-[calc(100svh-7rem)] flex-col items-center justify-center pt-14 pb-20 text-center sm:pt-20">
+        <div className="wrap flex flex-col items-center pt-7 pb-12 text-center sm:pt-8 sm:pb-14">
           <img
             src={`${import.meta.env.BASE_URL}brand/porto-logo.png`}
             srcSet={`${import.meta.env.BASE_URL}brand/porto-logo.png 1x, ${import.meta.env.BASE_URL}brand/porto-logo@2x.png 2x`}
@@ -17,14 +17,14 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             width={600}
             height={359}
             fetchPriority="high"
-            className="enter mb-8 h-auto w-44 drop-shadow-[0_0_30px_rgb(255_60_172/0.4)] sm:w-56"
+            className="enter mb-4 h-auto w-36 drop-shadow-[0_0_30px_rgb(255_60_172/0.4)] sm:w-[190px]"
           />
-          <p className="enter glass mb-7 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-2 shadow-none">{s.hero.eyebrow}</p>
+          <p className="enter glass mb-4 rounded-full px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink-2 shadow-none">{s.hero.eyebrow}</p>
           <TwoToneTitle text={s.hero.title} />
-          <p className="enter enter-3 mt-7 max-w-2xl text-base leading-relaxed text-ink-2 text-pretty sm:text-lg">
+          <p className="enter enter-3 mt-4 max-w-3xl text-sm leading-relaxed text-ink-2 text-pretty sm:text-[15px]">
             <Inline text={s.hero.lead} />
           </p>
-          <div className="enter enter-3 mt-9 flex flex-wrap justify-center gap-3">
+          <div className="enter enter-3 mt-5 flex flex-wrap justify-center gap-2.5">
             <button type="button" onClick={onAdvanced} className="btn-primary">
               {s.hero.ctaAdvanced} <Icon name="arrow" />
             </button>
@@ -35,7 +35,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
               <Icon name="play" /> {s.hero.ctaYoutube} <span aria-hidden className="text-muted">↗</span>
             </a>
           </div>
-          <div className="enter enter-3 mt-16 w-full max-w-3xl text-left">
+          <div className="enter enter-3 mt-7 w-full max-w-3xl text-left">
             <ProgressCard c={c} compact />
           </div>
         </div>
@@ -50,7 +50,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
                 <p className={`mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider ${i === 0 ? 'text-orange-300' : i === 1 ? 'text-accent' : 'text-muted'}`}>
                   <span className={`size-2 rounded-full ${i === 0 ? 'bg-orange-300' : i === 1 ? 'bg-accent' : 'bg-muted'}`} aria-hidden /> {it.tag}
                 </p>
-                <h3 className="text-lg font-semibold text-ink">{it.title}</h3>
+                <h3 className="text-base font-semibold text-ink">{it.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted"><Inline text={it.text} /></p>
               </Card>
             </li>
@@ -65,7 +65,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-orange-300">
               <span className="size-2 rounded-full bg-orange-300" aria-hidden /> VIctory
             </p>
-            <h3 className="text-lg font-semibold text-ink">{s.analogy.today.title}</h3>
+            <h3 className="text-base font-semibold text-ink">{s.analogy.today.title}</h3>
             <p className="mt-2 leading-relaxed text-muted"><Inline text={s.analogy.today.text} /></p>
             <FlowLine slow game={game} />
           </Card>
@@ -73,7 +73,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent">
               <span className="size-2 rounded-full bg-accent" aria-hidden /> Porto
             </p>
-            <h3 className="text-lg font-semibold text-ink">{s.analogy.porto.title}</h3>
+            <h3 className="text-base font-semibold text-ink">{s.analogy.porto.title}</h3>
             <p className="mt-2 leading-relaxed text-muted"><Inline text={s.analogy.porto.text} /></p>
             <FlowLine game={game} />
           </Card>
@@ -86,7 +86,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {s.why.stats.map((st) => (
             <Card key={st.value}>
-              <p className="num text-3xl font-semibold tracking-tight text-ink">{st.value}</p>
+              <p className="num text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]">{st.value}</p>
               <p className="mt-2 min-h-12 text-sm leading-relaxed text-muted">{st.label}</p>
               <div className="mt-4"><EvidenceBadge kind={st.evidence} label={c.evidence[st.evidence]} /></div>
             </Card>
@@ -190,17 +190,17 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
             href={links.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-full bg-[#5865f2] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#4752c4]"
+            className="btn-glass shrink-0"
           >
-            {c.meta.discord} ↗
+            <Icon name="chat" /> {c.meta.discord} <span aria-hidden className="text-muted">↗</span>
           </a>
           <a
             href={links.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-full bg-[#cc0000] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#a30000]"
+            className="btn-glass shrink-0"
           >
-            {c.meta.youtube} ↗
+            <Icon name="play" /> {c.meta.youtube} <span aria-hidden className="text-muted">↗</span>
           </a>
         </div>
       </Section>
@@ -210,7 +210,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
         <div className="grid gap-3 md:grid-cols-2">
           {s.faq.items.map((f) => (
             <details key={f.q} className="glass group rounded-[20px] p-5">
-              <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-ink marker:hidden">
                 <span className="mr-2 inline-block text-accent transition group-open:rotate-45" aria-hidden>+</span>
                 {f.q}
               </summary>
@@ -253,7 +253,7 @@ function TwoToneTitle({ text }: { text: string }) {
   const first = cut > 0 ? text.slice(0, cut + 1) : text
   const rest = cut > 0 ? text.slice(cut + 2) : ''
   return (
-    <h1 className="enter enter-2 max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">
+    <h1 className="enter enter-2 max-w-6xl text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty sm:text-[44px] lg:text-[50px]">
       <span className="text-white">{first}</span>
       {rest && (
         <>

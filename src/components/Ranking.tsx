@@ -51,10 +51,10 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
   return (
     <>
       <section className="relative">
-        <div className="wrap relative pt-16 pb-14 sm:pt-28 sm:pb-20">
+        <div className="wrap relative pt-10 pb-8 sm:pt-16 sm:pb-12">
           <p className="enter mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">{r.eyebrow}</p>
-          <h1 className="enter enter-2 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl">{r.title}</h1>
-          <p className="enter enter-3 mt-6 max-w-3xl text-lg leading-relaxed text-ink-2"><Inline text={r.intro} /></p>
+          <h1 className="enter enter-2 max-w-3xl text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-[44px]">{r.title}</h1>
+          <p className="enter enter-3 mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-2 sm:text-base"><Inline text={r.intro} /></p>
           <ul className="enter enter-3 mt-6 max-w-3xl space-y-2 text-sm leading-relaxed text-muted">
             {r.rule.map((line) => (
               <li key={line} className="flex gap-2.5">
@@ -66,17 +66,17 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14" aria-label={r.title}>
+      <section className="py-6 sm:py-8" aria-label={r.title}>
         <div className="wrap">
         {!ranking || ranking.rows.length === 0 ? (
           <p className="text-muted">{r.empty}</p>
         ) : (
           <>
-            <ol className="grid gap-2.5">
+            <ol className="grid gap-2">
                 {ranking.rows.map((row) => (
                   <li key={row.login} className="glass overflow-hidden rounded-2xl">
                     <details className="group">
-                      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 transition hover:bg-white/5 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
+                      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 transition hover:bg-white/5 sm:px-5 sm:py-3 [&::-webkit-details-marker]:hidden">
                         <span className={`num w-7 shrink-0 font-semibold ${podium[row.rank - 1] ?? 'text-muted'}`}>{row.rank}</span>
                         <img src={row.avatar} alt="" width={32} height={32} loading="lazy" className="size-8 shrink-0 rounded-full border border-line bg-panel-2" />
                         <span className="min-w-0 flex-1">
@@ -111,7 +111,7 @@ export function Ranking({ c, lang }: { c: Content; lang: Lang }) {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24" aria-labelledby="ranking-prizes">
+      <section className="py-12 sm:py-16" aria-labelledby="ranking-prizes">
         <div className="wrap">
           <h2 id="ranking-prizes" className="text-2xl font-semibold tracking-tight text-ink">{r.prizes.title}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{r.prizes.intro}</p>

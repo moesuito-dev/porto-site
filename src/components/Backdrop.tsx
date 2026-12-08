@@ -19,7 +19,7 @@ const dots: [number, number, number, string, number, number, number][] = [
 /** The photo behind the top of the page: picture, shade and drifting dots. Purely decorative. */
 export function Backdrop({ tall }: { tall: boolean }) {
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden ${tall ? 'h-[max(100svh,62rem)]' : 'h-[34rem] sm:h-[38rem]'}`}>
+    <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden ${tall ? 'h-[80rem] sm:h-[max(100svh,56rem)]' : 'h-[28rem] sm:h-[32rem]'}`}>
       <div
         className="backdrop-photo absolute inset-0"
         style={{ backgroundImage: `url("${import.meta.env.BASE_URL}${heroImage}")`, backgroundPosition: heroFocus }}

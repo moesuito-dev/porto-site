@@ -23,10 +23,10 @@ export function Advanced({ c }: { c: Content }) {
   return (
     <>
       <section className="relative">
-        <div className="wrap relative pt-16 pb-14 sm:pt-28 sm:pb-20">
+        <div className="wrap relative pt-10 pb-8 sm:pt-16 sm:pb-12">
           <p className="enter mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">plan · v3</p>
-          <h1 className="enter enter-2 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl">{a.intro.title}</h1>
-          <p className="enter enter-3 mt-6 max-w-3xl text-lg leading-relaxed text-ink-2"><Inline text={a.intro.lead} /></p>
+          <h1 className="enter enter-2 max-w-3xl text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-[44px]">{a.intro.title}</h1>
+          <p className="enter enter-3 mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-2 sm:text-base"><Inline text={a.intro.lead} /></p>
           <nav className="enter enter-3 mt-8 flex flex-wrap gap-2" aria-label={a.intro.title}>
             {advancedSectionIds.map((id) => (
               <a key={id} href={`#${id}`} className="glass rounded-full px-3.5 py-1.5 text-xs text-ink-2 shadow-none transition hover:text-white">
@@ -142,7 +142,7 @@ export function Advanced({ c }: { c: Content }) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {a.work.tracks.map((t) => (
             <Card key={t.prefix}>
-              <p className="font-mono text-3xl font-semibold text-accent">{t.prefix}</p>
+              <p className="font-mono text-[22px] font-semibold text-accent sm:text-[26px]">{t.prefix}</p>
               <h3 className="mt-2 font-semibold text-ink">{t.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{t.what}</p>
               <p className="mt-3 text-xs text-muted/80"><Inline text={t.where} /></p>

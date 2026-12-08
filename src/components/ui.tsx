@@ -61,23 +61,23 @@ export const gateFallback = gateStyle['not started']
 
 export function Section({ id, eyebrow, title, intro, children }: { id?: string; eyebrow?: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 py-20 sm:py-28">
+    <section id={id} className="scroll-mt-20 py-12 sm:py-16">
       <div className="wrap">
         {eyebrow && <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent [text-shadow:0_0_12px_rgb(255_60_172/0.5)]">{eyebrow}</p>}
-        <h2 className="max-w-3xl text-2xl font-semibold tracking-tight text-ink text-balance sm:text-3xl">{title}</h2>
+        <h2 className="max-w-3xl text-[22px] font-semibold tracking-tight text-ink text-balance sm:text-[26px]">{title}</h2>
         {intro && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted text-pretty">
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted text-pretty">
             <Inline text={intro} />
           </p>
         )}
-        <div className="mt-10">{children}</div>
+        <div className="mt-7">{children}</div>
       </div>
     </section>
   )
 }
 
 export function Card({ children, className = '', ...rest }: ComponentProps<'div'>) {
-  return <div className={`glass rounded-[20px] p-5 sm:p-7 ${className}`} {...rest}>{children}</div>
+  return <div className={`glass rounded-[18px] p-4 sm:p-5 ${className}`} {...rest}>{children}</div>
 }
 
 /** The plan's progress: stacked bar, per-track bars, gate pills. Same colours as the README card. */
@@ -91,7 +91,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
     <Card className="relative overflow-hidden">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-baseline gap-4">
-          <span className="num text-5xl font-bold tracking-tight text-ink">{pct}%</span>
+          <span className="num text-[22px] font-bold tracking-tight text-ink sm:text-[26px]">{pct}%</span>
           <div>
             <p className="text-sm font-semibold text-ink">{c.progress.title}</p>
             <p className="num text-sm text-muted">
@@ -101,7 +101,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         </div>
       </div>
 
-      <div className="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-line" role="img" aria-label={`${pct}% ${c.progress.done}`}>
+      <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-line" role="img" aria-label={`${pct}% ${c.progress.done}`}>
         {stateOrder.map((s) =>
           n[s] ? <div key={s} style={{ width: `${(100 * n[s]) / total}%`, background: stateColor[s] }} title={`${c.states[s]}: ${n[s]}`} /> : null,
         )}
@@ -122,7 +122,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
             const all = sum(tn)
             return (
               <div key={tr} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm sm:grid-cols-[13rem_1fr_3.5rem]">
-                <span className="truncate text-muted">{c.tracks[tr]}</span>
+                <span className="block min-w-0 truncate text-muted">{c.tracks[tr]}</span>
                 <div className="flex h-2 overflow-hidden rounded-full bg-line">
                   <div style={{ width: `${all ? (100 * tn.done) / all : 0}%`, background: stateColor.done }} />
                   <div style={{ width: `${all ? (100 * tn['in-progress']) / all : 0}%`, background: stateColor['in-progress'] }} />
@@ -134,7 +134,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="mr-1 text-sm text-muted">
           {c.progress.gatesTitle} <span className="num text-ink-2">{green}/{gates.length}</span> {c.progress.gatesGreen}
         </span>
@@ -155,7 +155,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         })}
       </div>
 
-      <p className="mt-5 text-sm text-muted">
+      <p className="mt-4 text-sm text-muted">
         <span className="font-medium text-ink-2">{c.progress.inProgressNow}:</span>{' '}
         {wip.length ? wip.map((t) => `${c.tracks[t]}: ${trackCounts[t]['in-progress']}`).join(' · ') : c.progress.nothingInProgress}
       </p>

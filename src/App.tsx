@@ -270,7 +270,7 @@ function Page() {
                 tabIndex={tab === id ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onKey}
-                className={`rounded-full px-2.5 py-1.5 text-[13px] font-medium transition sm:px-4 sm:text-sm ${tab === id ? 'bg-white/12 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)]' : 'text-muted hover:text-white'}`}
+                className={`inline-flex min-h-11 items-center rounded-full px-2.5 text-[13px] font-medium transition sm:min-h-9 sm:px-4 sm:text-sm ${tab === id ? 'bg-white/12 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)]' : 'text-muted hover:text-white'}`}
               >
                 {c.meta.tabs[id].label}
                 <span className="ml-1.5 hidden text-xs font-normal text-muted xl:inline">· {c.meta.tabs[id].hint}</span>
@@ -289,7 +289,7 @@ function Page() {
                 onClick={() => selectLang(l)}
                 onPointerEnter={l === 'pt' ? warmPt : undefined}
                 onFocus={l === 'pt' ? warmPt : undefined}
-                className={`rounded-full px-2 py-1.5 text-[11px] leading-4 font-semibold uppercase transition sm:px-2.5 sm:text-xs ${lang === l ? 'bg-white/15 text-white' : 'text-muted hover:text-white'}`}
+                className={`inline-flex min-h-11 min-w-9 items-center justify-center rounded-full px-2 text-[11px] leading-4 font-semibold uppercase transition sm:min-h-8 sm:px-2.5 sm:text-xs ${lang === l ? 'bg-white/15 text-white' : 'text-muted hover:text-white'}`}
               >
                 {l}
               </button>
@@ -339,10 +339,10 @@ function Page() {
             <p className="max-w-xl leading-relaxed">{c.meta.footer}</p>
             <p className="max-w-xl leading-relaxed"><Inline text={c.meta.disclaimer} /></p>
           </div>
-          <div className="flex flex-col gap-2 md:items-end">
-            <a href={links.discord} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink">{c.meta.discord} ↗</a>
-            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink">{c.meta.youtube} ↗</a>
-            <a href={links.prd} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink">{c.meta.prd} ↗</a>
+          <div className="flex flex-col md:items-start">
+            <a href={links.discord} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.discord} ↗</a>
+            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.youtube} ↗</a>
+            <a href={links.prd} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.prd} ↗</a>
             <p className="text-xs">GPL-3.0 · {formatDate(syncedAt, lang)}</p>
           </div>
         </div>
