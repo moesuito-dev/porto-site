@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-07T23:32:46.065Z",
+  "syncedAt": "2026-12-08T00:23:05.366Z",
   "lastMerge": {
-    "at": "2026-12-07T20:02:57Z",
+    "at": "2026-12-08T00:19:10Z",
     "repo": "moesuito-dev/porto",
-    "number": 688
+    "number": 689
   },
   "trackCounts": {
     "bench": {
@@ -17,9 +17,9 @@
       "in-progress": 8
     },
     "poc": {
-      "done": 14,
+      "done": 15,
       "blocked": 6,
-      "in-progress": 15
+      "in-progress": 14
     },
     "core": {
       "done": 68,
@@ -883,7 +883,7 @@
       "id": "V21b",
       "track": "poc",
       "stage": 2,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "M24"
       ],
@@ -891,7 +891,7 @@
       "feeds": [
         "G5"
       ],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "V21c",
@@ -1205,7 +1205,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-07T23:32:46.064Z",
+    "generatedAt": "2026-12-08T00:23:05.365Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1678,8 +1678,8 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 316,
-        "prs": 30,
+        "points": 317,
+        "prs": 31,
         "reviews": 65,
         "reviewPoints": 101,
         "firstMerge": "2026-12-02T21:49:12Z",
@@ -1917,6 +1917,14 @@
             "total": 3
           },
           {
+            "repo": "porto",
+            "number": 689,
+            "size": 0.1,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
             "repo": "victory-native",
             "number": 302,
             "size": 0,
@@ -1930,10 +1938,10 @@
         "rank": 3,
         "login": "julianu37",
         "avatar": "https://github.com/julianu37.png?size=96",
-        "points": 311.4,
+        "points": 314.4,
         "prs": 24,
-        "reviews": 125,
-        "reviewPoints": 149,
+        "reviews": 126,
+        "reviewPoints": 152,
         "firstMerge": "2026-12-05T10:45:04Z",
         "list": [
           {
@@ -2134,10 +2142,10 @@
         "rank": 4,
         "login": "OnlyMaybe2030",
         "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
-        "points": 310.7,
+        "points": 313.7,
         "prs": 27,
-        "reviews": 70,
-        "reviewPoints": 130,
+        "reviews": 71,
+        "reviewPoints": 133,
         "firstMerge": "2026-11-30T04:48:46Z",
         "list": [
           {
