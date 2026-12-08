@@ -2,6 +2,7 @@
 // App and Advanced both import this list so a new section cannot drift from the router.
 export const advancedSectionIds = [
   'state',
+  'base',
   'approach',
   'architecture',
   'memory',

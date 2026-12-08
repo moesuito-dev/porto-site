@@ -54,6 +54,17 @@ export function Advanced({ c }: { c: Content }) {
         <p className="mt-4 max-w-3xl text-sm text-muted"><Inline text={a.state.note} /></p>
       </Section>
 
+      <Section id="base" eyebrow="larp" title={a.base.title} intro={a.base.intro}>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {a.base.points.map((p) => (
+            <Card key={p.title}>
+              <h3 className="font-semibold text-ink">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted"><Inline text={p.text} /></p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
       <Section id="approach" eyebrow="hooks" title={a.approach.title} intro={a.approach.intro}>
         <div className="grid gap-4 md:grid-cols-2">
           {a.approach.points.map((p) => (

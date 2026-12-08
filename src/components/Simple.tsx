@@ -24,7 +24,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
           <p className="enter enter-3 mt-4 max-w-3xl text-sm leading-relaxed text-ink-2 text-pretty sm:text-[15px]">
             <Inline text={s.hero.lead} />
           </p>
-          <div className="enter enter-3 mt-5 flex flex-wrap justify-center gap-2.5">
+          <div className="enter enter-3 mt-4 flex flex-wrap justify-center gap-2.5">
             <button type="button" onClick={onAdvanced} className="btn-primary">
               {s.hero.ctaAdvanced} <Icon name="arrow" />
             </button>
@@ -35,7 +35,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
               <Icon name="play" /> {s.hero.ctaYoutube} <span aria-hidden className="text-muted">↗</span>
             </a>
           </div>
-          <div className="enter enter-3 mt-7 w-full max-w-3xl text-left">
+          <div className="enter enter-3 mt-5 w-full max-w-3xl text-left">
             <ProgressCard c={c} compact />
           </div>
         </div>
@@ -58,8 +58,21 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
         </ol>
       </Section>
 
+      {/* Why the base moved to larp */}
+      <Section eyebrow="02" title={s.base.title} intro={s.base.intro}>
+        <div className="grid gap-4 md:grid-cols-2">
+          {s.base.items.map((it) => (
+            <Card key={it.title}>
+              <h3 className="text-base font-semibold text-ink">{it.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted"><Inline text={it.text} /></p>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-6 max-w-3xl text-ink-2"><Inline text={s.base.note} /></p>
+      </Section>
+
       {/* Analogy */}
-      <Section eyebrow="02" title={s.analogy.title} intro={s.analogy.intro}>
+      <Section eyebrow="03" title={s.analogy.title} intro={s.analogy.intro}>
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="border-orange-400/20">
             <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-orange-300">
@@ -82,7 +95,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* Why */}
-      <Section eyebrow="03" title={s.why.title} intro={s.why.intro}>
+      <Section eyebrow="04" title={s.why.title} intro={s.why.intro}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {s.why.stats.map((st) => (
             <Card key={st.value}>
@@ -96,7 +109,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* Goals */}
-      <Section eyebrow="04" title={s.goals.title} intro={s.goals.intro}>
+      <Section eyebrow="05" title={s.goals.title} intro={s.goals.intro}>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {s.goals.items.map((g) => (
             <Card key={g.title}>
@@ -111,7 +124,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* Road */}
-      <Section eyebrow="05" title={s.road.title} intro={s.road.intro}>
+      <Section eyebrow="06" title={s.road.title} intro={s.road.intro}>
         <ol className="grid gap-3 md:grid-cols-5">
           {s.road.stages.map((st, i) => (
             <li key={st.title} className="relative">
@@ -132,10 +145,10 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* Effort-weighted estimate, beside the task count */}
-      <EffortSection c={c} eyebrow="06" />
+      <EffortSection c={c} eyebrow="07" />
 
       {/* Recent decisions, in plain words */}
-      <Section eyebrow="07" title={s.decisions.title} intro={s.decisions.intro}>
+      <Section eyebrow="08" title={s.decisions.title} intro={s.decisions.intro}>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {s.decisions.items.map((d) => (
             <Card key={d.id}>
@@ -148,7 +161,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* Expectations + what it is not */}
-      <Section eyebrow="08" title={s.expect.title} intro={s.expect.intro}>
+      <Section eyebrow="09" title={s.expect.title} intro={s.expect.intro}>
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <Card>
             <ul className="space-y-4">
@@ -175,7 +188,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* Help */}
-      <Section eyebrow="09" title={s.help.title} intro={s.help.intro}>
+      <Section eyebrow="10" title={s.help.title} intro={s.help.intro}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {s.help.items.map((h) => (
             <Card key={h.title}>
@@ -206,7 +219,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
       </Section>
 
       {/* FAQ */}
-      <Section eyebrow="10" title={s.faq.title}>
+      <Section eyebrow="11" title={s.faq.title}>
         <div className="grid gap-3 md:grid-cols-2">
           {s.faq.items.map((f) => (
             <details key={f.q} className="glass group rounded-[20px] p-5">

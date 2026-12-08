@@ -67,6 +67,7 @@ export interface Content {
   simple: {
     hero: { eyebrow: string; title: string; lead: string; ctaAdvanced: string; ctaDiscord: string; ctaYoutube: string }
     now: { title: string; intro: string; items: (Titled & { tag: string })[] }
+    base: { title: string; intro: string; items: Titled[]; note: string }
     analogy: { title: string; intro: string; today: Titled; porto: Titled; punch: string }
     why: { title: string; intro: string; stats: Stat[]; note: string }
     goals: { title: string; intro: string; items: (Titled & { evidence: Evidence })[] }
@@ -80,6 +81,7 @@ export interface Content {
   advanced: {
     intro: { title: string; lead: string }
     state: { title: string; intro: string; rows: { metric: string; value: string; evidence: Evidence }[]; note: string }
+    base: { title: string; intro: string; points: Titled[] }
     approach: { title: string; intro: string; points: Titled[] }
     architecture: { title: string; intro: string; layers: { name: string; what: string; origin: string }[]; notes: string[] }
     memory: { title: string; intro: string; head: [string, string, string, string]; rows: [string, string, string, string][]; rules: string[] }
