@@ -4,7 +4,8 @@ import type { Content, Lang } from './content/types'
 import { initialTab, isAdvancedSectionId, tabFromHash, tabIds, type Tab } from './content/sections'
 import { Simple } from './components/Simple'
 import { LoadErrorBoundary } from './components/LoadError'
-import { Inline } from './components/ui'
+import { Icon, Inline } from './components/ui'
+import { Backdrop } from './components/Backdrop'
 
 // Loaders are shared so the idle prefetch warms exactly the chunks `lazy` wants.
 const loadAdvanced = () => import('./components/Advanced').then((m) => ({ default: m.Advanced }))
@@ -41,11 +42,10 @@ function AppFallback() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 md:backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-void/60 backdrop-blur-xl">
         <div className="wrap flex h-16 items-center gap-2 sm:gap-6">
           <span className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
-            <span className="hidden sm:inline">Porto</span>
+            <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="" width={600} height={359} className="h-8 w-auto sm:h-9" />
           </span>
           <span aria-hidden className="flex rounded-xl border border-line bg-panel p-1">
             <span className="h-7 w-16 animate-pulse rounded-lg bg-line/70 motion-reduce:animate-none sm:w-28" />
@@ -62,11 +62,11 @@ function AppFallback() {
         </div>
       </main>
 
-      <footer className="border-t border-line-soft bg-panel/40">
+      <footer className="relative mt-10 border-t border-white/10 bg-void/60">
         <div className="wrap grid gap-6 py-10 text-sm text-muted md:grid-cols-[1.5fr_1fr]">
           <div className="space-y-3">
             <span className="flex items-center gap-2 font-semibold text-ink">
-              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-5" /> Porto
+              <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="Porto" width={600} height={359} loading="lazy" className="h-12 w-auto" />
             </span>
             <span aria-hidden className="block h-4 w-full max-w-xl animate-pulse rounded bg-line/40 motion-reduce:animate-none" />
             <span aria-hidden className="block h-4 w-2/3 max-w-md animate-pulse rounded bg-line/30 motion-reduce:animate-none" />
@@ -225,13 +225,15 @@ function Page() {
   }
 
   return (
-    <>
+    <div className="relative isolate">
       <a href="#content" className="sr-only z-50 rounded-lg bg-accent px-4 py-2 font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         {c.meta.skip}
       </a>
 
-      <div className="border-b border-line-soft bg-panel/60 text-xs text-muted">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
+      <Backdrop tall={tab === 'simple'} />
+
+      <div className="text-xs text-muted">
+        <div className="wrap flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 text-center sm:justify-between sm:text-left">
           <p>
             {c.meta.updated} <time dateTime={syncedAt} className="font-medium text-ink-2">{formatDate(syncedAt, lang)}</time>
           </p>
@@ -245,26 +247,17 @@ function Page() {
               </span>
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={links.prd} target="_blank" rel="noopener noreferrer" className="transition hover:text-ink">{c.meta.prd} ↗</a>
-            <a href={links.discord} target="_blank" rel="noopener noreferrer" className="font-medium text-ink-2 underline decoration-[#5865f2] decoration-2 underline-offset-4 transition hover:text-ink">
-              {c.meta.discord} ↗
-            </a>
-            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="font-medium text-ink-2 underline decoration-[#ff0000] decoration-2 underline-offset-4 transition hover:text-ink">
-              {c.meta.youtube} ↗
-            </a>
-          </div>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 md:backdrop-blur-md">
-        <div className="wrap flex min-h-16 flex-wrap items-center gap-x-1.5 gap-y-2 py-2 min-[360px]:flex-nowrap sm:gap-x-6">
-          <a href="./" aria-label={c.meta.home} onClick={(e) => { e.preventDefault(); select('simple') }} className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
-            <span className="hidden sm:inline">Porto</span>
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-void/60 backdrop-blur-xl backdrop-saturate-150">
+        <div className="wrap flex min-h-14 flex-wrap items-center gap-x-1.5 gap-y-2 py-2 min-[360px]:flex-nowrap sm:gap-x-4">
+          <a href="./" aria-label={c.meta.home} onClick={(e) => { e.preventDefault(); select('simple') }} className="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight text-ink">
+            <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="" width={600} height={359} className="h-8 w-auto sm:h-9" />
           </a>
 
-          <div role="tablist" aria-label={c.meta.tabsLabel} className="flex rounded-xl border border-line bg-panel p-0.5 sm:p-1">
+          <div className="flex min-w-0 flex-1 justify-center">
+          <div role="tablist" aria-label={c.meta.tabsLabel} className="flex rounded-full p-0.5 sm:p-1">
             {tabIds.map((id) => (
               <button
                 key={id}
@@ -277,15 +270,17 @@ function Page() {
                 tabIndex={tab === id ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onKey}
-                className={`rounded-lg px-2 py-1.5 text-[13px] font-medium transition sm:px-4 sm:text-sm ${tab === id ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
+                className={`inline-flex min-h-11 items-center rounded-full px-2.5 text-[13px] font-medium transition sm:min-h-9 sm:px-4 sm:text-sm ${tab === id ? 'bg-white/12 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)]' : 'text-muted hover:text-white'}`}
               >
                 {c.meta.tabs[id].label}
-                <span className={`ml-1.5 hidden text-xs font-normal lg:inline ${tab === id ? 'text-accent-ink/70' : 'text-muted'}`}>· {c.meta.tabs[id].hint}</span>
+                <span className="ml-1.5 hidden text-xs font-normal text-muted xl:inline">· {c.meta.tabs[id].hint}</span>
               </button>
             ))}
           </div>
+          </div>
 
-          <div className="ml-auto flex rounded-lg border border-line bg-panel p-0.5" role="group" aria-label={c.meta.language}>
+          <div className="flex shrink-0 items-center gap-2">
+          <div className="glass flex rounded-full p-0.5 shadow-none" role="group" aria-label={c.meta.language}>
             {(['pt', 'en'] as Lang[]).map((l) => (
               <button
                 key={l}
@@ -294,11 +289,29 @@ function Page() {
                 onClick={() => selectLang(l)}
                 onPointerEnter={l === 'pt' ? warmPt : undefined}
                 onFocus={l === 'pt' ? warmPt : undefined}
-                className={`rounded-md px-2 py-1.5 text-[11px] leading-4 font-semibold uppercase transition sm:px-2.5 sm:text-xs ${lang === l ? 'bg-line text-ink' : 'text-muted hover:text-ink'}`}
+                className={`inline-flex min-h-11 min-w-9 items-center justify-center rounded-full px-2 text-[11px] leading-4 font-semibold uppercase transition sm:min-h-8 sm:px-2.5 sm:text-xs ${lang === l ? 'bg-white/15 text-white' : 'text-muted hover:text-white'}`}
               >
                 {l}
               </button>
             ))}
+          </div>
+          {([
+            ['discord', links.discord, c.meta.discord, 'chat'],
+            ['youtube', links.youtube, c.meta.youtube, 'play'],
+            ['prd', links.prd, c.meta.prd, 'doc'],
+          ] as const).map(([key, href, label, icon]) => (
+            <a
+              key={key}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+              className="glass hidden size-9 items-center justify-center rounded-full text-ink-2 shadow-none transition hover:text-white md:flex"
+            >
+              <Icon name={icon} />
+            </a>
+          ))}
           </div>
         </div>
       </header>
@@ -317,23 +330,23 @@ function Page() {
         </div>
       </main>
 
-      <footer className="border-t border-line-soft bg-panel/40">
+      <footer className="relative mt-10 border-t border-white/10 bg-void/60">
         <div className="wrap grid gap-6 py-10 text-sm text-muted md:grid-cols-[1.5fr_1fr]">
           <div className="space-y-3">
             <p className="flex items-center gap-2 font-semibold text-ink">
-              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-5" /> Porto
+              <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="Porto" width={600} height={359} loading="lazy" className="h-12 w-auto" />
             </p>
             <p className="max-w-xl leading-relaxed">{c.meta.footer}</p>
             <p className="max-w-xl leading-relaxed"><Inline text={c.meta.disclaimer} /></p>
           </div>
-          <div className="flex flex-col gap-2 md:items-end">
-            <a href={links.discord} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink">{c.meta.discord} ↗</a>
-            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink">{c.meta.youtube} ↗</a>
-            <a href={links.prd} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink">{c.meta.prd} ↗</a>
+          <div className="flex flex-col md:items-start">
+            <a href={links.discord} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.discord} ↗</a>
+            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.youtube} ↗</a>
+            <a href={links.prd} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.prd} ↗</a>
             <p className="text-xs">GPL-3.0 · {formatDate(syncedAt, lang)}</p>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   )
 }

@@ -32,12 +32,12 @@ export function EvidenceBadge({ kind, label }: { kind: Evidence; label: string }
 }
 
 export const stateColor: Record<TaskState, string> = {
-  done: '#a78bfa',
-  'in-progress': '#facc15',
-  free: '#34d399',
-  blocked: '#64748b',
-  'needs-maintainer': '#fb923c',
-  open: '#94a3b8',
+  done: '#c084fc',
+  'in-progress': '#ffd166',
+  free: '#05d9e8',
+  blocked: '#6b5b8a',
+  'needs-maintainer': '#ff8c42',
+  open: '#a99bc4',
 }
 export function StateBadge({ state, label }: { state: TaskState; label: string }) {
   return (
@@ -50,34 +50,34 @@ export function StateBadge({ state, label }: { state: TaskState; label: string }
 
 /** Gate pill colours, shared by the progress card and the gates table. */
 export const gateStyle: Record<string, { background: string; color: string }> = {
-  green: { background: '#34d399', color: '#0a0c10' },
-  red: { background: '#f87171', color: '#0a0c10' },
-  'at risk': { background: '#fb923c', color: '#0a0c10' },
-  'in progress': { background: '#facc15', color: '#0a0c10' },
-  // #c3cad5 on #475569 = 4.59:1, the bright states keep the near-black void text.
-  'not started': { background: '#475569', color: '#c3cad5' },
+  green: { background: '#34d399', color: '#0e0720' },
+  red: { background: '#ff5c7a', color: '#0e0720' },
+  'at risk': { background: '#ff8c42', color: '#0e0720' },
+  'in progress': { background: '#ffd166', color: '#0e0720' },
+  // #e2d6f5 on #4a3670 is above 7:1; the bright states keep the night-purple void text.
+  'not started': { background: '#4a3670', color: '#e2d6f5' },
 }
 export const gateFallback = gateStyle['not started']
 
 export function Section({ id, eyebrow, title, intro, children }: { id?: string; eyebrow?: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-line-soft py-16 sm:py-20">
+    <section id={id} className="scroll-mt-20 py-12 sm:py-16">
       <div className="wrap">
-        {eyebrow && <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p>}
-        <h2 className="max-w-3xl text-2xl font-semibold tracking-tight text-ink text-balance sm:text-3xl">{title}</h2>
+        {eyebrow && <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent [text-shadow:0_0_12px_rgb(255_60_172/0.5)]">{eyebrow}</p>}
+        <h2 className="max-w-3xl text-[22px] font-semibold tracking-tight text-ink text-balance sm:text-[26px]">{title}</h2>
         {intro && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted text-pretty">
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted text-pretty">
             <Inline text={intro} />
           </p>
         )}
-        <div className="mt-10">{children}</div>
+        <div className="mt-7">{children}</div>
       </div>
     </section>
   )
 }
 
 export function Card({ children, className = '', ...rest }: ComponentProps<'div'>) {
-  return <div className={`rounded-2xl border border-line bg-panel p-5 sm:p-6 ${className}`} {...rest}>{children}</div>
+  return <div className={`glass rounded-[18px] p-4 sm:p-5 ${className}`} {...rest}>{children}</div>
 }
 
 /** The plan's progress: stacked bar, per-track bars, gate pills. Same colours as the README card. */
@@ -91,7 +91,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
     <Card className="relative overflow-hidden">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-baseline gap-4">
-          <span className="num text-5xl font-bold tracking-tight text-ink">{pct}%</span>
+          <span className="num text-[22px] font-bold tracking-tight text-ink sm:text-[26px]">{pct}%</span>
           <div>
             <p className="text-sm font-semibold text-ink">{c.progress.title}</p>
             <p className="num text-sm text-muted">
@@ -101,7 +101,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         </div>
       </div>
 
-      <div className="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-line" role="img" aria-label={`${pct}% ${c.progress.done}`}>
+      <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-line" role="img" aria-label={`${pct}% ${c.progress.done}`}>
         {stateOrder.map((s) =>
           n[s] ? <div key={s} style={{ width: `${(100 * n[s]) / total}%`, background: stateColor[s] }} title={`${c.states[s]}: ${n[s]}`} /> : null,
         )}
@@ -122,7 +122,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
             const all = sum(tn)
             return (
               <div key={tr} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm sm:grid-cols-[13rem_1fr_3.5rem]">
-                <span className="truncate text-muted">{c.tracks[tr]}</span>
+                <span className="block min-w-0 truncate text-muted">{c.tracks[tr]}</span>
                 <div className="flex h-2 overflow-hidden rounded-full bg-line">
                   <div style={{ width: `${all ? (100 * tn.done) / all : 0}%`, background: stateColor.done }} />
                   <div style={{ width: `${all ? (100 * tn['in-progress']) / all : 0}%`, background: stateColor['in-progress'] }} />
@@ -134,7 +134,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="mr-1 text-sm text-muted">
           {c.progress.gatesTitle} <span className="num text-ink-2">{green}/{gates.length}</span> {c.progress.gatesGreen}
         </span>
@@ -155,7 +155,7 @@ export function ProgressCard({ c, compact = false }: { c: Content; compact?: boo
         })}
       </div>
 
-      <p className="mt-5 text-sm text-muted">
+      <p className="mt-4 text-sm text-muted">
         <span className="font-medium text-ink-2">{c.progress.inProgressNow}:</span>{' '}
         {wip.length ? wip.map((t) => `${c.tracks[t]}: ${trackCounts[t]['in-progress']}`).join(' · ') : c.progress.nothingInProgress}
       </p>
@@ -193,5 +193,23 @@ export function EffortSection({ c, id, eyebrow }: { c: Content; id?: string; eye
         </table>
       </Card>
     </Section>
+  )
+}
+
+/** Small line icons (our own drawings), sized by the parent's font size. */
+export function Icon({ name, className = 'size-4' }: { name: 'arrow' | 'chat' | 'play' | 'doc'; className?: string }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden {...common}>
+      {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
+      {name === 'chat' && <path d="M4 5h16v11H9l-5 4z M8 10h.01M12 10h.01M16 10h.01" />}
+      {name === 'play' && (
+        <>
+          <rect x="2.5" y="5" width="19" height="14" rx="4" />
+          <path d="M10 9.5v5l4.5-2.5z" fill="currentColor" />
+        </>
+      )}
+      {name === 'doc' && <path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6M10 17h6" />}
+    </svg>
   )
 }

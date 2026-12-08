@@ -23,24 +23,30 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', monospace;
 
-  --color-void: #0a0c10;
-  --color-panel: #10141a;
-  --color-panel-2: #151a22;
-  --color-line: #232b36;
-  --color-line-soft: #1a212b;
-  --color-ink: #e8ecf1;
-  --color-ink-2: #c3cad5;
-  --color-muted: #8f9aab;
-  --color-accent: #5eead4;
-  --color-accent-strong: #2dd4bf;
-  --color-accent-ink: #04201c;
+  /* Neon Vice City: a night-purple base, hot-pink accent, cyan and sunset orange as second voices. */
+  --color-void: #0e0720;
+  --color-panel: #170c2e;
+  --color-panel-2: #1f1240;
+  --color-line: #3b2463;
+  --color-line-soft: #2a1849;
+  --color-ink: #f8f3ff;
+  --color-ink-2: #e2d6f5;
+  --color-muted: #b8a9d4;
+  --color-accent: #ff3cac;
+  --color-accent-strong: #ff6ac0;
+  --color-accent-ink: #1a0414;
+  --color-cyan: #05d9e8;
+  --color-sunset: #ff8c42;
+  --color-neon-purple: #7b2ff7;
+  --color-logo-pink: #e62a87;
   --color-discord: #5865f2;
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    scroll-behavior: smooth;
+    /* keyboard focus and anchors never land under the sticky header */
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -48,12 +54,23 @@
     font-feature-settings: 'cv11', 'ss01';
   }
   ::selection {
-    background: rgb(94 234 212 / 0.28);
+    background: rgb(255 60 172 / 0.35);
+  }
+  /* Neon glow on headings: soft enough that the letters stay crisp. */
+  h1,
+  h2 {
+    text-shadow:
+      0 0 22px rgb(255 60 172 / 0.35),
+      0 0 2px rgb(255 60 172 / 0.25);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-cyan);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  /* scrollable regions (tables) clip an outside ring: draw it inside */
+  [role='region']:focus-visible {
+    outline-offset: -2px;
   }
   code {
     @apply font-mono text-[0.86em] rounded-md bg-panel-2 px-1.5 py-0.5 text-ink-2 border border-line-soft;
@@ -66,18 +83,109 @@
 
 @layer utilities {
   .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    /* no inner padding: the content's edges are the wrap's edges (equal margins, 112px at 1440) */
+    margin-inline: auto;
+    width: min(100% - 2.5rem, 76rem);
+    @media (width >= 40rem) {
+      width: min(100% - 4rem, 76rem);
+    }
   }
   .num {
     font-variant-numeric: tabular-nums;
   }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* The photo backdrop behind the top of every tab (src/components/Backdrop.tsx). The picture is
+   blurred a touch and covered by a night-purple shade and a vignette, so the text on it always
+   reads; the picture itself is set in src/content/hero.ts. */
+.backdrop-photo {
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(1px) saturate(1.2);
+  transform: scale(1.04);
+}
+.backdrop-shade {
+  background:
+    linear-gradient(to bottom, transparent 72%, var(--color-void) 100%),
+    radial-gradient(ellipse 75% 60% at 50% 42%, rgb(14 7 32 / 0.25) 0%, rgb(14 7 32 / 0.8) 100%),
+    linear-gradient(120deg, rgb(123 47 247 / 0.35) 0%, rgb(255 60 172 / 0.16) 55%, rgb(255 140 66 / 0.14) 100%),
+    linear-gradient(to bottom, rgb(14 7 32 / 0.8) 0%, rgb(14 7 32 / 0.42) 30%, rgb(14 7 32 / 0.62) 65%, var(--color-void) 100%);
+}
+
+/* A few small dots drifting slowly over the backdrop. The reduced-motion rule below stops them. */
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  animation: drift var(--d, 18s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
   }
+  to {
+    transform: translate3d(var(--dx, 12px), -48px, 0);
+  }
+}
+
+/* Frosted glass: the cards, the ranking rows, the header. */
+.glass {
+  background: rgb(26 13 50 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.75);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+/* Two-tone hero titles: the second line in the pink-to-orange gradient. `color` stays a solid
+   pink as the fallback (and for contrast checkers); only the fill is clipped to the gradient. */
+.text-sunset {
+  color: #ff6ac0;
+  background: linear-gradient(90deg, #ff3cac 0%, #ff6a8a 45%, #ff8c42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 22px rgb(255 60 172 / 0.35));
+}
+
+/* Pill buttons */
+.btn-primary,
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  min-height: 2.75rem;
+  padding: 0.62rem 1.15rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.btn-primary {
+  color: var(--color-accent-ink);
+  background: linear-gradient(90deg, #ff3cac, #ff8c42);
+  box-shadow: 0 10px 32px -8px rgb(255 60 172 / 0.65);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 38px -8px rgb(255 60 172 / 0.8);
+}
+.btn-glass {
+  color: var(--color-ink);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn-glass:hover {
+  background: rgb(255 255 255 / 0.11);
+  border-color: rgb(255 255 255 / 0.28);
 }
 
 /* One entrance at the top; nothing animates on scroll. */
