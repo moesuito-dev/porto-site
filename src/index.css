@@ -23,17 +23,22 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', monospace;
 
-  --color-void: #0a0c10;
-  --color-panel: #10141a;
-  --color-panel-2: #151a22;
-  --color-line: #232b36;
-  --color-line-soft: #1a212b;
-  --color-ink: #e8ecf1;
-  --color-ink-2: #c3cad5;
-  --color-muted: #8f9aab;
-  --color-accent: #5eead4;
-  --color-accent-strong: #2dd4bf;
-  --color-accent-ink: #04201c;
+  /* Neon Vice City: a night-purple base, hot-pink accent, cyan and sunset orange as second voices. */
+  --color-void: #0e0720;
+  --color-panel: #170c2e;
+  --color-panel-2: #1f1240;
+  --color-line: #3b2463;
+  --color-line-soft: #2a1849;
+  --color-ink: #f8f3ff;
+  --color-ink-2: #e2d6f5;
+  --color-muted: #b8a9d4;
+  --color-accent: #ff3cac;
+  --color-accent-strong: #ff6ac0;
+  --color-accent-ink: #1a0414;
+  --color-cyan: #05d9e8;
+  --color-sunset: #ff8c42;
+  --color-neon-purple: #7b2ff7;
+  --color-logo-pink: #e62a87;
   --color-discord: #5865f2;
 }
 
@@ -46,12 +51,21 @@
   body {
     @apply bg-void text-ink font-sans antialiased;
     font-feature-settings: 'cv11', 'ss01';
+    background-image: radial-gradient(ellipse 120% 60% at 50% -10%, #241046 0%, transparent 60%);
+    background-repeat: no-repeat;
   }
   ::selection {
-    background: rgb(94 234 212 / 0.28);
+    background: rgb(255 60 172 / 0.35);
+  }
+  /* Neon glow on headings: soft enough that the letters stay crisp. */
+  h1,
+  h2 {
+    text-shadow:
+      0 0 22px rgb(255 60 172 / 0.35),
+      0 0 2px rgb(255 60 172 / 0.25);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-cyan);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -71,13 +85,76 @@
   .num {
     font-variant-numeric: tabular-nums;
   }
+  /* Faint neon grid behind the page heroes, fading out downwards. */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 60 172 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(5 217 232 / 0.05) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
   }
+  /* A thin pink-cyan-orange rule, for the header's lower edge and the footer's top. */
+  .neon-rule {
+    background: linear-gradient(90deg, transparent, var(--color-neon-purple) 12%, var(--color-accent) 38%, var(--color-cyan) 62%, var(--color-sunset) 88%, transparent);
+    box-shadow: 0 0 10px rgb(255 60 172 / 0.55);
+  }
+  .neon-glow {
+    box-shadow:
+      0 0 0 1px rgb(255 60 172 / 0.6),
+      0 0 18px rgb(255 60 172 / 0.45);
+  }
+}
+
+/* The home hero: a Miami night drawn in CSS (sky, striped sun, perspective grid) plus two palm
+   silhouettes in an inline SVG. Everything sits below the text block, so the copy is always on the
+   dark part of the sky. Nothing here moves. */
+.hero-sky {
+  background: linear-gradient(
+    to bottom,
+    var(--color-void) 0%,
+    #1b0a36 38%,
+    #3a0f5c 58%,
+    #7a1670 72%,
+    #c8246f 82%,
+    #ff8c42 92%
+  );
+}
+.hero-sun {
+  width: min(16rem, 64vw);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, #ffd166 0%, #ff8c42 42%, #ff3cac 78%, #e62a87 100%);
+  /* top half solid, lower half in shrinking stripes (union of the two masks) */
+  mask-image:
+    linear-gradient(to bottom, #000 0 52%, transparent 52%),
+    linear-gradient(to bottom, transparent 52%, #000 52% 58%, transparent 58% 61%, #000 61% 66%, transparent 66% 70%, #000 70% 74%, transparent 74% 79%, #000 79% 82%, transparent 82% 88%, #000 88% 90%, transparent 90%);
+  filter: drop-shadow(0 0 40px rgb(255 60 172 / 0.55));
+}
+.hero-floor {
+  perspective: 22rem;
+  perspective-origin: 50% 0%;
+  background: #0b0419;
+}
+.hero-floor::before {
+  content: '';
+  position: absolute;
+  inset: 0 -60% -40%;
+  transform-origin: 50% 0%;
+  transform: rotateX(62deg);
+  background-image:
+    linear-gradient(to right, rgb(255 60 172 / 0.75) 2px, transparent 2px),
+    linear-gradient(to bottom, rgb(255 60 172 / 0.75) 2px, transparent 2px);
+  background-size: 64px 48px;
+  background-position: center top;
+}
+.hero-floor::after {
+  /* the glowing horizon line and a fade into the page below */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, var(--color-void) 100%);
+  border-top: 2px solid var(--color-sunset);
+  box-shadow: 0 -2px 16px rgb(255 140 66 / 0.7);
 }
 
 /* One entrance at the top; nothing animates on scroll. */

@@ -7,12 +7,26 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
   const s = c.simple
   return (
     <>
-      {/* Hero */}
+      {/* Hero: the logo over a neon Miami night (sky, sun, grid and palms drawn in CSS/SVG, see index.css) */}
       <section className="relative overflow-hidden">
+        <div className="hero-sky pointer-events-none absolute inset-0" aria-hidden />
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" aria-hidden />
-        <div className="wrap relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden>
+          <div className="hero-sun absolute bottom-10 left-1/2 -translate-x-1/2 sm:bottom-12" />
+          <Palms />
+          <div className="hero-floor absolute inset-x-0 bottom-0 h-20 overflow-hidden sm:h-24" />
+        </div>
+        <div className="wrap relative grid gap-12 pt-12 pb-80 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
+            <img
+              src={`${import.meta.env.BASE_URL}brand/porto-logo.png`}
+              srcSet={`${import.meta.env.BASE_URL}brand/porto-logo.png 1x, ${import.meta.env.BASE_URL}brand/porto-logo@2x.png 2x`}
+              alt="Porto"
+              width={600}
+              height={359}
+              fetchPriority="high"
+              className="enter mb-8 h-auto w-60 drop-shadow-[0_0_28px_rgb(255_60_172/0.35)] sm:w-80"
+            />
             <p className="enter mb-5 font-mono text-xs uppercase tracking-[0.2em] text-accent">{s.hero.eyebrow}</p>
             <h1 className="enter enter-2 text-4xl font-semibold leading-[1.08] tracking-tight text-ink text-balance sm:text-5xl">{s.hero.title}</h1>
             <p className="enter enter-3 mt-6 max-w-xl text-lg leading-relaxed text-ink-2 text-pretty">
@@ -22,7 +36,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
               <button
                 type="button"
                 onClick={onAdvanced}
-                className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong"
+                className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink shadow-[0_0_20px_rgb(255_60_172/0.45)] transition hover:bg-accent-strong"
               >
                 {s.hero.ctaAdvanced} →
               </button>
@@ -30,7 +44,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
                 href={links.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-line bg-panel px-5 py-3 text-sm font-semibold text-ink transition hover:border-[#5865f2] hover:text-white"
+                className="rounded-xl border border-line bg-panel/80 px-5 py-3 text-sm font-semibold text-ink transition hover:border-[#5865f2] hover:text-white"
               >
                 {s.hero.ctaDiscord} ↗
               </a>
@@ -38,7 +52,7 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
                 href={links.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-line bg-panel px-5 py-3 text-sm font-semibold text-ink transition hover:border-[#ff0000] hover:text-white"
+                className="rounded-xl border border-line bg-panel/80 px-5 py-3 text-sm font-semibold text-ink transition hover:border-[#ff0000] hover:text-white"
               >
                 {s.hero.ctaYoutube} ↗
               </a>
@@ -234,11 +248,11 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
 
 /** A small illustration: many hops through a translator (slow), or one direct line. */
 function FlowLine({ slow = false, game }: { slow?: boolean; game: string }) {
-  const color = slow ? '#fdba74' : '#5eead4'
+  const color = slow ? '#ff8c42' : '#05d9e8'
   return (
     <svg viewBox="0 0 320 44" className="mt-5 h-11 w-full" aria-hidden>
-      <rect x="2" y="12" width="56" height="20" rx="6" fill="none" stroke="#3b4553" />
-      <text x="30" y="26" textAnchor="middle" fontSize="10" fill="#8f9aab" fontFamily="JetBrains Mono Variable, monospace">{game}</text>
+      <rect x="2" y="12" width="56" height="20" rx="6" fill="none" stroke="#4a3670" />
+      <text x="30" y="26" textAnchor="middle" fontSize="10" fill="#b8a9d4" fontFamily="JetBrains Mono Variable, monospace">{game}</text>
       {slow ? (
         <>
           {[0, 1, 2, 3].map((i) => (
@@ -249,8 +263,33 @@ function FlowLine({ slow = false, game }: { slow?: boolean; game: string }) {
       ) : (
         <line x1="58" y1="22" x2="262" y2="22" stroke={color} strokeWidth="2.5" className="flow" />
       )}
-      <rect x="262" y="12" width="56" height="20" rx="6" fill="none" stroke="#3b4553" />
-      <text x="290" y="26" textAnchor="middle" fontSize="10" fill="#8f9aab" fontFamily="JetBrains Mono Variable, monospace">PC</text>
+      <rect x="262" y="12" width="56" height="20" rx="6" fill="none" stroke="#4a3670" />
+      <text x="290" y="26" textAnchor="middle" fontSize="10" fill="#b8a9d4" fontFamily="JetBrains Mono Variable, monospace">PC</text>
     </svg>
+  )
+}
+
+/** Two palm silhouettes framing the hero sun (our own drawing, decorative). */
+function Palms() {
+  const palm = (
+    <>
+      <path d="M62 300 C64 230 70 160 92 92 L98 94 C78 160 72 230 72 300 Z" />
+      <path d="M95 92 C70 70 40 72 8 96 C40 82 66 84 92 98 Z" />
+      <path d="M95 92 C78 60 50 44 18 46 C50 56 72 72 90 98 Z" />
+      <path d="M95 92 C104 58 128 38 162 34 C132 50 112 70 100 98 Z" />
+      <path d="M95 92 C124 74 156 78 186 104 C156 92 126 90 100 100 Z" />
+      <path d="M95 92 C110 104 120 128 118 158 C108 130 100 112 92 100 Z" />
+      <path d="M95 92 C82 104 70 124 66 150 C64 124 76 104 90 96 Z" />
+    </>
+  )
+  return (
+    <>
+      <svg viewBox="0 0 200 300" className="absolute bottom-20 left-[2%] hidden h-48 fill-[#0b0419] sm:block md:left-[6%] sm:bottom-24 lg:h-56" aria-hidden>
+        {palm}
+      </svg>
+      <svg viewBox="0 0 200 300" className="absolute bottom-20 right-[3%] hidden h-36 -scale-x-100 fill-[#0b0419] sm:block md:right-[8%] sm:bottom-24 lg:h-44" aria-hidden>
+        {palm}
+      </svg>
+    </>
   )
 }

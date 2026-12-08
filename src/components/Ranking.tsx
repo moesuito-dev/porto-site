@@ -8,7 +8,7 @@ function formatPoints(n: number, lang: Lang) {
 function formatDateTime(iso: string, lang: Lang) {
   return new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(iso))
 }
-const podium = ['text-amber-300', 'text-slate-300', 'text-orange-400']
+const podium = ['text-[#ffd166]', 'text-[#05d9e8]', 'text-[#ff8c42]']
 
 function Grades({ row, c, lang }: { row: RankingRow; c: Content; lang: Lang }) {
   const r = c.ranking

@@ -32,12 +32,12 @@ export function EvidenceBadge({ kind, label }: { kind: Evidence; label: string }
 }
 
 export const stateColor: Record<TaskState, string> = {
-  done: '#a78bfa',
-  'in-progress': '#facc15',
-  free: '#34d399',
-  blocked: '#64748b',
-  'needs-maintainer': '#fb923c',
-  open: '#94a3b8',
+  done: '#c084fc',
+  'in-progress': '#ffd166',
+  free: '#05d9e8',
+  blocked: '#6b5b8a',
+  'needs-maintainer': '#ff8c42',
+  open: '#a99bc4',
 }
 export function StateBadge({ state, label }: { state: TaskState; label: string }) {
   return (
@@ -50,12 +50,12 @@ export function StateBadge({ state, label }: { state: TaskState; label: string }
 
 /** Gate pill colours, shared by the progress card and the gates table. */
 export const gateStyle: Record<string, { background: string; color: string }> = {
-  green: { background: '#34d399', color: '#0a0c10' },
-  red: { background: '#f87171', color: '#0a0c10' },
-  'at risk': { background: '#fb923c', color: '#0a0c10' },
-  'in progress': { background: '#facc15', color: '#0a0c10' },
-  // #c3cad5 on #475569 = 4.59:1, the bright states keep the near-black void text.
-  'not started': { background: '#475569', color: '#c3cad5' },
+  green: { background: '#34d399', color: '#0e0720' },
+  red: { background: '#ff5c7a', color: '#0e0720' },
+  'at risk': { background: '#ff8c42', color: '#0e0720' },
+  'in progress': { background: '#ffd166', color: '#0e0720' },
+  // #e2d6f5 on #4a3670 is above 7:1; the bright states keep the night-purple void text.
+  'not started': { background: '#4a3670', color: '#e2d6f5' },
 }
 export const gateFallback = gateStyle['not started']
 
@@ -63,7 +63,7 @@ export function Section({ id, eyebrow, title, intro, children }: { id?: string; 
   return (
     <section id={id} className="scroll-mt-24 border-t border-line-soft py-16 sm:py-20">
       <div className="wrap">
-        {eyebrow && <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p>}
+        {eyebrow && <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent [text-shadow:0_0_12px_rgb(255_60_172/0.5)]">{eyebrow}</p>}
         <h2 className="max-w-3xl text-2xl font-semibold tracking-tight text-ink text-balance sm:text-3xl">{title}</h2>
         {intro && (
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted text-pretty">
@@ -77,7 +77,7 @@ export function Section({ id, eyebrow, title, intro, children }: { id?: string; 
 }
 
 export function Card({ children, className = '', ...rest }: ComponentProps<'div'>) {
-  return <div className={`rounded-2xl border border-line bg-panel p-5 sm:p-6 ${className}`} {...rest}>{children}</div>
+  return <div className={`rounded-2xl border border-line bg-panel bg-linear-to-b from-panel-2/70 to-panel p-5 sm:p-6 ${className}`} {...rest}>{children}</div>
 }
 
 /** The plan's progress: stacked bar, per-track bars, gate pills. Same colours as the README card. */

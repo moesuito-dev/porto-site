@@ -41,11 +41,11 @@ function AppFallback() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 md:backdrop-blur-md">
+      <header className="sticky top-0 z-40 bg-void/85 md:backdrop-blur-md">
+        <div aria-hidden className="neon-rule pointer-events-none absolute inset-x-0 bottom-0 h-px" />
         <div className="wrap flex h-16 items-center gap-2 sm:gap-6">
           <span className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
-            <span className="hidden sm:inline">Porto</span>
+            <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="" width={600} height={359} className="h-8 w-auto sm:h-9" />
           </span>
           <span aria-hidden className="flex rounded-xl border border-line bg-panel p-1">
             <span className="h-7 w-16 animate-pulse rounded-lg bg-line/70 motion-reduce:animate-none sm:w-28" />
@@ -62,11 +62,12 @@ function AppFallback() {
         </div>
       </main>
 
-      <footer className="border-t border-line-soft bg-panel/40">
+      <footer className="relative bg-panel/40">
+        <div aria-hidden className="neon-rule pointer-events-none absolute inset-x-0 top-0 h-px" />
         <div className="wrap grid gap-6 py-10 text-sm text-muted md:grid-cols-[1.5fr_1fr]">
           <div className="space-y-3">
             <span className="flex items-center gap-2 font-semibold text-ink">
-              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-5" /> Porto
+              <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="Porto" width={600} height={359} loading="lazy" className="h-12 w-auto" />
             </span>
             <span aria-hidden className="block h-4 w-full max-w-xl animate-pulse rounded bg-line/40 motion-reduce:animate-none" />
             <span aria-hidden className="block h-4 w-2/3 max-w-md animate-pulse rounded bg-line/30 motion-reduce:animate-none" />
@@ -257,11 +258,11 @@ function Page() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line-soft bg-void/85 md:backdrop-blur-md">
+      <header className="sticky top-0 z-40 bg-void/85 md:backdrop-blur-md">
+        <div aria-hidden className="neon-rule pointer-events-none absolute inset-x-0 bottom-0 h-px" />
         <div className="wrap flex min-h-16 flex-wrap items-center gap-x-1.5 gap-y-2 py-2 min-[360px]:flex-nowrap sm:gap-x-6">
           <a href="./" aria-label={c.meta.home} onClick={(e) => { e.preventDefault(); select('simple') }} className="flex items-center gap-2.5 font-semibold tracking-tight text-ink">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
-            <span className="hidden sm:inline">Porto</span>
+            <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="" width={600} height={359} className="h-8 w-auto sm:h-9" />
           </a>
 
           <div role="tablist" aria-label={c.meta.tabsLabel} className="flex rounded-xl border border-line bg-panel p-0.5 sm:p-1">
@@ -277,10 +278,10 @@ function Page() {
                 tabIndex={tab === id ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onKey}
-                className={`rounded-lg px-2 py-1.5 text-[13px] font-medium transition sm:px-4 sm:text-sm ${tab === id ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
+                className={`rounded-lg px-2 py-1.5 text-[13px] font-medium transition sm:px-4 sm:text-sm ${tab === id ? 'bg-accent text-accent-ink shadow-[0_0_14px_rgb(255_60_172/0.5)]' : 'text-muted hover:text-ink'}`}
               >
                 {c.meta.tabs[id].label}
-                <span className={`ml-1.5 hidden text-xs font-normal lg:inline ${tab === id ? 'text-accent-ink/70' : 'text-muted'}`}>· {c.meta.tabs[id].hint}</span>
+                <span className={`ml-1.5 hidden text-xs font-normal lg:inline ${tab === id ? 'text-accent-ink' : 'text-muted'}`}>· {c.meta.tabs[id].hint}</span>
               </button>
             ))}
           </div>
@@ -317,11 +318,12 @@ function Page() {
         </div>
       </main>
 
-      <footer className="border-t border-line-soft bg-panel/40">
+      <footer className="relative bg-panel/40">
+        <div aria-hidden className="neon-rule pointer-events-none absolute inset-x-0 top-0 h-px" />
         <div className="wrap grid gap-6 py-10 text-sm text-muted md:grid-cols-[1.5fr_1fr]">
           <div className="space-y-3">
             <p className="flex items-center gap-2 font-semibold text-ink">
-              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-5" /> Porto
+              <img src={`${import.meta.env.BASE_URL}brand/porto-logo.png`} alt="Porto" width={600} height={359} loading="lazy" className="h-12 w-auto" />
             </p>
             <p className="max-w-xl leading-relaxed">{c.meta.footer}</p>
             <p className="max-w-xl leading-relaxed"><Inline text={c.meta.disclaimer} /></p>
