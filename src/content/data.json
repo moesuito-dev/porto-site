@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-08T00:23:05.366Z",
+  "syncedAt": "2026-12-08T00:25:23.926Z",
   "lastMerge": {
     "at": "2026-12-08T00:19:10Z",
     "repo": "moesuito-dev/porto",
@@ -1205,7 +1205,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T00:23:05.365Z",
+    "generatedAt": "2026-12-08T00:25:23.925Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1920,8 +1920,8 @@
             "repo": "porto",
             "number": 689,
             "size": 0.1,
-            "difficulty": null,
-            "evidence": null,
+            "difficulty": 1,
+            "evidence": 2,
             "total": 1
           },
           {
