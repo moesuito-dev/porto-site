@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-08T02:43:47.926Z",
+  "syncedAt": "2026-12-08T03:31:37.804Z",
   "lastMerge": {
-    "at": "2026-12-08T02:42:56Z",
+    "at": "2026-12-08T03:27:09Z",
     "repo": "moesuito-dev/porto",
-    "number": 705
+    "number": 685
   },
   "trackCounts": {
     "bench": {
@@ -12,9 +12,9 @@
       "blocked": 1
     },
     "study": {
-      "done": 45,
+      "done": 46,
       "blocked": 2,
-      "in-progress": 8
+      "in-progress": 7
     },
     "poc": {
       "done": 15,
@@ -650,13 +650,13 @@
       "id": "E26",
       "track": "study",
       "stage": 1,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "M24"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "E27",
@@ -1205,7 +1205,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T02:43:47.925Z",
+    "generatedAt": "2026-12-08T03:31:37.803Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1218,10 +1218,10 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 443.2,
-        "prs": 57,
-        "reviews": 8,
-        "reviewPoints": 17,
+        "points": 456.7,
+        "prs": 58,
+        "reviews": 9,
+        "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
         "list": [
           {
@@ -1319,6 +1319,14 @@
             "difficulty": 6,
             "evidence": 3,
             "total": 11.5
+          },
+          {
+            "repo": "porto",
+            "number": 698,
+            "size": 0.5,
+            "difficulty": 6,
+            "evidence": 4,
+            "total": 10.5
           },
           {
             "repo": "victory-native",
@@ -1686,10 +1694,10 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 319,
+        "points": 325,
         "prs": 31,
-        "reviews": 67,
-        "reviewPoints": 103,
+        "reviews": 69,
+        "reviewPoints": 109,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
           {
@@ -1946,10 +1954,10 @@
         "rank": 3,
         "login": "OnlyMaybe2030",
         "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
-        "points": 316.7,
+        "points": 322.7,
         "prs": 27,
-        "reviews": 72,
-        "reviewPoints": 136,
+        "reviews": 74,
+        "reviewPoints": 142,
         "firstMerge": "2026-11-30T04:48:46Z",
         "list": [
           {
@@ -2174,10 +2182,10 @@
         "rank": 4,
         "login": "julianu37",
         "avatar": "https://github.com/julianu37.png?size=96",
-        "points": 315.4,
+        "points": 316.4,
         "prs": 24,
-        "reviews": 127,
-        "reviewPoints": 153,
+        "reviews": 128,
+        "reviewPoints": 154,
         "firstMerge": "2026-12-05T10:45:04Z",
         "list": [
           {
@@ -3577,8 +3585,8 @@
         "rank": 13,
         "login": "Personed",
         "avatar": "https://github.com/Personed.png?size=96",
-        "points": 119.5,
-        "prs": 17,
+        "points": 123.7,
+        "prs": 18,
         "reviews": 16,
         "reviewPoints": 28,
         "firstMerge": "2026-11-30T00:32:47Z",
@@ -3654,6 +3662,14 @@
             "difficulty": 3,
             "evidence": 2,
             "total": 5.4
+          },
+          {
+            "repo": "porto",
+            "number": 685,
+            "size": 0.2,
+            "difficulty": 3,
+            "evidence": 1,
+            "total": 4.2
           },
           {
             "repo": "porto",
