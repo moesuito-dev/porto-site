@@ -6,6 +6,7 @@ test('the fork where the code work lives is ranked', () => {
   // ADR 0051/0052 moved proofs of concept and studies to moesuito-dev/larp;
   // without it in the list every merge there scored zero (porto-site#24).
   assert.ok(RANKING_REPOS.includes('moesuito-dev/larp'))
+  assert.ok(RANKING_REPOS.includes('moesuito-dev/porto-re'))
 })
 
 test('a merged pull request scores the same whatever its repository', () => {

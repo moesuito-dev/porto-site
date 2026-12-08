@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const ORG = 'moesuito-dev'
-const REPOS = ['porto', 'victory-native', 'porto-site', 'victory-native-prd', 'larp']
+const REPOS = ['porto', 'victory-native', 'porto-site', 'victory-native-prd', 'larp', 'porto-re']
 export const RANKING_REPOS = REPOS.map((r) => `${ORG}/${r}`)
 const EXCLUDED = new Set(['moesuito'])
 const NOT_COUNTED = /\.(json|csv|txt|svg|png|lock|jpe?g|gif|webp|ico)$|(^|\/)(pnpm-lock\.yaml|yarn\.lock)$|(^|\/)(dist|node_modules|vendor)\/|\.min\.(js|css)$/i
