@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-08T21:30:45.494Z",
+  "syncedAt": "2026-12-08T22:31:55.579Z",
   "lastMerge": {
     "at": "2026-12-08T20:30:48Z",
     "repo": "moesuito-dev/porto",
@@ -13,8 +13,7 @@
     },
     "study": {
       "done": 47,
-      "free": 1,
-      "in-progress": 10,
+      "in-progress": 11,
       "blocked": 1
     },
     "poc": {
@@ -717,7 +716,7 @@
       ],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "V1",
@@ -1316,7 +1315,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T21:30:45.493Z",
+    "generatedAt": "2026-12-08T22:31:55.578Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1990,8 +1989,8 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 358.5,
-        "prs": 34,
+        "points": 370.5,
+        "prs": 35,
         "reviews": 74,
         "reviewPoints": 114,
         "firstMerge": "2026-12-02T21:49:12Z",
@@ -2011,6 +2010,14 @@
             "difficulty": 6,
             "evidence": 3,
             "total": 13.8
+          },
+          {
+            "repo": "larp",
+            "number": 83,
+            "size": 4,
+            "difficulty": 6,
+            "evidence": 2,
+            "total": 12
           },
           {
             "repo": "larp",
@@ -2276,7 +2283,7 @@
         "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
         "points": 325.7,
         "prs": 27,
-        "reviews": 76,
+        "reviews": 79,
         "reviewPoints": 145,
         "firstMerge": "2026-11-30T04:48:46Z",
         "list": [
@@ -4093,8 +4100,8 @@
         "rank": 14,
         "login": "wagney",
         "avatar": "https://github.com/wagney.png?size=96",
-        "points": 108.8,
-        "prs": 17,
+        "points": 113.9,
+        "prs": 18,
         "reviews": 9,
         "reviewPoints": 9,
         "firstMerge": "2026-12-04T01:48:24Z",
@@ -4178,6 +4185,14 @@
             "difficulty": 3,
             "evidence": 2,
             "total": 5.2
+          },
+          {
+            "repo": "larp",
+            "number": 96,
+            "size": 0.1,
+            "difficulty": 2,
+            "evidence": 3,
+            "total": 5.1
           },
           {
             "repo": "porto-re",
