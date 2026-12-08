@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-08T19:30:38.247Z",
+  "syncedAt": "2026-12-08T21:01:34.028Z",
   "lastMerge": {
-    "at": "2026-12-08T18:09:01Z",
+    "at": "2026-12-08T20:30:48Z",
     "repo": "moesuito-dev/porto",
-    "number": 730
+    "number": 735
   },
   "trackCounts": {
     "bench": {
@@ -13,13 +13,13 @@
     },
     "study": {
       "done": 47,
+      "free": 1,
       "in-progress": 10,
       "blocked": 1
     },
     "poc": {
       "done": 15,
-      "free": 1,
-      "in-progress": 20,
+      "in-progress": 21,
       "blocked": 5
     },
     "core": {
@@ -708,6 +708,18 @@
       "state": "in-progress"
     },
     {
+      "id": "E31",
+      "track": "study",
+      "stage": 1,
+      "status": "open",
+      "blockedBy": [
+        "M24"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
       "id": "V1",
       "track": "poc",
       "stage": 2,
@@ -1192,7 +1204,7 @@
       "blockedBy": [],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "N9",
@@ -1304,7 +1316,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T19:30:38.246Z",
+    "generatedAt": "2026-12-08T21:01:34.027Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1318,8 +1330,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 626.4,
-        "prs": 80,
+        "points": 632.4,
+        "prs": 81,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1813,6 +1825,14 @@
             "total": 6.1
           },
           {
+            "repo": "larp",
+            "number": 75,
+            "size": 6,
+            "difficulty": null,
+            "evidence": null,
+            "total": 6
+          },
+          {
             "repo": "porto",
             "number": 442,
             "size": 0,
@@ -1972,7 +1992,7 @@
         "avatar": "https://github.com/telleszin.png?size=96",
         "points": 358.5,
         "prs": 34,
-        "reviews": 73,
+        "reviews": 74,
         "reviewPoints": 114,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
