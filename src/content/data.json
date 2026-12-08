@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-08T14:06:02.881Z",
+  "syncedAt": "2026-12-08T14:27:23.527Z",
   "lastMerge": {
-    "at": "2026-12-08T14:00:47Z",
+    "at": "2026-12-08T14:14:20Z",
     "repo": "moesuito-dev/porto",
-    "number": 710
+    "number": 712
   },
   "trackCounts": {
     "bench": {
@@ -13,7 +13,7 @@
     },
     "study": {
       "done": 47,
-      "in-progress": 7,
+      "in-progress": 8,
       "blocked": 1
     },
     "poc": {
@@ -671,6 +671,18 @@
       "state": "in-progress"
     },
     {
+      "id": "E28",
+      "track": "study",
+      "stage": 1,
+      "status": "open",
+      "blockedBy": [
+        "E25"
+      ],
+      "gates": [],
+      "feeds": [],
+      "state": "open"
+    },
+    {
       "id": "V1",
       "track": "poc",
       "stage": 2,
@@ -1205,7 +1217,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T14:06:02.880Z",
+    "generatedAt": "2026-12-08T14:27:23.526Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
