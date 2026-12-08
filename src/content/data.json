@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-08T03:31:37.804Z",
+  "syncedAt": "2026-12-08T04:33:28.616Z",
   "lastMerge": {
-    "at": "2026-12-08T03:27:09Z",
+    "at": "2026-12-08T04:25:37Z",
     "repo": "moesuito-dev/porto",
-    "number": 685
+    "number": 696
   },
   "trackCounts": {
     "bench": {
@@ -12,9 +12,9 @@
       "blocked": 1
     },
     "study": {
-      "done": 46,
+      "done": 47,
       "blocked": 2,
-      "in-progress": 7
+      "in-progress": 6
     },
     "poc": {
       "done": 15,
@@ -638,13 +638,13 @@
       "id": "E25",
       "track": "study",
       "stage": 1,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "M24"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "E26",
@@ -1205,7 +1205,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-08T03:31:37.803Z",
+    "generatedAt": "2026-12-08T04:33:28.615Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1218,8 +1218,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 456.7,
-        "prs": 58,
+        "points": 459.6,
+        "prs": 60,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1633,6 +1633,14 @@
             "total": 3
           },
           {
+            "repo": "larp",
+            "number": 62,
+            "size": 1.9,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1.9
+          },
+          {
             "repo": "porto",
             "number": 203,
             "size": 0,
@@ -1646,6 +1654,14 @@
             "size": 0.1,
             "difficulty": 1,
             "evidence": 3,
+            "total": 1
+          },
+          {
+            "repo": "porto",
+            "number": 696,
+            "size": 0.5,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           },
           {
@@ -1694,10 +1710,10 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 325,
+        "points": 326,
         "prs": 31,
-        "reviews": 69,
-        "reviewPoints": 109,
+        "reviews": 71,
+        "reviewPoints": 110,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
           {
@@ -2182,10 +2198,10 @@
         "rank": 4,
         "login": "julianu37",
         "avatar": "https://github.com/julianu37.png?size=96",
-        "points": 316.4,
+        "points": 317.4,
         "prs": 24,
-        "reviews": 128,
-        "reviewPoints": 154,
+        "reviews": 129,
+        "reviewPoints": 155,
         "firstMerge": "2026-12-05T10:45:04Z",
         "list": [
           {
