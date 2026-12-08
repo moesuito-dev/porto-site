@@ -157,7 +157,7 @@ export const pt: Content = {
     rows: [
       ['0–1: Bancada de testes e estudos', 'medir o jogo e descobrir como ele funciona', '~85%', '~15%'],
       ['2: Provas no LARP e no VIctory', 'testar cada ideia no jogo que temos hoje', '~40%', '~25%'],
-      ['3: Motor do Porto', 'escrever o motor novo e colocar no jogo', '~5%: primeiras peças escritas; o primeiro passe roda no jogo atrás de uma chave, desligada por padrão', '~40%'],
+      ['3: Motor do Porto', 'escrever o motor novo e colocar no jogo', '~5%: primeiras peças escritas; o primeiro passe roda no jogo, ligado por padrão no nosso fork', '~40%'],
       ['4: Beleza e alcance', 'ray tracing de verdade, extras de PC, PCs com menos memória', '0%', '~20%'],
       ['Total', '', '~25%', '100%'],
     ],
@@ -168,17 +168,17 @@ export const pt: Content = {
       eyebrow: 'Porto · port nativo · GPL-3.0',
       title: 'Um jogo de console rodando nativo no PC, sem fingir que o PC é um console.',
       lead:
-        'Hoje o jogo roda no PC através do **larp**, uma versão de código aberto do VIctory, o programa que imita o console. No PC do mantenedor ele roda a rua a **cerca de 32 fps** (limite de 60, sem geração de quadros); o VIctory, a nossa base antiga, fazia cerca de 16. O **Porto** vai deixar o jogo falar direto com o PC: **30 fps reais e estáveis em todas as cenas, sem geração de quadros**. O **primeiro passe desenhado pelo motor do próprio Porto já roda no jogo**, atrás de uma chave que vem desligada.',
+        'Hoje o jogo roda no PC através do **larp**, uma versão de código aberto do VIctory, o programa que imita o console. No PC do mantenedor ele roda a rua a **cerca de 32 fps** (limite de 60, sem geração de quadros); o VIctory, a nossa base antiga, fazia cerca de 16. O **Porto** vai deixar o jogo falar direto com o PC: **30 fps reais e estáveis em todas as cenas, sem geração de quadros**. O **primeiro passe desenhado pelo motor do próprio Porto já roda no jogo**, ligado por padrão no nosso fork privado.',
       ctaAdvanced: 'Ver o plano técnico',
       ctaDiscord: 'Entrar no Discord',
       ctaYoutube: 'Assista ao vivo no YouTube',
     },
     now: {
       title: 'Onde estamos hoje',
-      intro: 'Resumindo: a base mudou para o larp, e o primeiro passe desenhado pelo motor do Porto já roda no jogo, atrás de uma chave.',
+      intro: 'Resumindo: a base mudou para o larp, e desde 8 de dezembro as duas primeiras mudanças do Porto vêm **ligadas por padrão** no nosso fork: o primeiro passe desenhado pelo motor do Porto e uma geração de quadros mais estável.',
       items: [
-        { tag: 'hoje', title: 'O jogo agora roda no larp', text: 'Desde 5 de dezembro de 2026 a nossa base é o **larp**, uma versão de código aberto do VIctory, por meio do nosso próprio **fork privado**. Ele também é a nossa **bancada de testes**: cada ideia nova é testada ali primeiro, atrás de uma chave desligada. O nosso VIctory está congelado e fica como referência.' },
-        { tag: 'começou', title: 'O motor novo está no jogo, um passe de cada vez', text: 'O motor é a parte que desenha a imagem e cuida da memória. As primeiras peças foram escritas por colaboradores e vieram com a gente para o larp. O **primeiro passe gravado pelo Porto** (um passe de compute) roda no jogo atrás de uma chave que vem desligada, e o resultado saiu **idêntico** ao do larp em 2.523 de 2.523 chamadas, com todas as saídas conferidas (PC do mantenedor, rua, 120 s, 7 de dezembro). Ele ainda é mais lento que o caminho do próprio larp.' },
+        { tag: 'hoje', title: 'O jogo agora roda no larp', text: 'Desde 5 de dezembro de 2026 a nossa base é o **larp**, uma versão de código aberto do VIctory, por meio do nosso próprio **fork privado**. Ele também é a nossa **bancada de testes**: cada ideia nova é testada ali primeiro, atrás de uma chave desligada. O nosso VIctory está congelado e fica como referência. Desde 8 de dezembro duas mudanças do Porto vêm **ligadas por padrão** ali: o primeiro passe desenhado pelo motor do Porto e um ritmo mais estável para a geração de quadros. As duas podem ser desligadas no menu F10.' },
+        { tag: 'começou', title: 'O motor novo está no jogo, um passe de cada vez', text: 'O motor é a parte que desenha a imagem e cuida da memória. As primeiras peças foram escritas por colaboradores e vieram com a gente para o larp. O **primeiro passe gravado pelo Porto** (um passe de compute) vem **ligado por padrão** no nosso fork desde 8 de dezembro. O resultado saiu **idêntico** ao do larp em 10.294 de 10.294 chamadas, com todas as saídas conferidas (PC do mantenedor, rua, 300 s), e ligá-lo mudou os fps da rua menos que o ruído (33,2 desligado, 32,9 ligado, limite de 60, sem geração de quadros). Dá para desligar no menu F10.' },
         { tag: 'depois', title: 'Próximo: mais passes, cada um conferido', text: 'Cada passe só entra no jogo quando a imagem dele sai **idêntica à original** e uma comparação medida mostra quanto ele custa. Os próximos são um passe gráfico e os primeiros passes do plano. **Não tem data**: quem decide são os testes.' },
       ],
     },
@@ -238,7 +238,7 @@ export const pt: Content = {
         { title: 'Bancada de testes', text: 'Fazer as ferramentas que medem o jogo, para muita gente testar do mesmo jeito.', when: 'agora' },
         { title: 'Estudos', text: 'Descobrir como o jogo desenha e como ele usa a memória.', when: 'agora' },
         { title: 'Provas no LARP e no VIctory', text: 'Testar cada ideia no jogo que temos hoje, para ver se funciona e quanto custa.', when: 'agora' },
-        { title: 'Motor do Porto', text: 'Escrever o motor novo, peça por peça. As peças entram no jogo uma de cada vez, e a gente mede os fps a cada passo.', when: 'primeiro passe no jogo, atrás de uma chave' },
+        { title: 'Motor do Porto', text: 'Escrever o motor novo, peça por peça. As peças entram no jogo uma de cada vez, e a gente mede os fps a cada passo.', when: 'primeiro passe ligado por padrão no fork' },
         { title: 'Beleza e alcance', text: 'Ray tracing de verdade, extras de PC e PCs com menos memória.', when: 'por último' },
       ],
     },
@@ -259,7 +259,7 @@ export const pt: Content = {
       title: 'O que esperar, com honestidade',
       intro: 'Sem promessa vazia:',
       items: [
-        '**Ainda não dá para jogar com o Porto.** O jogo roda no larp; o primeiro passe do motor do Porto só roda dentro dele atrás de uma chave que vem desligada.',
+        '**Ainda não dá para jogar com o Porto.** O jogo roda no larp; o primeiro passe do motor do Porto roda dentro dele, ligado por padrão, mas só no nosso fork privado.',
         '**Não tem data prometida.** Quem decide são os testes, não o calendário.',
         '**Tem um bom sinal:** no PC do mantenedor, sem o trabalho de desenhar, o jogo é rápido o bastante para 30 fps nas duas cenas que medimos. O trabalho do Porto ainda precisa caber no tempo que sobra.',
         'Se um resultado muda menos de 5%, a gente não chama de ganho.',
@@ -303,7 +303,7 @@ export const pt: Content = {
     intro: {
       title: 'O plano técnico',
       lead:
-        'O motor do jogo (build de Xbox Series 1.0.2.1) fala direto com um backend de PC, por **ganchos em memória** nas funções do próprio motor, sem emular a memória unificada do console e sem tradução por draw. O plano inteiro é uma spec viva no repositório `porto`; esta aba resume a v3. Desde 05/12/2026 cada ideia é provada dentro do **larp**, pelo nosso fork privado; os primeiros módulos do núcleo estão escritos e com testes de unidade, e o primeiro passe gravado por nós roda no jogo atrás de uma chave que vem desligada.',
+        'O motor do jogo (build de Xbox Series 1.0.2.1) fala direto com um backend de PC, por **ganchos em memória** nas funções do próprio motor, sem emular a memória unificada do console e sem tradução por draw. O plano inteiro é uma spec viva no repositório `porto`; esta aba resume a v3. Desde 05/12/2026 cada ideia é provada dentro do **larp**, pelo nosso fork privado; os primeiros módulos do núcleo estão escritos e com testes de unidade, e desde 08/12/2026 o primeiro passe gravado por nós (V21c) e o ritmo da geração de quadros (V22, V27) vêm ligados por padrão no fork, cada um com uma chave para desligar no F10.',
     },
     state: {
       title: 'Onde estamos (medido)',
@@ -313,7 +313,9 @@ export const pt: Content = {
         { metric: 'larp v1.1.5-amd · sacada', value: '26,2 fps (36,1 ms na mediana, 48,4 ms no p95)', evidence: 'measured' },
         { metric: '`main` do fork · rua, limite 60', value: '32,5 fps na mediana (mínimo 27,4); quadro de 30,1 ms na mediana, 34,6 ms no p95', evidence: 'measured' },
         { metric: '`main` do fork · conferidor de imagem (V21b), 300 s', value: 'os dois pontos de conferência idênticos em 10.073 de 10.073 capturas', evidence: 'measured' },
-        { metric: '`main` do fork · primeiro passe gravado por nós (V21c, compute)', value: 'idêntico ao do larp em 2.523 de 2.523 chamadas nos dois pontos de conferência, todas as saídas conferidas, 0 diferentes; 7.569 de 7.569 erros plantados pegos (máquina A, rua, 120 s, larp#65). Custo, rodadas únicas, não um A/B: 27,6 µs por chamada contra 11,2 µs no caminho do próprio larp na rodada do larp#49; 25,05 µs de média na rodada do larp#65. Atrás de uma chave desligada', evidence: 'measured' },
+        { metric: '`main` do fork · primeiro passe gravado por nós (V21c, compute)', value: 'idêntico ao do larp em 2.523 de 2.523 chamadas nos dois pontos de conferência, todas as saídas conferidas, 0 diferentes; 7.569 de 7.569 erros plantados pegos (máquina A, rua, 120 s, larp#65). Custo, rodadas únicas, não um A/B: 27,6 µs por chamada contra 11,2 µs no caminho do próprio larp na rodada do larp#49; 25,05 µs de média na rodada do larp#65. Ligado por padrão desde 08/12/2026 (larp#78)', evidence: 'measured' },
+        { metric: '`main` do fork · V21c ligado por padrão, A/B (larp#78)', value: 'rua, mediana de 3 rodadas intercaladas de 120 s por braço: 33,2 fps desligado, 32,9 ligado (−0,9 %, dentro do ruído de 5 %); 300 s na rua com o conferidor: 10.294 de 10.294 idênticas, todas as saídas conferidas; 0 perdidos; chave para desligar no F10', evidence: 'measured' },
+        { metric: '`main` do fork · ritmo da geração de quadros ligado por padrão (V22 + V27, larp#77)', value: 'geração de quadros do FSR em 2x, tela de 120 Hz, 3 rodadas por braço: sem custo de fps (base 27,3–27,8 desligado, 27,5–28,2 com ritmo); pares de quadros mostrados abaixo de 12 ms 46,8–47,4 % → 42,0–42,9 %, na janela-alvo de 15–18,5 ms 8,9–9,5 % → 13,6–14,3 %; chaves para desligar no F10', evidence: 'measured' },
         { metric: 'Referência VIctory · fps (`victory-native` main)', value: '15,6–16,9 (59–64 ms por quadro)', evidence: 'measured' },
         { metric: 'Referência VIctory · "travado" (quadros entre 32 e 35 ms)', value: '0%; a meta são 30 reais e travados, sem geração de quadros', evidence: 'measured' },
         { metric: 'Referência VIctory · centro da cidade (10–12 mil draws)', value: '~8–12 fps', evidence: 'estimate' },
@@ -415,7 +417,7 @@ export const pt: Content = {
         { name: '0 · Bancada (agora)', what: 'gates locais, decisão de `fmt`, testes instáveis, harness portável, taxa de crash, turnos de build na fila do harness', ends: 'G8 medido e M1–M6 fechadas' },
         { name: '1 · Estudos (agora)', what: 'engenharia reversa e sondas (E1–E17, E19)', ends: 'cada estudo pelo seu critério de parada' },
         { name: '2 · Provas no larp (agora)', what: 'o conferidor de imagem (V21b), um passe de compute (V21c) e um gráfico (V21d) gravados por nós; placa, memória e recursos de PC em paralelo', ends: 'G5 (a imagem) conquistado de novo no larp' },
-        { name: '3 · Núcleo (primeiro passe no jogo, atrás de uma chave)', what: 'o plano de passes da V21e substitui N2–N8; cada passe é ligado depois da imagem e de um A/B; o primeiro, a V21c, está mesclado atrás de uma chave desligada', ends: '30 fps reais e estáveis em todas as cenas, pelo backend nativo' },
+        { name: '3 · Núcleo (primeiro passe ligado por padrão)', what: 'o plano de passes da V21e substitui N2–N8; cada passe é ligado depois da imagem e de um A/B; o primeiro, a V21c, passou nos dois e vem ligado por padrão desde 08/12/2026 (larp#78)', ends: '30 fps reais e estáveis em todas as cenas, pelo backend nativo' },
         { name: '4 · Fidelidade e alcance', what: 'ray tracing nativo, recursos de PC, o perfil 16/8 (6 GB depois), a ferramenta do usuário', ends: 'segundo os portões R1–R3' },
       ],
     },
@@ -438,7 +440,7 @@ export const pt: Content = {
     },
     path: {
       title: 'Caminho crítico',
-      intro: 'O que falta, em ordem, no larp (ADR 0053). O conferidor de imagem está pronto; o primeiro passe de compute gravado por nós está mesclado atrás de uma chave.',
+      intro: 'O que falta, em ordem, no larp (ADR 0053). O conferidor de imagem está pronto; o primeiro passe de compute gravado por nós passou na imagem e no A/B e vem ligado por padrão (larp#78).',
       chain: ['V21b (conferidor de imagem) → V21c (compute) → V21d (gráfico)', 'V21d + M25 → V21e (o plano de passes)', 'V21e → V31, V32 (os primeiros passes do plano)', 'cada passe: G5 naquele passe + um A/B pela M26 → ligado'],
       serial: [
         { title: 'Arquivos grandes', text: 'Os maiores arquivos de código têm um escritor por vez, reservado a cada PR.' },

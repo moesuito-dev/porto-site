@@ -156,7 +156,7 @@ export const en: Content = {
     rows: [
       ['0–1: Test bench and studies', 'measure the game and find out how it works', '~85%', '~15%'],
       ['2: Proofs in LARP and VIctory', 'try each idea in the game we have today', '~40%', '~25%'],
-      ['3: Porto\'s engine', 'write the new engine and put it into the game', '~5%: first pieces written; the first pass runs in the game behind a switch that is off by default', '~40%'],
+      ['3: Porto\'s engine', 'write the new engine and put it into the game', '~5%: first pieces written; the first pass runs in the game, on by default in our fork', '~40%'],
       ['4: Beauty and reach', 'real ray tracing, PC extras, PCs with less memory', '0%', '~20%'],
       ['Total', '', '~25%', '100%'],
     ],
@@ -167,17 +167,17 @@ export const en: Content = {
       eyebrow: 'Porto · native port · GPL-3.0',
       title: 'A console game running natively on the PC, without pretending the PC is a console.',
       lead:
-        'Today the game runs on the PC through **larp**, an open-source version of VIctory, the program that imitates the console. On the maintainer\'s PC it runs the street at **about 32 fps** (frame limit 60, no frame generation); VIctory, our old base, ran about 16. **Porto** will let the game talk to the PC directly: **a real, steady 30 fps in every scene, without frame generation**. The **first pass drawn by Porto\'s own engine already runs in the game**, behind a switch that is off by default.',
+        'Today the game runs on the PC through **larp**, an open-source version of VIctory, the program that imitates the console. On the maintainer\'s PC it runs the street at **about 32 fps** (frame limit 60, no frame generation); VIctory, our old base, ran about 16. **Porto** will let the game talk to the PC directly: **a real, steady 30 fps in every scene, without frame generation**. The **first pass drawn by Porto\'s own engine already runs in the game**, on by default in our private fork.',
       ctaAdvanced: 'See the technical plan',
       ctaDiscord: 'Join the Discord',
       ctaYoutube: 'Watch live on YouTube',
     },
     now: {
       title: 'Where we are today',
-      intro: 'In short: the base moved to larp, and the first pass drawn by Porto\'s engine already runs in the game, behind a switch.',
+      intro: 'In short: the base moved to larp, and since 8 December Porto\'s first two changes are **on by default** in our fork: the first pass drawn by Porto\'s engine, and steadier frame generation.',
       items: [
-        { tag: 'today', title: 'The game runs on larp now', text: 'Since 5 December 2026 our base is **larp**, an open-source version of VIctory, through our own **private fork**. It is also our **test bench**: every new idea is tried there first, behind a switch that is off. Our VIctory is frozen and kept as a reference.' },
-        { tag: 'started', title: 'The new engine is in the game, one pass at a time', text: 'The engine is the part that draws the picture and looks after the memory. Its first pieces were written by contributors and moved to larp with us. The **first pass recorded by Porto** (a compute pass) runs in the game behind a switch that is off by default, and its result came out **identical** to larp\'s in 2,523 of 2,523 calls, with every output checked (the maintainer\'s PC, street, 120 s, 7 December). It is still slower than larp\'s own path.' },
+        { tag: 'today', title: 'The game runs on larp now', text: 'Since 5 December 2026 our base is **larp**, an open-source version of VIctory, through our own **private fork**. It is also our **test bench**: every new idea is tried there first, behind a switch that is off. Our VIctory is frozen and kept as a reference. Since 8 December two of Porto\'s changes are **on by default** there: the first pass drawn by Porto\'s engine, and a steadier rhythm for frame generation. Both can be turned off in the F10 menu.' },
+        { tag: 'started', title: 'The new engine is in the game, one pass at a time', text: 'The engine is the part that draws the picture and looks after the memory. Its first pieces were written by contributors and moved to larp with us. The **first pass recorded by Porto** (a compute pass) is **on by default** in our fork since 8 December. Its result came out **identical** to larp\'s in 10,294 of 10,294 calls, with every output checked (the maintainer\'s PC, street, 300 s), and turning it on changed the street fps by less than the noise (33.2 off, 32.9 on, limit 60, no frame generation). It can be turned off in the F10 menu.' },
         { tag: 'next', title: 'Next: more passes, each one checked', text: 'Each pass goes into the game only when its picture comes out **identical to the original** and a measured comparison shows what it costs. A graphics pass and the first passes of the plan are next. There is **no date**: the tests decide.' },
       ],
     },
@@ -237,7 +237,7 @@ export const en: Content = {
         { title: 'Test bench', text: 'Make the tools that measure the game, so that many people can test the same way.', when: 'now' },
         { title: 'Studies', text: 'Find out how the game draws and how it uses memory.', when: 'now' },
         { title: 'Proofs in LARP and VIctory', text: 'Try each idea in the game we have today, to see if it works and what it costs.', when: 'now' },
-        { title: 'Porto\'s engine', text: 'Write the new engine, piece by piece. The pieces go into the game one at a time, and we measure the fps at each step.', when: 'first pass in the game, behind a switch' },
+        { title: 'Porto\'s engine', text: 'Write the new engine, piece by piece. The pieces go into the game one at a time, and we measure the fps at each step.', when: 'first pass on by default in the fork' },
         { title: 'Beauty and reach', text: 'Real ray tracing, PC extras, and PCs with less memory.', when: 'last' },
       ],
     },
@@ -258,7 +258,7 @@ export const en: Content = {
       title: 'What to expect, honestly',
       intro: 'No empty promises:',
       items: [
-        '**You cannot play with Porto yet.** The game runs on larp; the first pass of Porto\'s engine runs inside it only behind a switch that is off by default.',
+        '**You cannot play with Porto yet.** The game runs on larp; the first pass of Porto\'s engine runs inside it, on by default, but only in our private fork.',
         '**There is no promised date.** The tests decide, not the calendar.',
         '**There is a good sign:** on the maintainer\'s PC, without the drawing work, the game is fast enough for 30 fps in the two scenes we measured. Porto\'s own work still has to fit in the time that is left.',
         'If a result changes by less than 5%, we do not call it a gain.',
@@ -302,7 +302,7 @@ export const en: Content = {
     intro: {
       title: 'The technical plan',
       lead:
-        'The game\'s engine (Xbox Series build 1.0.2.1) talks directly to a PC backend, through **in-memory hooks** on the engine\'s own functions, without emulating the console\'s unified memory and without per-draw translation. The whole plan is a living spec in the `porto` repository; this tab summarises v3. Since 2026-12-05 every idea is proven inside **larp**, through our private fork; the core\'s first modules are written and unit-tested, and the first pass recorded by us runs in the game behind a switch that is off by default.',
+        'The game\'s engine (Xbox Series build 1.0.2.1) talks directly to a PC backend, through **in-memory hooks** on the engine\'s own functions, without emulating the console\'s unified memory and without per-draw translation. The whole plan is a living spec in the `porto` repository; this tab summarises v3. Since 2026-12-05 every idea is proven inside **larp**, through our private fork; the core\'s first modules are written and unit-tested, and since 2026-12-08 the first pass recorded by us (V21c) and the frame-generation pacing (V22, V27) are on by default in the fork, each with an off switch in F10.',
     },
     state: {
       title: 'Where we are (measured)',
@@ -312,7 +312,9 @@ export const en: Content = {
         { metric: 'larp v1.1.5-amd · balcony', value: '26.2 fps (36.1 ms median, 48.4 ms p95)', evidence: 'measured' },
         { metric: 'Fork `main` · street, limit 60', value: '32.5 fps median (minimum 27.4); frame 30.1 ms median, 34.6 ms p95', evidence: 'measured' },
         { metric: 'Fork `main` · image comparator (V21b), 300 s', value: 'both checkpoints identical in 10,073 of 10,073 captures', evidence: 'measured' },
-        { metric: 'Fork `main` · first pass recorded by us (V21c, compute)', value: 'identical to larp\'s in 2,523 of 2,523 calls on both checkpoints, every output checked, 0 differing; 7,569 of 7,569 planted errors caught (machine A, street, 120 s, larp#65). Cost, single runs, not an A/B: 27.6 µs per call against 11.2 µs on larp\'s own path in larp#49\'s run; 25.05 µs mean in larp#65\'s run. Behind a switch that is off', evidence: 'measured' },
+        { metric: 'Fork `main` · first pass recorded by us (V21c, compute)', value: 'identical to larp\'s in 2,523 of 2,523 calls on both checkpoints, every output checked, 0 differing; 7,569 of 7,569 planted errors caught (machine A, street, 120 s, larp#65). Cost, single runs, not an A/B: 27.6 µs per call against 11.2 µs on larp\'s own path in larp#49\'s run; 25.05 µs mean in larp#65\'s run. On by default since 2026-12-08 (larp#78)', evidence: 'measured' },
+        { metric: 'Fork `main` · V21c on by default, A/B (larp#78)', value: 'street, median of 3 interleaved 120 s runs per arm: 33.2 fps off, 32.9 on (−0.9 %, inside the 5 % noise); 300 s street with the comparator: 10,294 of 10,294 identical, every output checked; 0 lost; off switch in F10', evidence: 'measured' },
+        { metric: 'Fork `main` · frame-generation pacing on by default (V22 + V27, larp#77)', value: 'FSR frame generation 2x, 120 Hz display, 3 runs per arm: no fps cost (base 27.3–27.8 off, 27.5–28.2 paced); pairs of shown frames under 12 ms 46.8–47.4 % → 42.0–42.9 %, in the 15–18.5 ms target window 8.9–9.5 % → 13.6–14.3 %; off switches in F10', evidence: 'measured' },
         { metric: 'VIctory reference · fps (`victory-native` main)', value: '15.6–16.9 (59–64 ms per frame)', evidence: 'measured' },
         { metric: 'VIctory reference · "locked" (frames at 32–35 ms)', value: '0%; the goal is a real locked 30, without frame generation', evidence: 'measured' },
         { metric: 'VIctory reference · city centre (10–12 thousand draws)', value: '~8–12 fps', evidence: 'estimate' },
@@ -414,7 +416,7 @@ export const en: Content = {
         { name: '0 · Bench (now)', what: 'local gates, the `fmt` decision, flaky tests, a portable harness, crash rate, build turns in the harness queue', ends: 'G8 measured and M1–M6 closed' },
         { name: '1 · Studies (now)', what: 'reverse engineering and probes (E1–E17, E19)', ends: 'each study by its own stop criterion' },
         { name: '2 · Proofs on larp (now)', what: 'the image comparator (V21b), one compute pass (V21c) and one graphics pass (V21d) recorded by us; the card, memory and PC features in parallel', ends: 'G5 (the image) earned again on larp' },
-        { name: '3 · Core (first pass in the game, behind a switch)', what: 'V21e\'s pass plan replaces N2–N8; each pass is wired after its image and an A/B; the first, V21c, is merged behind a switch that is off', ends: 'a real, stable 30 fps in every scene, through the native backend' },
+        { name: '3 · Core (first pass on by default)', what: 'V21e\'s pass plan replaces N2–N8; each pass is wired after its image and an A/B; the first, V21c, passed both and is on by default since 2026-12-08 (larp#78)', ends: 'a real, stable 30 fps in every scene, through the native backend' },
         { name: '4 · Fidelity and reach', what: 'native ray tracing, PC features, the 16/8 profile (6 GB later), the user tool', ends: 'according to gates R1–R3' },
       ],
     },
@@ -437,7 +439,7 @@ export const en: Content = {
     },
     path: {
       title: 'Critical path',
-      intro: 'What is left, in order, on larp (ADR 0053). The image comparator is done; the first compute pass recorded by us is merged behind a switch.',
+      intro: 'What is left, in order, on larp (ADR 0053). The image comparator is done; the first compute pass recorded by us passed its image and A/B and is on by default (larp#78).',
       chain: ['V21b (image comparator) → V21c (compute) → V21d (graphics)', 'V21d + M25 → V21e (the pass plan)', 'V21e → V31, V32 (the first passes of the plan)', 'each pass: G5 on that pass + an A/B through M26 → wired'],
       serial: [
         { title: 'Large files', text: 'The largest source files have one writer at a time, reserved for each pull request.' },
