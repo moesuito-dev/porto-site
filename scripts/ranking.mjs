@@ -8,8 +8,8 @@
 // nothing to fix, 1 for a point to fix, 3 for a real technical error that was fixed, plus 2 for a test on the
 // reviewer's own machine with the machine, what was run and the result posted. The grades file also records a
 // category per review so real help can be told from cosmetic rounds (porto-site#26): on a paperwork pull request
-// (difficulty 0 or 1) only a review graded as real help (category technical or tested) or with the full +2
-// machine test earns points; a cosmetic/base review (category cosmetic or base) or an uncategorized one earns 0.
+// (difficulty 0 or 1) only a review graded as real help (category technical, or tested with evidence) earns points;
+// a cosmetic/base review (category cosmetic or base) or an uncategorized one earns 0.
 // Ties: whoever had a pull request merged first. Excluded: moesuito (the maintainer; the agents also
 // open pull requests with that account) and bots.
 //
@@ -17,7 +17,7 @@
 //   scores.csv   repo,number,difficulty,evidence,reason
 //   reviews.csv  repo,number,reviewer,points,category,reason
 //                category: technical (real error/risk that was fixed), tested (machine test
-//                posted with the result), cosmetic (wording/link/metadata only) or base (no point to fix)
+//                posted with evidence: machine, what was run and the result), cosmetic (wording/link/metadata only) or base (no point to fix)
 // in $RANKING_DIR, or in `ranking/` next to the porto checkout. Only the numbers are read. Without the
 // files, the grades already published in data.json are reused.
 //
@@ -123,9 +123,11 @@ export function rank(prs, { sizes, grades, reviewPoints, reviewGrades = null, re
       const key = `${id} ${login}`
       let pts = reviewGrades?.get(key)?.points ?? reviewPoints.get(key) ?? 0
       // Porto-site#26: on a paperwork pull request, only real help earns review points.
+      // The category check applies to every row, 5 included: a 5 implies a technical
+      // row, so a mis-categorised row is fixed in the data, not let through.
       if (paperwork && reviewGrades) {
         const cat = reviewGrades.get(key)?.category ?? ''
-        if (!REAL_HELP.has(cat) && pts < 5) pts = 0
+        if (!REAL_HELP.has(cat)) pts = 0
       }
       p.reviewPoints += pts
     }
