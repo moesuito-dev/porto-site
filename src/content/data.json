@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-09T05:30:57.042Z",
+  "syncedAt": "2026-12-09T08:58:27.394Z",
   "lastMerge": {
-    "at": "2026-12-09T05:06:23Z",
+    "at": "2026-12-09T08:20:30Z",
     "repo": "moesuito-dev/porto",
-    "number": 746
+    "number": 748
   },
   "trackCounts": {
     "bench": {
@@ -12,8 +12,8 @@
       "blocked": 1
     },
     "study": {
-      "done": 47,
-      "in-progress": 11,
+      "done": 49,
+      "in-progress": 9,
       "blocked": 1
     },
     "poc": {
@@ -506,13 +506,13 @@
       "id": "E15",
       "track": "study",
       "stage": 1,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "M24"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "E16",
@@ -686,13 +686,13 @@
       "id": "E29",
       "track": "study",
       "stage": 1,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "E25"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "E30",
@@ -1337,7 +1337,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-09T05:30:57.041Z",
+    "generatedAt": "2026-12-09T08:58:27.393Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1351,8 +1351,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 665.3,
-        "prs": 85,
+        "points": 677.7,
+        "prs": 88,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1492,6 +1492,14 @@
             "difficulty": 6,
             "evidence": 4,
             "total": 10.5
+          },
+          {
+            "repo": "larp",
+            "number": 89,
+            "size": 1.4,
+            "difficulty": 6,
+            "evidence": 3,
+            "total": 10.4
           },
           {
             "repo": "larp",
@@ -1974,6 +1982,14 @@
             "total": 3
           },
           {
+            "repo": "larp",
+            "number": 117,
+            "size": 0.1,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
             "repo": "porto",
             "number": 203,
             "size": 0,
@@ -1987,6 +2003,14 @@
             "size": 0.1,
             "difficulty": 1,
             "evidence": 3,
+            "total": 1
+          },
+          {
+            "repo": "porto",
+            "number": 748,
+            "size": 0,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           },
           {
@@ -2043,12 +2067,20 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 370.5,
-        "prs": 35,
-        "reviews": 74,
+        "points": 395.5,
+        "prs": 37,
+        "reviews": 76,
         "reviewPoints": 114,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
+          {
+            "repo": "larp",
+            "number": 82,
+            "size": 4.8,
+            "difficulty": 8,
+            "evidence": 3,
+            "total": 15.8
+          },
           {
             "repo": "victory-native",
             "number": 178,
@@ -2136,6 +2168,14 @@
             "difficulty": 6,
             "evidence": 1,
             "total": 9.4
+          },
+          {
+            "repo": "porto",
+            "number": 747,
+            "size": 0.2,
+            "difficulty": 6,
+            "evidence": 3,
+            "total": 9.2
           },
           {
             "repo": "porto",
@@ -2337,7 +2377,7 @@
         "avatar": "https://github.com/OnlyMaybe2030.png?size=96",
         "points": 325.7,
         "prs": 27,
-        "reviews": 80,
+        "reviews": 83,
         "reviewPoints": 145,
         "firstMerge": "2026-11-30T04:48:46Z",
         "list": [
@@ -3441,6 +3481,178 @@
       },
       {
         "rank": 8,
+        "login": "GabrielAndrade419",
+        "avatar": "https://github.com/GabrielAndrade419.png?size=96",
+        "points": 158.5,
+        "prs": 20,
+        "reviews": 6,
+        "reviewPoints": 11,
+        "firstMerge": "2026-12-03T14:21:24Z",
+        "list": [
+          {
+            "repo": "larp",
+            "number": 91,
+            "size": 3.7,
+            "difficulty": 7,
+            "evidence": 3,
+            "total": 13.7
+          },
+          {
+            "repo": "victory-native",
+            "number": 243,
+            "size": 5,
+            "difficulty": 6,
+            "evidence": 2,
+            "total": 13
+          },
+          {
+            "repo": "victory-native",
+            "number": 265,
+            "size": 5.6,
+            "difficulty": 5,
+            "evidence": 2,
+            "total": 12.6
+          },
+          {
+            "repo": "victory-native",
+            "number": 235,
+            "size": 3.8,
+            "difficulty": 5,
+            "evidence": 3,
+            "total": 11.8
+          },
+          {
+            "repo": "larp",
+            "number": 58,
+            "size": 2,
+            "difficulty": 5,
+            "evidence": 4,
+            "total": 11
+          },
+          {
+            "repo": "larp",
+            "number": 21,
+            "size": 1.1,
+            "difficulty": 5,
+            "evidence": 2,
+            "total": 8.1
+          },
+          {
+            "repo": "larp",
+            "number": 34,
+            "size": 2.1,
+            "difficulty": 4,
+            "evidence": 2,
+            "total": 8.1
+          },
+          {
+            "repo": "victory-native",
+            "number": 327,
+            "size": 0.9,
+            "difficulty": 5,
+            "evidence": 2,
+            "total": 7.9
+          },
+          {
+            "repo": "larp",
+            "number": 37,
+            "size": 1.7,
+            "difficulty": 4,
+            "evidence": 2,
+            "total": 7.7
+          },
+          {
+            "repo": "porto",
+            "number": 331,
+            "size": 0.4,
+            "difficulty": 6,
+            "evidence": 1,
+            "total": 7.4
+          },
+          {
+            "repo": "victory-native",
+            "number": 201,
+            "size": 1.4,
+            "difficulty": 4,
+            "evidence": 2,
+            "total": 7.4
+          },
+          {
+            "repo": "victory-native",
+            "number": 194,
+            "size": 1,
+            "difficulty": 3,
+            "evidence": 2,
+            "total": 6
+          },
+          {
+            "repo": "victory-native",
+            "number": 199,
+            "size": 0.3,
+            "difficulty": 3,
+            "evidence": 2,
+            "total": 5.3
+          },
+          {
+            "repo": "porto",
+            "number": 498,
+            "size": 0.2,
+            "difficulty": 4,
+            "evidence": 1,
+            "total": 5.2
+          },
+          {
+            "repo": "victory-native",
+            "number": 196,
+            "size": 0.2,
+            "difficulty": 3,
+            "evidence": 2,
+            "total": 5.2
+          },
+          {
+            "repo": "victory-native",
+            "number": 186,
+            "size": 0.4,
+            "difficulty": 2,
+            "evidence": 2,
+            "total": 4.4
+          },
+          {
+            "repo": "victory-native",
+            "number": 195,
+            "size": 0.4,
+            "difficulty": 2,
+            "evidence": 1,
+            "total": 3.4
+          },
+          {
+            "repo": "porto",
+            "number": 311,
+            "size": 0.1,
+            "difficulty": 2,
+            "evidence": 1,
+            "total": 3.1
+          },
+          {
+            "repo": "victory-native",
+            "number": 198,
+            "size": 0.1,
+            "difficulty": 2,
+            "evidence": 1,
+            "total": 3.1
+          },
+          {
+            "repo": "victory-native",
+            "number": 206,
+            "size": 0.1,
+            "difficulty": 2,
+            "evidence": 1,
+            "total": 3.1
+          }
+        ]
+      },
+      {
+        "rank": 9,
         "login": "Personed",
         "avatar": "https://github.com/Personed.png?size=96",
         "points": 158.4,
@@ -3628,7 +3840,7 @@
         ]
       },
       {
-        "rank": 9,
+        "rank": 10,
         "login": "filipesampay",
         "avatar": "https://github.com/filipesampay.png?size=96",
         "points": 148,
@@ -3639,7 +3851,7 @@
         "list": []
       },
       {
-        "rank": 10,
+        "rank": 11,
         "login": "robertoeb",
         "avatar": "https://github.com/robertoeb.png?size=96",
         "points": 145.7,
@@ -3759,170 +3971,6 @@
             "difficulty": 1,
             "evidence": 1,
             "total": 1
-          }
-        ]
-      },
-      {
-        "rank": 11,
-        "login": "GabrielAndrade419",
-        "avatar": "https://github.com/GabrielAndrade419.png?size=96",
-        "points": 144.8,
-        "prs": 19,
-        "reviews": 6,
-        "reviewPoints": 11,
-        "firstMerge": "2026-12-03T14:21:24Z",
-        "list": [
-          {
-            "repo": "victory-native",
-            "number": 243,
-            "size": 5,
-            "difficulty": 6,
-            "evidence": 2,
-            "total": 13
-          },
-          {
-            "repo": "victory-native",
-            "number": 265,
-            "size": 5.6,
-            "difficulty": 5,
-            "evidence": 2,
-            "total": 12.6
-          },
-          {
-            "repo": "victory-native",
-            "number": 235,
-            "size": 3.8,
-            "difficulty": 5,
-            "evidence": 3,
-            "total": 11.8
-          },
-          {
-            "repo": "larp",
-            "number": 58,
-            "size": 2,
-            "difficulty": 5,
-            "evidence": 4,
-            "total": 11
-          },
-          {
-            "repo": "larp",
-            "number": 21,
-            "size": 1.1,
-            "difficulty": 5,
-            "evidence": 2,
-            "total": 8.1
-          },
-          {
-            "repo": "larp",
-            "number": 34,
-            "size": 2.1,
-            "difficulty": 4,
-            "evidence": 2,
-            "total": 8.1
-          },
-          {
-            "repo": "victory-native",
-            "number": 327,
-            "size": 0.9,
-            "difficulty": 5,
-            "evidence": 2,
-            "total": 7.9
-          },
-          {
-            "repo": "larp",
-            "number": 37,
-            "size": 1.7,
-            "difficulty": 4,
-            "evidence": 2,
-            "total": 7.7
-          },
-          {
-            "repo": "porto",
-            "number": 331,
-            "size": 0.4,
-            "difficulty": 6,
-            "evidence": 1,
-            "total": 7.4
-          },
-          {
-            "repo": "victory-native",
-            "number": 201,
-            "size": 1.4,
-            "difficulty": 4,
-            "evidence": 2,
-            "total": 7.4
-          },
-          {
-            "repo": "victory-native",
-            "number": 194,
-            "size": 1,
-            "difficulty": 3,
-            "evidence": 2,
-            "total": 6
-          },
-          {
-            "repo": "victory-native",
-            "number": 199,
-            "size": 0.3,
-            "difficulty": 3,
-            "evidence": 2,
-            "total": 5.3
-          },
-          {
-            "repo": "porto",
-            "number": 498,
-            "size": 0.2,
-            "difficulty": 4,
-            "evidence": 1,
-            "total": 5.2
-          },
-          {
-            "repo": "victory-native",
-            "number": 196,
-            "size": 0.2,
-            "difficulty": 3,
-            "evidence": 2,
-            "total": 5.2
-          },
-          {
-            "repo": "victory-native",
-            "number": 186,
-            "size": 0.4,
-            "difficulty": 2,
-            "evidence": 2,
-            "total": 4.4
-          },
-          {
-            "repo": "victory-native",
-            "number": 195,
-            "size": 0.4,
-            "difficulty": 2,
-            "evidence": 1,
-            "total": 3.4
-          },
-          {
-            "repo": "porto",
-            "number": 311,
-            "size": 0.1,
-            "difficulty": 2,
-            "evidence": 1,
-            "total": 3.1
-          },
-          {
-            "repo": "victory-native",
-            "number": 198,
-            "size": 0.1,
-            "difficulty": 2,
-            "evidence": 1,
-            "total": 3.1
-          },
-          {
-            "repo": "victory-native",
-            "number": 206,
-            "size": 0.1,
-            "difficulty": 2,
-            "evidence": 1,
-            "total": 3.1
           }
         ]
       },
@@ -4164,7 +4212,7 @@
         "avatar": "https://github.com/wagney.png?size=96",
         "points": 113.9,
         "prs": 18,
-        "reviews": 9,
+        "reviews": 10,
         "reviewPoints": 9,
         "firstMerge": "2026-12-04T01:48:24Z",
         "list": [
