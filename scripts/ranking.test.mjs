@@ -86,6 +86,37 @@ test('a review of someone else\'s merged pull request scores once per pull reque
   assert.equal(reviewer.points, 3)
 })
 
+test('reviews of paperwork only count real help: technical or tested, never cosmetic or uncategorized (porto-site#26)', () => {
+  const mk = (number, author) => ({
+    repo: 'porto',
+    number,
+    author: { login: author, is_bot: false },
+    mergedAt: '2026-12-01T10:00:00Z',
+    reviews: [{ author: { login: 'reviewer', is_bot: false } }],
+  })
+  const rows = rank([mk(1, 'writer'), mk(2, 'writer'), mk(3, 'writer'), mk(4, 'dev')], {
+    sizes: new Map(),
+    grades: new Map([
+      ['porto#1', { difficulty: 0, evidence: 1 }],
+      ['porto#2', { difficulty: 1, evidence: 1 }],
+      ['porto#3', { difficulty: 1, evidence: 1 }],
+      ['porto#4', { difficulty: 5, evidence: 2 }],
+    ]),
+    reviewPoints: new Map(),
+    reviewGrades: new Map([
+      ['porto#1 reviewer', { points: 1, category: 'cosmetic' }],
+      ['porto#2 reviewer', { points: 3, category: 'technical' }],
+      ['porto#3 reviewer', { points: 1, category: '' }],
+      ['porto#4 reviewer', { points: 1, category: 'cosmetic' }],
+    ]),
+  })
+  const reviewer = rows.find((r) => r.login === 'reviewer')
+  // #1 cosmetic on paperwork and #3 uncategorized on paperwork earn 0; #2 technical keeps 3;
+  // #4 is not paperwork, so its cosmetic point still counts.
+  assert.equal(reviewer.reviewPoints, 4)
+  assert.equal(reviewer.reviews, 4)
+})
+
 test('weekOf keys on the Monday of the week, in UTC', () => {
   assert.equal(weekOf('2026-12-06T23:00:00Z'), '2026-11-30') // a Sunday belongs to the week that started before
   assert.equal(weekOf('2026-12-07T00:00:00Z'), '2026-12-07')
