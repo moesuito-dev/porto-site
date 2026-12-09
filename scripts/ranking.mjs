@@ -6,13 +6,18 @@
 // Paperwork (difficulty 0 or 1): all of a person's paperwork merged in one week (Monday to Sunday, UTC) is worth 1 point.
 // Reviews of someone else's merged pull request are worth 0, 1, 2, 3 or 5 points, once per pull request: 0 if it found
 // nothing to fix, 1 for a point to fix, 3 for a real technical error that was fixed, plus 2 for a test on the
-// reviewer's own machine with the machine, what was run and the result posted.
+// reviewer's own machine with the machine, what was run and the result posted. The grades file also records a
+// category per review so real help can be told from cosmetic rounds (porto-site#26): on a paperwork pull request
+// (difficulty 0 or 1) only a review graded as real help (category technical, or tested with evidence) earns points;
+// a cosmetic/base review (category cosmetic or base) or an uncategorized one earns 0.
 // Ties: whoever had a pull request merged first. Excluded: moesuito (the maintainer; the agents also
 // open pull requests with that account) and bots.
 //
 // The grades live outside every repository (their reasons may describe private work):
 //   scores.csv   repo,number,difficulty,evidence,reason
-//   reviews.csv  repo,number,reviewer,points,reason
+//   reviews.csv  repo,number,reviewer,points,category,reason
+//                category: technical (real error/risk that was fixed), tested (machine test
+//                posted with evidence: machine, what was run and the result), cosmetic (wording/link/metadata only) or base (no point to fix)
 // in $RANKING_DIR, or in `ranking/` next to the porto checkout. Only the numbers are read. Without the
 // files, the grades already published in data.json are reused.
 //
@@ -25,6 +30,8 @@ const ORG = 'moesuito-dev'
 const REPOS = ['porto', 'victory-native', 'porto-site', 'victory-native-prd', 'larp', 'porto-re']
 export const RANKING_REPOS = REPOS.map((r) => `${ORG}/${r}`)
 const EXCLUDED = new Set(['moesuito'])
+// Real help on a paperwork review (porto-site#26): a technical fix or a posted machine test.
+const REAL_HELP = new Set(['technical', 'tested'])
 const NOT_COUNTED = /\.(json|csv|txt|svg|png|lock|jpe?g|gif|webp|ico)$|(^|\/)(pnpm-lock\.yaml|yarn\.lock)$|(^|\/)(dist|node_modules|vendor)\/|\.min\.(js|css)$/i
 
 function excluded(author) {
@@ -75,9 +82,11 @@ export function parseCsv(text) {
 /**
  * Pure. `prs`: merged pull requests with `repo` (short name), number, author, mergedAt, reviews.
  * `sizes`, `grades`, `reviewPoints`: Maps keyed by `repo#number` (and `repo#number login` for reviews).
+ * `reviewGrades` (optional): Map keyed by `repo#number login` with `{ points, category }`; when given it
+ * overrides `reviewPoints` and the paperwork gate below uses the category (porto-site#26).
  * `reviewSums`: each person's published sum, used instead of `reviewPoints` when the review grades are not at hand.
  */
-export function rank(prs, { sizes, grades, reviewPoints, reviewSums = null }) {
+export function rank(prs, { sizes, grades, reviewPoints, reviewGrades = null, reviewSums = null }) {
   const people = new Map()
   const person = (login) => {
     if (!people.has(login)) people.set(login, { login, first: null, list: [], reviews: 0, reviewPoints: 0 })
@@ -106,10 +115,21 @@ export function rank(prs, { sizes, grades, reviewPoints, reviewSums = null }) {
     for (const rv of pr.reviews ?? []) {
       if (!excluded(rv.author) && rv.author.login !== authorLogin) reviewers.add(rv.author.login)
     }
+    const difficulty = grades.get(id)?.difficulty ?? null
+    const paperwork = difficulty !== null && difficulty <= 1
     for (const login of reviewers) {
       const p = person(login)
       p.reviews++
-      p.reviewPoints += reviewPoints.get(`${id} ${login}`) ?? 0
+      const key = `${id} ${login}`
+      let pts = reviewGrades?.get(key)?.points ?? reviewPoints.get(key) ?? 0
+      // Porto-site#26: on a paperwork pull request, only real help earns review points.
+      // The category check applies to every row, 5 included: a 5 implies a technical
+      // row, so a mis-categorised row is fixed in the data, not let through.
+      if (paperwork && reviewGrades) {
+        const cat = reviewGrades.get(key)?.category ?? ''
+        if (!REAL_HELP.has(cat)) pts = 0
+      }
+      p.reviewPoints += pts
     }
   }
   // Paperwork counts once per person and week: the first one merged takes the point, the others are worth 0.
@@ -178,6 +198,7 @@ export function contributorRanking({ previous = null, porto }) {
   const dir = resolve(process.env.RANKING_DIR ?? join(porto, '..', 'ranking'))
   const grades = new Map()
   const reviewPoints = new Map()
+  const reviewGrades = new Map()
   if (existsSync(join(dir, 'scores.csv'))) {
     for (const r of parseCsv(readFileSync(join(dir, 'scores.csv'), 'utf8'))) {
       grades.set(`${r.repo}#${r.number}`, { difficulty: clamp(Number(r.difficulty), 0, 10), evidence: clamp(Number(r.evidence), 0, 4) })
@@ -188,11 +209,14 @@ export function contributorRanking({ previous = null, porto }) {
   const reviewFile = join(dir, 'reviews.csv')
   if (existsSync(reviewFile)) {
     for (const r of parseCsv(readFileSync(reviewFile, 'utf8'))) {
-      reviewPoints.set(`${r.repo}#${r.number} ${r.reviewer}`, clamp(Number(r.points), 0, 5))
+      const key = `${r.repo}#${r.number} ${r.reviewer}`
+      const points = clamp(Number(r.points), 0, 5)
+      reviewPoints.set(key, points)
+      reviewGrades.set(key, { points, category: (r.category ?? '').trim().toLowerCase() })
     }
   }
   // Review grades are not listed one by one in data.json: without the file, keep each person's published sum.
   const reviewSums = existsSync(reviewFile) ? null : new Map((previous?.rows ?? []).map((r) => [r.login, r.reviewPoints ?? 0]))
-  const rows = rank(prs, { sizes, grades, reviewPoints, reviewSums })
+  const rows = rank(prs, { sizes, grades, reviewPoints, reviewGrades, reviewSums })
   return { generatedAt: new Date().toISOString(), repos: RANKING_REPOS, rows }
 }

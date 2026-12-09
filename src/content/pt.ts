@@ -82,7 +82,7 @@ export const pt: Content = {
       '**Papelada:** todos os PRs de dificuldade 0 ou 1 que uma pessoa mesclou na mesma semana valem **1 ponto no total** (de segunda a domingo, em UTC).',
       '**Testes e provas, de 0 a 4:** de nada que dê para conferir até várias rodadas no jogo, com os números publicados.',
       '**As mesmas rodadas no jogo contam uma vez só:** se o código e o registro vêm em PRs separados, os pontos das rodadas ficam no PR que publicou os números primeiro.',
-      '**Revisar o PR de outra pessoa:** só conta revisão que ajuda. Aprovação, elogio ou resumo valem 0. Apontar algo a corrigir vale 1; um erro técnico real que foi corrigido vale 3. Testar o PR na sua máquina e postar a máquina, o que rodou e o resultado soma +2.',
+      '**Revisar o PR de outra pessoa:** só conta revisão que ajuda. Aprovação, elogio ou resumo valem 0. Apontar algo a corrigir vale 1; um erro técnico real que foi corrigido vale 3. Testar o PR na sua máquina e postar a máquina, o que rodou e o resultado soma +2. Em PR de papelada (dificuldade 0 ou 1), só ganha ponto a revisão que achou um problema técnico real ou que testou na máquina **com evidência**; detalhe de texto, link ou metadado, ou teste sem evidência, vale 0.',
       '**Notas às cegas:** a dificuldade, as provas e as revisões são avaliadas pelo **Claude Opus 5.5**, uma IA que não vê quem é o autor. O motivo de cada nota é privado, e quem pedir a própria nota recebe o motivo. Se alguém contestar uma nota, quem decide é o mantenedor.',
       '**Empate:** fica na frente quem teve um PR mesclado primeiro.',
       '**Fora da lista:** o mantenedor (os agentes também abrem PRs com a conta dele) e bots.',
