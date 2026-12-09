@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-09T08:58:27.394Z",
+  "syncedAt": "2026-12-09T09:36:32.237Z",
   "lastMerge": {
-    "at": "2026-12-09T08:20:30Z",
+    "at": "2026-12-09T09:21:24Z",
     "repo": "moesuito-dev/porto",
-    "number": 748
+    "number": 750
   },
   "trackCounts": {
     "bench": {
@@ -1337,7 +1337,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-09T08:58:27.393Z",
+    "generatedAt": "2026-12-09T09:36:32.236Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1351,8 +1351,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 677.7,
-        "prs": 88,
+        "points": 679.8,
+        "prs": 91,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1966,6 +1966,14 @@
             "total": 4
           },
           {
+            "repo": "larp",
+            "number": 117,
+            "size": 0.1,
+            "difficulty": 2,
+            "evidence": 1,
+            "total": 3.1
+          },
+          {
             "repo": "porto",
             "number": 300,
             "size": 0.1,
@@ -1983,8 +1991,8 @@
           },
           {
             "repo": "larp",
-            "number": 117,
-            "size": 0.1,
+            "number": 116,
+            "size": 0.9,
             "difficulty": null,
             "evidence": null,
             "total": 1
@@ -2006,12 +2014,12 @@
             "total": 1
           },
           {
-            "repo": "porto",
-            "number": 748,
+            "repo": "larp",
+            "number": 118,
             "size": 0,
-            "difficulty": null,
-            "evidence": null,
-            "total": 1
+            "difficulty": 1,
+            "evidence": 1,
+            "total": 0
           },
           {
             "repo": "porto",
@@ -2041,6 +2049,22 @@
             "repo": "porto",
             "number": 708,
             "size": 0.1,
+            "difficulty": 1,
+            "evidence": 1,
+            "total": 0
+          },
+          {
+            "repo": "porto",
+            "number": 748,
+            "size": 0,
+            "difficulty": 1,
+            "evidence": 0,
+            "total": 0
+          },
+          {
+            "repo": "porto",
+            "number": 749,
+            "size": 0,
             "difficulty": 1,
             "evidence": 1,
             "total": 0
