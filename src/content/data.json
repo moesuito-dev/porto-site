@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T09:45:15.390Z",
+  "syncedAt": "2026-12-10T11:45:10.107Z",
   "lastMerge": {
     "at": "2026-12-10T05:29:12Z",
     "repo": "moesuito-dev/porto",
@@ -1405,7 +1405,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-10T09:45:15.388Z",
+    "generatedAt": "2026-12-10T11:45:10.105Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -3703,8 +3703,8 @@
         "rank": 8,
         "login": "GabrielAndrade419",
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
-        "points": 170.6,
-        "prs": 22,
+        "points": 171.6,
+        "prs": 23,
         "reviews": 12,
         "reviewPoints": 11,
         "firstMerge": "2026-12-03T14:21:24Z",
@@ -3884,6 +3884,14 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3.1
+          },
+          {
+            "repo": "larp",
+            "number": 131,
+            "size": 0.3,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
           }
         ]
       },
