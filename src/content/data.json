@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T14:45:30.900Z",
+  "syncedAt": "2026-12-10T14:47:45.498Z",
   "lastMerge": {
     "at": "2026-12-10T14:19:41Z",
     "repo": "moesuito-dev/porto",
@@ -1405,7 +1405,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-10T14:45:30.899Z",
+    "generatedAt": "2026-12-10T14:47:45.497Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -3483,7 +3483,7 @@
         "rank": 7,
         "login": "PedroHRamos",
         "avatar": "https://github.com/PedroHRamos.png?size=96",
-        "points": 198.7,
+        "points": 205.9,
         "prs": 27,
         "reviews": 17,
         "reviewPoints": 31,
@@ -3560,6 +3560,14 @@
             "difficulty": 5,
             "evidence": 2,
             "total": 9.1
+          },
+          {
+            "repo": "porto",
+            "number": 758,
+            "size": 0.2,
+            "difficulty": 6,
+            "evidence": 2,
+            "total": 8.2
           },
           {
             "repo": "victory-native",
@@ -3659,14 +3667,6 @@
           },
           {
             "repo": "porto",
-            "number": 758,
-            "size": 0.2,
-            "difficulty": null,
-            "evidence": null,
-            "total": 1
-          },
-          {
-            "repo": "porto",
             "number": 237,
             "size": 0,
             "difficulty": 1,
@@ -3711,7 +3711,7 @@
         "rank": 8,
         "login": "GabrielAndrade419",
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
-        "points": 181.9,
+        "points": 189.9,
         "prs": 24,
         "reviews": 12,
         "reviewPoints": 11,
@@ -3740,6 +3740,14 @@
             "difficulty": 5,
             "evidence": 2,
             "total": 12.6
+          },
+          {
+            "repo": "larp",
+            "number": 123,
+            "size": 4,
+            "difficulty": 6,
+            "evidence": 2,
+            "total": 12
           },
           {
             "repo": "victory-native",
@@ -3860,14 +3868,6 @@
             "difficulty": 2,
             "evidence": 2,
             "total": 4.4
-          },
-          {
-            "repo": "larp",
-            "number": 123,
-            "size": 4,
-            "difficulty": null,
-            "evidence": null,
-            "total": 4
           },
           {
             "repo": "porto",
