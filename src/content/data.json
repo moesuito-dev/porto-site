@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-09T22:57:57.281Z",
+  "syncedAt": "2026-12-10T02:12:26.007Z",
   "lastMerge": {
-    "at": "2026-12-09T22:10:24Z",
+    "at": "2026-12-10T00:28:29Z",
     "repo": "moesuito-dev/porto",
-    "number": 771
+    "number": 777
   },
   "trackCounts": {
     "bench": {
@@ -17,7 +17,7 @@
       "blocked": 1
     },
     "poc": {
-      "done": 21,
+      "done": 22,
       "in-progress": 24,
       "blocked": 5
     },
@@ -1276,6 +1276,16 @@
       "state": "in-progress"
     },
     {
+      "id": "V47",
+      "track": "poc",
+      "stage": 2,
+      "status": "in progress",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "in-progress"
+    },
+    {
       "id": "N9",
       "track": "core",
       "stage": 3,
@@ -1385,7 +1395,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-09T22:57:57.279Z",
+    "generatedAt": "2026-12-10T02:12:26.005Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1399,8 +1409,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 757,
-        "prs": 104,
+        "points": 767.6,
+        "prs": 105,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -1532,6 +1542,14 @@
             "difficulty": 6,
             "evidence": 4,
             "total": 11.3
+          },
+          {
+            "repo": "larp",
+            "number": 128,
+            "size": 1.6,
+            "difficulty": 6,
+            "evidence": 3,
+            "total": 10.6
           },
           {
             "repo": "porto",
@@ -3669,7 +3687,7 @@
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
         "points": 162.5,
         "prs": 21,
-        "reviews": 11,
+        "reviews": 12,
         "reviewPoints": 11,
         "firstMerge": "2026-12-03T14:21:24Z",
         "list": [
