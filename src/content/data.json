@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T03:47:43.289Z",
+  "syncedAt": "2026-12-10T04:32:29.327Z",
   "lastMerge": {
     "at": "2026-12-10T00:28:29Z",
     "repo": "moesuito-dev/porto",
@@ -17,7 +17,7 @@
       "blocked": 1
     },
     "poc": {
-      "done": 22,
+      "done": 23,
       "in-progress": 24,
       "blocked": 5
     },
@@ -1395,7 +1395,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-10T03:47:43.287Z",
+    "generatedAt": "2026-12-10T04:32:29.325Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1409,7 +1409,7 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 769.1,
+        "points": 779.1,
         "prs": 106,
         "reviews": 9,
         "reviewPoints": 20,
@@ -1522,6 +1522,14 @@
           {
             "repo": "larp",
             "number": 12,
+            "size": 1.5,
+            "difficulty": 6,
+            "evidence": 4,
+            "total": 11.5
+          },
+          {
+            "repo": "larp",
+            "number": 132,
             "size": 1.5,
             "difficulty": 6,
             "evidence": 4,
@@ -2134,14 +2142,6 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3
-          },
-          {
-            "repo": "larp",
-            "number": 132,
-            "size": 1.5,
-            "difficulty": null,
-            "evidence": null,
-            "total": 1.5
           },
           {
             "repo": "porto",
@@ -3693,8 +3693,8 @@
         "rank": 8,
         "login": "GabrielAndrade419",
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
-        "points": 162.5,
-        "prs": 21,
+        "points": 163.5,
+        "prs": 22,
         "reviews": 12,
         "reviewPoints": 11,
         "firstMerge": "2026-12-03T14:21:24Z",
@@ -3866,6 +3866,14 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3.1
+          },
+          {
+            "repo": "larp",
+            "number": 130,
+            "size": 0.1,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
           }
         ]
       },
