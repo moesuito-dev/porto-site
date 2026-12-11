@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T14:16:10.762Z",
+  "syncedAt": "2026-12-11T15:48:01.115Z",
   "lastMerge": {
     "at": "2026-12-11T14:15:08Z",
     "repo": "moesuito-dev/porto",
@@ -17,9 +17,8 @@
       "blocked": 1
     },
     "poc": {
-      "done": 28,
-      "free": 1,
-      "in-progress": 24,
+      "done": 30,
+      "in-progress": 23,
       "blocked": 4
     },
     "core": {
@@ -1348,7 +1347,7 @@
       "blockedBy": [],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "N9",
@@ -1460,7 +1459,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-11T14:16:10.761Z",
+    "generatedAt": "2026-12-11T15:48:01.114Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
