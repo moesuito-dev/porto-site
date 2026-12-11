@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T23:46:39.801Z",
+  "syncedAt": "2026-12-11T01:54:25.399Z",
   "lastMerge": {
     "at": "2026-12-10T22:16:10Z",
     "repo": "moesuito-dev/porto",
@@ -18,7 +18,7 @@
     },
     "poc": {
       "done": 24,
-      "in-progress": 24,
+      "in-progress": 25,
       "blocked": 4
     },
     "core": {
@@ -1405,7 +1405,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-10T23:46:39.799Z",
+    "generatedAt": "2026-12-11T01:54:25.398Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1419,8 +1419,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 779.1,
-        "prs": 106,
+        "points": 780.1,
+        "prs": 107,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -2152,6 +2152,14 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3
+          },
+          {
+            "repo": "larp",
+            "number": 133,
+            "size": 0.5,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
           },
           {
             "repo": "porto",
