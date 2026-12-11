@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-11T17:18:11.579Z",
+  "syncedAt": "2026-12-11T17:48:40.184Z",
   "lastMerge": {
-    "at": "2026-12-11T14:15:08Z",
+    "at": "2026-12-11T17:40:22Z",
     "repo": "moesuito-dev/porto",
-    "number": 796
+    "number": 743
   },
   "trackCounts": {
     "bench": {
@@ -12,8 +12,8 @@
       "blocked": 1
     },
     "study": {
-      "done": 54,
-      "in-progress": 6,
+      "done": 55,
+      "in-progress": 5,
       "blocked": 1
     },
     "poc": {
@@ -675,13 +675,13 @@
       "id": "E28",
       "track": "study",
       "stage": 1,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "E25"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "E29",
@@ -1460,7 +1460,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-11T17:18:11.577Z",
+    "generatedAt": "2026-12-11T17:48:40.182Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -2366,8 +2366,8 @@
         "rank": 2,
         "login": "telleszin",
         "avatar": "https://github.com/telleszin.png?size=96",
-        "points": 421,
-        "prs": 40,
+        "points": 422,
+        "prs": 41,
         "reviews": 81,
         "reviewPoints": 114,
         "firstMerge": "2026-12-02T21:49:12Z",
@@ -2682,6 +2682,14 @@
             "size": 0.1,
             "difficulty": 1,
             "evidence": 2,
+            "total": 1
+          },
+          {
+            "repo": "porto",
+            "number": 743,
+            "size": 0.1,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           },
           {
