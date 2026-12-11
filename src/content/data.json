@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T08:42:42.861Z",
+  "syncedAt": "2026-12-11T09:04:41.327Z",
   "lastMerge": {
     "at": "2026-12-11T07:25:37Z",
     "repo": "moesuito-dev/porto",
@@ -1460,7 +1460,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-11T08:42:42.860Z",
+    "generatedAt": "2026-12-11T09:04:41.326Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -3604,7 +3604,7 @@
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
         "points": 211.3,
         "prs": 27,
-        "reviews": 15,
+        "reviews": 16,
         "reviewPoints": 11,
         "firstMerge": "2026-12-03T14:21:24Z",
         "list": [
@@ -5423,6 +5423,42 @@
       },
       {
         "rank": 23,
+        "login": "Mrppkk",
+        "avatar": "https://github.com/Mrppkk.png?size=96",
+        "points": 26.6,
+        "prs": 3,
+        "reviews": 0,
+        "reviewPoints": 0,
+        "firstMerge": "2026-12-05T01:30:45Z",
+        "list": [
+          {
+            "repo": "victory-native",
+            "number": 253,
+            "size": 5.3,
+            "difficulty": 5,
+            "evidence": 2,
+            "total": 12.3
+          },
+          {
+            "repo": "larp",
+            "number": 103,
+            "size": 1,
+            "difficulty": 5,
+            "evidence": 3,
+            "total": 9
+          },
+          {
+            "repo": "larp",
+            "number": 102,
+            "size": 0.3,
+            "difficulty": 3,
+            "evidence": 2,
+            "total": 5.3
+          }
+        ]
+      },
+      {
+        "rank": 24,
         "login": "mathz11",
         "avatar": "https://github.com/mathz11.png?size=96",
         "points": 24.8,
@@ -5466,7 +5502,7 @@
         ]
       },
       {
-        "rank": 24,
+        "rank": 25,
         "login": "edoardu",
         "avatar": "https://github.com/edoardu.png?size=96",
         "points": 23.6,
@@ -5506,34 +5542,6 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3
-          }
-        ]
-      },
-      {
-        "rank": 25,
-        "login": "Mrppkk",
-        "avatar": "https://github.com/Mrppkk.png?size=96",
-        "points": 17.6,
-        "prs": 2,
-        "reviews": 0,
-        "reviewPoints": 0,
-        "firstMerge": "2026-12-05T01:30:45Z",
-        "list": [
-          {
-            "repo": "victory-native",
-            "number": 253,
-            "size": 5.3,
-            "difficulty": 5,
-            "evidence": 2,
-            "total": 12.3
-          },
-          {
-            "repo": "larp",
-            "number": 102,
-            "size": 0.3,
-            "difficulty": 3,
-            "evidence": 2,
-            "total": 5.3
           }
         ]
       },
