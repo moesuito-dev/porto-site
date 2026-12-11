@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-11T05:58:34.230Z",
+  "syncedAt": "2026-12-11T06:09:11.636Z",
   "lastMerge": {
-    "at": "2026-12-11T05:56:57Z",
+    "at": "2026-12-11T05:59:55Z",
     "repo": "moesuito-dev/porto",
-    "number": 785
+    "number": 761
   },
   "trackCounts": {
     "bench": {
@@ -12,13 +12,15 @@
       "blocked": 1
     },
     "study": {
-      "done": 51,
-      "in-progress": 8,
+      "done": 52,
+      "free": 1,
+      "in-progress": 7,
       "blocked": 1
     },
     "poc": {
       "done": 24,
-      "in-progress": 26,
+      "free": 2,
+      "in-progress": 27,
       "blocked": 4
     },
     "core": {
@@ -1415,7 +1417,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-11T05:58:34.229Z",
+    "generatedAt": "2026-12-11T06:09:11.634Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -3501,8 +3503,8 @@
         "rank": 7,
         "login": "PedroHRamos",
         "avatar": "https://github.com/PedroHRamos.png?size=96",
-        "points": 205.9,
-        "prs": 27,
+        "points": 206.9,
+        "prs": 28,
         "reviews": 17,
         "reviewPoints": 31,
         "firstMerge": "2026-12-01T18:49:22Z",
@@ -3685,6 +3687,14 @@
           },
           {
             "repo": "porto",
+            "number": 761,
+            "size": 0,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
+            "repo": "porto",
             "number": 237,
             "size": 0,
             "difficulty": 1,
@@ -3729,7 +3739,7 @@
         "rank": 8,
         "login": "GabrielAndrade419",
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
-        "points": 191.9,
+        "points": 200.2,
         "prs": 26,
         "reviews": 12,
         "reviewPoints": 11,
@@ -3782,6 +3792,14 @@
             "difficulty": 5,
             "evidence": 4,
             "total": 11
+          },
+          {
+            "repo": "porto",
+            "number": 785,
+            "size": 0.3,
+            "difficulty": 6,
+            "evidence": 3,
+            "total": 9.3
           },
           {
             "repo": "larp",
@@ -3933,14 +3951,6 @@
             "size": 0.1,
             "difficulty": 1,
             "evidence": 1,
-            "total": 1
-          },
-          {
-            "repo": "porto",
-            "number": 785,
-            "size": 0.3,
-            "difficulty": null,
-            "evidence": null,
             "total": 1
           }
         ]
@@ -4506,7 +4516,7 @@
         "avatar": "https://github.com/wagney.png?size=96",
         "points": 120.2,
         "prs": 20,
-        "reviews": 14,
+        "reviews": 15,
         "reviewPoints": 9,
         "firstMerge": "2026-12-04T01:48:24Z",
         "list": [
