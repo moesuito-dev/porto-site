@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T06:11:36.152Z",
+  "syncedAt": "2026-12-11T06:14:52.662Z",
   "lastMerge": {
     "at": "2026-12-11T05:59:55Z",
     "repo": "moesuito-dev/porto",
@@ -1417,7 +1417,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-11T06:11:36.151Z",
+    "generatedAt": "2026-12-11T06:14:52.660Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -3503,7 +3503,7 @@
         "rank": 7,
         "login": "PedroHRamos",
         "avatar": "https://github.com/PedroHRamos.png?size=96",
-        "points": 206.9,
+        "points": 208.9,
         "prs": 28,
         "reviews": 17,
         "reviewPoints": 31,
@@ -3679,18 +3679,18 @@
           },
           {
             "repo": "porto",
+            "number": 761,
+            "size": 0,
+            "difficulty": 2,
+            "evidence": 1,
+            "total": 3
+          },
+          {
+            "repo": "porto",
             "number": 192,
             "size": 0,
             "difficulty": 1,
             "evidence": 1,
-            "total": 1
-          },
-          {
-            "repo": "porto",
-            "number": 761,
-            "size": 0,
-            "difficulty": null,
-            "evidence": null,
             "total": 1
           },
           {
