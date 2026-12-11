@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T18:26:11.676Z",
+  "syncedAt": "2026-12-11T23:25:57.247Z",
   "lastMerge": {
     "at": "2026-12-11T17:40:22Z",
     "repo": "moesuito-dev/porto",
@@ -1460,7 +1460,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-11T18:26:11.675Z",
+    "generatedAt": "2026-12-11T23:25:57.245Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -4709,8 +4709,8 @@
         "rank": 14,
         "login": "Xurimga",
         "avatar": "https://github.com/Xurimga.png?size=96",
-        "points": 124,
-        "prs": 14,
+        "points": 125,
+        "prs": 15,
         "reviews": 3,
         "reviewPoints": 5,
         "firstMerge": "2026-12-02T02:33:07Z",
@@ -4818,6 +4818,14 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3
+          },
+          {
+            "repo": "larp",
+            "number": 159,
+            "size": 0.1,
+            "difficulty": 1,
+            "evidence": 1,
+            "total": 1
           },
           {
             "repo": "porto",
