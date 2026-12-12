@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="294" viewBox="0 0 820 294" role="img" aria-label="Porto progress: 194 of 233 tasks done (83%), as of porto 08e1b38 · 2026-12-11">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="294" viewBox="0 0 820 294" role="img" aria-label="Porto progress: 194 of 233 tasks done (83%), as of porto 08e1b38 · 2026-12-12">
 <style>
   .t { fill: #1f2328; font: 600 15px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
   .s { fill: #59636e; font: 13px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
@@ -12,7 +12,7 @@
 <rect class="card" x="0.5" y="0.5" width="819" height="293" rx="12"/>
 <text class="big" x="24" y="46">83%</text>
 <text class="t" x="116" y="32">Porto progress</text>
-<text class="s" x="796" y="32" text-anchor="end">as of porto 08e1b38 · 2026-12-11</text>
+<text class="s" x="796" y="32" text-anchor="end">as of porto 08e1b38 · 2026-12-12</text>
 <text class="s" x="116" y="51">194 of 233 tasks done · 30 in progress · 1 free to claim</text>
 <rect class="bg" x="24" y="68" width="772" height="16" rx="8"/>
 <clipPath id="bar"><rect x="24" y="68" width="772" height="16" rx="8"/></clipPath>
