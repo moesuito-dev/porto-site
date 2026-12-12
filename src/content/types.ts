@@ -66,6 +66,7 @@ export interface Content {
   effort: { title: string; intro: string; head: [string, string, string, string]; rows: [string, string, string, string][] }
   simple: {
     hero: { eyebrow: string; title: string; lead: string; ctaAdvanced: string; ctaDiscord: string; ctaYoutube: string }
+    download: { installer: string; portable: string; github: string; needs: string }
     now: { title: string; intro: string; items: (Titled & { tag: string })[] }
     base: { title: string; intro: string; items: Titled[]; note: string }
     analogy: { title: string; intro: string; today: Titled; porto: Titled; punch: string }

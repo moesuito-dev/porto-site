@@ -24,7 +24,7 @@ export const pt: Content = {
     discord: 'Comunidade no Discord',
     youtube: 'Assista ao vivo no YouTube',
     prd: 'PRD do VIctory',
-    footer: 'Porto é um projeto da comunidade, GPL-3.0. Os repositórios são privados; quem quer contribuir entra pelo Discord.',
+    footer: 'Porto é um projeto da comunidade, GPL-3.0. Os repositórios do código são privados; quem quer contribuir entra pelo Discord.',
     disclaimer:
       'O projeto **não distribui o jogo** nem nenhum arquivo dele, e não tem ligação com o desenvolvedor ou a editora. Para rodar, cada pessoa precisa da **sua própria cópia**.',
   },
@@ -173,6 +173,12 @@ export const pt: Content = {
       ctaDiscord: 'Entrar no Discord',
       ctaYoutube: 'Assista ao vivo no YouTube',
     },
+    download: {
+      installer: 'Baixar para Windows',
+      portable: 'Versão portátil (.zip)',
+      github: 'Ver no GitHub',
+      needs: 'Windows 10 ou 11, com placa de vídeo com ray tracing. O jogo não vem junto: você precisa da sua própria cópia.',
+    },
     now: {
       title: 'Onde estamos hoje',
       intro: 'Resumindo: a base mudou para o larp, e desde 8 de dezembro mais duas mudanças do Porto vêm **ligadas por padrão** no nosso fork (depois do cache zlib da V16, em 7 de dezembro): o primeiro passe desenhado pelo motor do Porto e uma geração de quadros mais estável.',
@@ -259,7 +265,7 @@ export const pt: Content = {
       title: 'O que esperar, com honestidade',
       intro: 'Sem promessa vazia:',
       items: [
-        '**Ainda não dá para jogar com o Porto.** O jogo roda no larp; o primeiro passe do motor do Porto roda dentro dele, ligado por padrão, mas só no nosso fork privado.',
+        '**O Porto já pode ser baixado, e é um beta.** Ele roda o jogo pelo larp, com as nossas mudanças. O motor do próprio Porto ainda desenha só o primeiro passe, então espere falhas e mande os logs no Discord.',
         '**Não tem data prometida.** Quem decide são os testes, não o calendário.',
         '**Tem um bom sinal:** no PC do mantenedor, sem o trabalho de desenhar, o jogo é rápido o bastante para 30 fps nas duas cenas que medimos. O trabalho do Porto ainda precisa caber no tempo que sobra.',
         'Se um resultado muda menos de 5%, a gente não chama de ganho.',

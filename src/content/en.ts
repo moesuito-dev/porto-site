@@ -23,7 +23,7 @@ export const en: Content = {
     discord: 'Discord community',
     youtube: 'Watch live on YouTube',
     prd: 'VIctory PRD',
-    footer: 'Porto is a community project, GPL-3.0. The repositories are private; to contribute, join through Discord.',
+    footer: 'Porto is a community project, GPL-3.0. The code repositories are private; to contribute, join through Discord.',
     disclaimer:
       'The project **does not distribute the game** or any of its files, and has no link to its developer or publisher. To run it, everyone needs **their own copy**.',
   },
@@ -172,6 +172,12 @@ export const en: Content = {
       ctaDiscord: 'Join the Discord',
       ctaYoutube: 'Watch live on YouTube',
     },
+    download: {
+      installer: 'Download for Windows',
+      portable: 'Portable version (.zip)',
+      github: 'View on GitHub',
+      needs: 'Windows 10 or 11, with a graphics card that has ray tracing. The game is not included: you need your own copy.',
+    },
     now: {
       title: 'Where we are today',
       intro: 'In short: the base moved to larp, and since 8 December two more of Porto\'s changes are **on by default** in our fork (after V16\'s zlib cache, on 7 December): the first pass drawn by Porto\'s engine, and steadier frame generation.',
@@ -258,7 +264,7 @@ export const en: Content = {
       title: 'What to expect, honestly',
       intro: 'No empty promises:',
       items: [
-        '**You cannot play with Porto yet.** The game runs on larp; the first pass of Porto\'s engine runs inside it, on by default, but only in our private fork.',
+        '**Porto can be downloaded now, and it is a beta.** It runs the game through larp, with our changes. Porto\'s own engine still draws only the first pass, so expect problems and send us the logs on Discord.',
         '**There is no promised date.** The tests decide, not the calendar.',
         '**There is a good sign:** on the maintainer\'s PC, without the drawing work, the game is fast enough for 30 fps in the two scenes we measured. Porto\'s own work still has to fit in the time that is left.',
         'If a result changes by less than 5%, we do not call it a gain.',

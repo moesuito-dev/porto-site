@@ -197,10 +197,11 @@ export function EffortSection({ c, id, eyebrow }: { c: Content; id?: string; eye
 }
 
 /** Small line icons (our own drawings), sized by the parent's font size. */
-export function Icon({ name, className = 'size-4' }: { name: 'arrow' | 'chat' | 'play' | 'doc'; className?: string }) {
+export function Icon({ name, className = 'size-4' }: { name: 'arrow' | 'chat' | 'play' | 'doc' | 'download'; className?: string }) {
   const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden {...common}>
+      {name === 'download' && <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />}
       {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
       {name === 'chat' && <path d="M4 5h16v11H9l-5 4z M8 10h.01M12 10h.01M16 10h.01" />}
       {name === 'play' && (

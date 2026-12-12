@@ -1,5 +1,6 @@
 import type { Content, Lang } from '../content/types'
 import { links } from '../content'
+import { Download } from './Download'
 import { Card, EffortSection, EvidenceBadge, Icon, Inline, ProgressCard, Section } from './ui'
 
 export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdvanced: () => void }) {
@@ -24,8 +25,9 @@ export function Simple({ c, lang, onAdvanced }: { c: Content; lang: Lang; onAdva
           <p className="enter enter-3 mt-4 max-w-3xl text-sm leading-relaxed text-ink-2 text-pretty sm:text-[15px]">
             <Inline text={s.hero.lead} />
           </p>
+          <Download c={c} />
           <div className="enter enter-3 mt-4 flex flex-wrap justify-center gap-2.5">
-            <button type="button" onClick={onAdvanced} className="btn-primary">
+            <button type="button" onClick={onAdvanced} className="btn-glass">
               {s.hero.ctaAdvanced} <Icon name="arrow" />
             </button>
             <a href={links.discord} target="_blank" rel="noopener noreferrer" className="btn-glass">

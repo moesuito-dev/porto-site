@@ -5,6 +5,7 @@ import { initialTab, isAdvancedSectionId, tabFromHash, tabIds, type Tab } from '
 import { Simple } from './components/Simple'
 import { LoadErrorBoundary } from './components/LoadError'
 import { Icon, Inline } from './components/ui'
+import { releasesPage } from './release'
 import { Backdrop } from './components/Backdrop'
 
 // Loaders are shared so the idle prefetch warms exactly the chunks `lazy` wants.
@@ -296,6 +297,7 @@ function Page() {
             ))}
           </div>
           {([
+            ['download', releasesPage, c.simple.download.github, 'download'],
             ['discord', links.discord, c.meta.discord, 'chat'],
             ['youtube', links.youtube, c.meta.youtube, 'play'],
             ['prd', links.prd, c.meta.prd, 'doc'],
@@ -340,6 +342,7 @@ function Page() {
             <p className="max-w-xl leading-relaxed"><Inline text={c.meta.disclaimer} /></p>
           </div>
           <div className="flex flex-col md:items-start">
+            <a href={releasesPage} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.simple.download.github} ↗</a>
             <a href={links.discord} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.discord} ↗</a>
             <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.youtube} ↗</a>
             <a href={links.prd} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-8">{c.meta.prd} ↗</a>

@@ -19,6 +19,7 @@ npm run preview    # serves dist/ at http://localhost:4173/porto-site/
 
 - **The picture behind the top of the page:** put a new file in `public/hero/` (about 16:9, at most 300 KB, WebP or JPG) and point `heroImage` in `src/content/hero.ts` at it. Gameplay captures or official screenshots (the maintainer's decision), never an image that is only the game's logo; note the source in the PR.
 - **Texts:** `src/content/pt.ts` and `src/content/en.ts`. Both follow `src/content/types.ts`, so the build fails if a text exists in one language and not in the other. Inside a text, `**bold**` and `` `code` `` are rendered.
+- **Download buttons:** nothing to update. `src/release.ts` reads the releases of `moesuito-dev/porto-releases` when the page opens and picks the newest one by its number: a finished release first, and a beta while there is none. The files must be named `Porto-Setup-*.exe` and `Porto-Portable-*.zip`. If GitHub does not answer, the buttons open the releases page.
 - **Progress (tasks and gates): two generated files, never edited by hand.**
   - `src/content/data.json`, the data behind the page;
   - `public/progress.svg`, the progress image. It is served at https://moesuito-dev.github.io/porto-site/progress.svg, and the `porto` README shows it from there, so no `porto` PR carries generated progress.
@@ -39,7 +40,7 @@ npm run preview    # serves dist/ at http://localhost:4173/porto-site/
 
   The difficulty, evidence and review grades are given by AI without seeing the author, and kept outside every repository, in `scores.csv` and `reviews.csv`. The sync reads them from `$RANKING_DIR` (default: `ranking/` next to the `porto` checkout), and only the numbers reach `data.json`: no titles, reasons or text of a PR. A PR without a grade counts only its size and is shown as not graded yet. Without the files, the published grades are kept.
 
-  Only the public login and `https://github.com/<login>.png` are written, never the profile name. If `gh` fails, the previous ranking is kept. The page itself never calls the GitHub API. The first sync fetches the file list of every PR (about two minutes); later ones take about ten seconds. The image has one renderer, in `porto`'s `tools/task.ps1`: `pwsh tools/task.ps1 progress -Out <file>` writes a copy wherever you ask. Do not draw it a second time here.
+  Only the public login and `https://github.com/<login>.png` are written, never the profile name. If `gh` fails, the previous ranking is kept. The ranking on the page never calls the GitHub API; only the download buttons do. The first sync fetches the file list of every PR (about two minutes); later ones take about ten seconds. The image has one renderer, in `porto`'s `tools/task.ps1`: `pwsh tools/task.ps1 progress -Out <file>` writes a copy wherever you ask. Do not draw it a second time here.
 
 After a change, commit and push to `main`; the workflow in `.github/workflows/pages.yml` publishes the page.
 
