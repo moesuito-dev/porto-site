@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-13T01:18:23.637Z",
+  "syncedAt": "2026-12-13T01:20:24.923Z",
   "lastMerge": {
-    "at": "2026-12-13T01:17:39Z",
+    "at": "2026-12-13T01:19:49Z",
     "repo": "moesuito-dev/porto",
-    "number": 820
+    "number": 817
   },
   "trackCounts": {
     "bench": {
@@ -1508,7 +1508,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-13T01:18:23.636Z",
+    "generatedAt": "2026-12-13T01:20:24.922Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
