@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-12T02:40:51.891Z",
+  "syncedAt": "2026-12-13T00:19:25.262Z",
   "lastMerge": {
-    "at": "2026-12-11T17:40:22Z",
+    "at": "2026-12-13T00:14:01Z",
     "repo": "moesuito-dev/porto",
-    "number": 743
+    "number": 806
   },
   "trackCounts": {
     "bench": {
@@ -17,10 +17,10 @@
       "blocked": 1
     },
     "poc": {
-      "done": 30,
-      "free": 1,
-      "in-progress": 22,
-      "blocked": 4
+      "done": 32,
+      "free": 3,
+      "in-progress": 21,
+      "blocked": 3
     },
     "core": {
       "done": 69,
@@ -540,9 +540,7 @@
       "track": "study",
       "stage": 4,
       "status": "open",
-      "blockedBy": [
-        "V21e"
-      ],
+      "blockedBy": [],
       "gates": [],
       "feeds": [],
       "state": "blocked"
@@ -870,13 +868,13 @@
       "id": "V16",
       "track": "poc",
       "stage": 2,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "M24"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "V17",
@@ -984,14 +982,14 @@
       "id": "V21e",
       "track": "poc",
       "stage": 2,
-      "status": "open",
+      "status": "done",
       "blockedBy": [
         "V21d",
         "M25"
       ],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "done"
     },
     {
       "id": "V22",
@@ -1127,7 +1125,7 @@
       "feeds": [
         "G5"
       ],
-      "state": "blocked"
+      "state": "in-progress"
     },
     {
       "id": "V33",
@@ -1351,6 +1349,26 @@
       "state": "free"
     },
     {
+      "id": "V53",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
+      "id": "V54",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
       "id": "N9",
       "track": "core",
       "stage": 3,
@@ -1460,7 +1478,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-12T02:40:51.889Z",
+    "generatedAt": "2026-12-13T00:19:25.260Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1474,8 +1492,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 805.2,
-        "prs": 110,
+        "points": 811.2,
+        "prs": 116,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -2233,6 +2251,14 @@
             "total": 3
           },
           {
+            "repo": "larp",
+            "number": 149,
+            "size": 0.7,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
             "repo": "porto",
             "number": 203,
             "size": 0,
@@ -2246,6 +2272,46 @@
             "size": 0.1,
             "difficulty": 1,
             "evidence": 3,
+            "total": 1
+          },
+          {
+            "repo": "porto",
+            "number": 800,
+            "size": 0,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
+            "repo": "porto-re",
+            "number": 26,
+            "size": 0,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
+            "repo": "porto-re",
+            "number": 27,
+            "size": 0,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
+            "repo": "porto-re",
+            "number": 28,
+            "size": 0,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
+            "repo": "porto-re",
+            "number": 29,
+            "size": 0.1,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           },
           {
@@ -3462,8 +3528,8 @@
         "rank": 6,
         "login": "GabrielAndrade419",
         "avatar": "https://github.com/GabrielAndrade419.png?size=96",
-        "points": 238.3,
-        "prs": 28,
+        "points": 239.3,
+        "prs": 29,
         "reviews": 16,
         "reviewPoints": 32,
         "firstMerge": "2026-12-03T14:21:24Z",
@@ -3683,6 +3749,14 @@
             "difficulty": 2,
             "evidence": 1,
             "total": 3.1
+          },
+          {
+            "repo": "larp",
+            "number": 152,
+            "size": 0.5,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
           },
           {
             "repo": "porto",
@@ -4537,8 +4611,8 @@
         "rank": 13,
         "login": "Xurimga",
         "avatar": "https://github.com/Xurimga.png?size=96",
-        "points": 131,
-        "prs": 16,
+        "points": 132,
+        "prs": 17,
         "reviews": 3,
         "reviewPoints": 5,
         "firstMerge": "2026-12-02T02:33:07Z",
@@ -4669,6 +4743,14 @@
             "size": 0,
             "difficulty": 1,
             "evidence": 1,
+            "total": 1
+          },
+          {
+            "repo": "porto",
+            "number": 799,
+            "size": 0.1,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           }
         ]
