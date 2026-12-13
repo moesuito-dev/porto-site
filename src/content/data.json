@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-13T00:28:32.224Z",
+  "syncedAt": "2026-12-13T00:41:07.384Z",
   "lastMerge": {
-    "at": "2026-12-13T00:27:46Z",
+    "at": "2026-12-13T00:40:15Z",
     "repo": "moesuito-dev/porto",
-    "number": 810
+    "number": 812
   },
   "trackCounts": {
     "bench": {
@@ -1498,7 +1498,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-13T00:28:32.222Z",
+    "generatedAt": "2026-12-13T00:41:07.382Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -1512,8 +1512,8 @@
         "rank": 1,
         "login": "LightzzN0C0DE",
         "avatar": "https://github.com/LightzzN0C0DE.png?size=96",
-        "points": 811.2,
-        "prs": 116,
+        "points": 812.2,
+        "prs": 117,
         "reviews": 9,
         "reviewPoints": 20,
         "firstMerge": "2026-12-01T21:19:43Z",
@@ -2298,6 +2298,14 @@
             "repo": "porto",
             "number": 800,
             "size": 0,
+            "difficulty": null,
+            "evidence": null,
+            "total": 1
+          },
+          {
+            "repo": "porto-re",
+            "number": 23,
+            "size": 0.2,
             "difficulty": null,
             "evidence": null,
             "total": 1
@@ -3940,8 +3948,8 @@
         "rank": 8,
         "login": "PedroHRamos",
         "avatar": "https://github.com/PedroHRamos.png?size=96",
-        "points": 208.9,
-        "prs": 28,
+        "points": 209.9,
+        "prs": 29,
         "reviews": 17,
         "reviewPoints": 31,
         "firstMerge": "2026-12-01T18:49:22Z",
@@ -4128,6 +4136,14 @@
             "size": 0,
             "difficulty": 1,
             "evidence": 1,
+            "total": 1
+          },
+          {
+            "repo": "porto-re",
+            "number": 24,
+            "size": 0.4,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           },
           {
@@ -4781,7 +4797,7 @@
         "avatar": "https://github.com/wagney.png?size=96",
         "points": 128.2,
         "prs": 20,
-        "reviews": 18,
+        "reviews": 20,
         "reviewPoints": 17,
         "firstMerge": "2026-12-04T01:48:24Z",
         "list": [
