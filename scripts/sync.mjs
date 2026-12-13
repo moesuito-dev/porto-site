@@ -25,6 +25,7 @@ if (!existsSync(join(porto, 'docs/tasks'))) {
 }
 
 const tasks = []
+const parentIds = new Set() // a task may wait on a whole parent, which the page does not show
 const parents = new Set() // issue numbers of the parent tasks: never claimed, so never counted
 for (const dir of readdirSync(join(porto, 'docs/tasks'))) {
   const full = join(porto, 'docs/tasks', dir)
@@ -32,7 +33,10 @@ for (const dir of readdirSync(join(porto, 'docs/tasks'))) {
   for (const f of readdirSync(full)) {
     if (!/^[MEVN]\d{2}[a-z]?-.*\.md$/.test(f)) continue
     const fm = parseFrontMatter(readFileSync(join(full, f), 'utf8'))
-    if (fm?.kind === 'parent') parents.add(Number(fm.issue))
+    if (fm?.kind === 'parent') {
+      parents.add(Number(fm.issue))
+      parentIds.add(fm.id)
+    }
     if (!fm || fm.kind === 'parent') continue
     requireKeys(fm, ['id', 'track', 'stage'], f)
     const field = (key) => fm[key] ?? fm[key.replaceAll('_', '-')]
@@ -88,7 +92,7 @@ const out = tasks
       if (state === 'done') state = 'in-progress' // closed issue, but the closing PR has not set status: done yet
     }
     const { issue: _drop, ...rest } = t
-    return { ...rest, state }
+    return { ...rest, blockedBy: rest.blockedBy.filter((id) => !parentIds.has(id)), state }
   })
   .sort((a, b) => order[a.track] - order[b.track] || a.id.localeCompare(b.id, 'en', { numeric: true }))
 
