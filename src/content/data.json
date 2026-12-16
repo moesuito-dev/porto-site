@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-16T06:03:52.222Z",
+  "syncedAt": "2026-12-16T17:47:18.307Z",
   "lastMerge": {
-    "at": "2026-12-16T06:02:49Z",
+    "at": "2026-12-16T17:46:15Z",
     "repo": "moesuito-dev/porto",
-    "number": 908
+    "number": 920
   },
   "trackCounts": {
     "bench": {
@@ -19,8 +19,8 @@
     },
     "poc": {
       "done": 35,
-      "free": 10,
-      "in-progress": 33,
+      "free": 14,
+      "in-progress": 36,
       "blocked": 7,
       "needs-maintainer": 3
     },
@@ -1637,7 +1637,7 @@
       "blockedBy": [],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "V90",
@@ -1647,10 +1647,70 @@
       "blockedBy": [],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "V91",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "in-progress"
+    },
+    {
+      "id": "V94",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
+      "id": "V95",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
+      "id": "V96",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
+      "id": "V97",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
+      "id": "V98",
+      "track": "poc",
+      "stage": 2,
+      "status": "open",
+      "blockedBy": [],
+      "gates": [],
+      "feeds": [],
+      "state": "free"
+    },
+    {
+      "id": "V99",
       "track": "poc",
       "stage": 2,
       "status": "open",
@@ -1769,7 +1829,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-16T06:03:52.220Z",
+    "generatedAt": "2026-12-16T17:47:18.306Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
