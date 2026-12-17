@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-17T17:47:24.385Z",
+  "syncedAt": "2026-12-17T20:47:41.854Z",
   "lastMerge": {
-    "at": "2026-12-17T17:46:22Z",
+    "at": "2026-12-17T20:46:21Z",
     "repo": "moesuito-dev/porto",
-    "number": 940
+    "number": 946
   },
   "trackCounts": {
     "bench": {
@@ -19,7 +19,7 @@
     },
     "poc": {
       "done": 35,
-      "free": 7,
+      "free": 12,
       "in-progress": 46,
       "blocked": 7,
       "needs-maintainer": 3
@@ -1344,7 +1344,7 @@
       "blockedBy": [],
       "gates": [],
       "feeds": [],
-      "state": "in-progress"
+      "state": "free"
     },
     {
       "id": "V48",
@@ -1607,7 +1607,7 @@
       "blockedBy": [],
       "gates": [],
       "feeds": [],
-      "state": "free"
+      "state": "in-progress"
     },
     {
       "id": "V86",
@@ -1849,7 +1849,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-17T17:47:24.381Z",
+    "generatedAt": "2026-12-17T20:47:41.852Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -3581,7 +3581,7 @@
         "avatar": "https://github.com/julianu37.png?size=96",
         "points": 327.9,
         "prs": 26,
-        "reviews": 131,
+        "reviews": 132,
         "reviewPoints": 153,
         "firstMerge": "2026-12-05T10:45:04Z",
         "list": [
