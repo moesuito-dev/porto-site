@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-17T06:47:04.918Z",
+  "syncedAt": "2026-12-17T17:47:24.385Z",
   "lastMerge": {
-    "at": "2026-12-17T06:46:13Z",
+    "at": "2026-12-17T17:46:22Z",
     "repo": "moesuito-dev/porto",
-    "number": 933
+    "number": 940
   },
   "trackCounts": {
     "bench": {
@@ -19,8 +19,8 @@
     },
     "poc": {
       "done": 35,
+      "free": 7,
       "in-progress": 46,
-      "free": 6,
       "blocked": 7,
       "needs-maintainer": 3
     },
@@ -1849,7 +1849,7 @@
     }
   ],
   "ranking": {
-    "generatedAt": "2026-12-17T06:47:04.916Z",
+    "generatedAt": "2026-12-17T17:47:24.381Z",
     "repos": [
       "moesuito-dev/porto",
       "moesuito-dev/victory-native",
@@ -2965,7 +2965,7 @@
         "avatar": "https://github.com/telleszin.png?size=96",
         "points": 453.8,
         "prs": 47,
-        "reviews": 81,
+        "reviews": 82,
         "reviewPoints": 132,
         "firstMerge": "2026-12-02T21:49:12Z",
         "list": [
@@ -5230,8 +5230,8 @@
         "rank": 13,
         "login": "Xurimga",
         "avatar": "https://github.com/Xurimga.png?size=96",
-        "points": 133,
-        "prs": 18,
+        "points": 134,
+        "prs": 19,
         "reviews": 3,
         "reviewPoints": 5,
         "firstMerge": "2026-12-02T02:33:07Z",
@@ -5354,6 +5354,14 @@
             "size": 0.1,
             "difficulty": 1,
             "evidence": 1,
+            "total": 1
+          },
+          {
+            "repo": "larp",
+            "number": 233,
+            "size": 0.4,
+            "difficulty": null,
+            "evidence": null,
             "total": 1
           },
           {
@@ -5834,8 +5842,8 @@
         "rank": 18,
         "login": "paodequeijo616",
         "avatar": "https://github.com/paodequeijo616.png?size=96",
-        "points": 62.4,
-        "prs": 11,
+        "points": 67,
+        "prs": 12,
         "reviews": 0,
         "reviewPoints": 0,
         "firstMerge": "2026-12-04T22:07:31Z",
@@ -5903,6 +5911,14 @@
             "difficulty": 3,
             "evidence": 2,
             "total": 5.6
+          },
+          {
+            "repo": "larp",
+            "number": 213,
+            "size": 4.6,
+            "difficulty": null,
+            "evidence": null,
+            "total": 4.6
           },
           {
             "repo": "larp",
