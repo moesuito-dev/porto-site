@@ -180,12 +180,13 @@ export const en: Content = {
     },
     now: {
       title: 'Where we are today',
-      intro: 'Version **0.1.7 (beta)**, of 23 December 2026, brings more performance, a new F10 menu, and XeSS, FSR and DLSS changed while the game is open. The download button always shows the newest version.',
+      intro: 'Version **0.1.9 (beta)**, of 24 December 2026, brings an Optimizations tab, frame generation up to 6x on any card, and a fix for black ground on AMD cards. The download button always shows the newest version.',
       items: [
-        { tag: 'performance', title: 'Faster than 0.1.6', text: 'On an RX 9060 XT with a Ryzen 7 5700X, the game ran **up to about 25% faster** (19% in a light street, 26% in a heavy one). On an RTX 3060 laptop, **15 to 20%** in our test scene, and hitches did not get worse. Your gain depends on the processor, the card and the place in the game. Nobody has tested 0.1.7 on an Intel card. The shaders are prepared again, once.' },
-        { tag: 'menus', title: 'New F10, new F9 and live switching', text: 'The **F10** menu fills the whole screen, ultrawide too. **F9** has a small panel and a complete one, which shows the time of the processor and the card and what is holding the game back. **XeSS, FSR and DLSS** change without closing the game, and the FPS limit is now a slider.' },
+        { tag: 'optimizations', title: 'You choose what to make lighter', text: 'The **Optimizations** tab, in F10 and in the launcher, has 13 options that change while you play: shadows, people and cars in the streets, distance, detail, textures and light. Each says what it eases: GPU, CPU or memory. Everything starts as the game has it. We have not measured yet what each one gives.' },
+        { tag: 'frames', title: 'Frame generation from 2x to 6x for everybody', text: '**MVFG** is now there for everybody and does not depend on the card\'s maker. It was tested on an RX 9060 XT and on an RTX 3060. **Latency reduction** is a single option now, by your card and generator. On RTX 40 and 50, DLSS frame generation turns on while you play, but that has not been tested on those cards yet.' },
+        { tag: 'fixes', title: 'Black ground, weather and updating', text: 'We removed the likely cause of **black ground and missing objects on RX 6000 and 7000**. None of our cards has the fault: if yours did, tell us on Discord whether it is gone. The weather fix is on by default, and updating no longer deletes the files Porto had already made ready. The shaders are prepared again, once: it took 17 minutes on a PC of ours and 28 on a laptop.' },
         { tag: 'engine', title: 'Native engine: in tests, still off', text: 'Porto\'s own engine **already draws about 94% of the scene** in our tests. In light scenes it is about as fast as the normal way; in heavy ones, **about 10% slower**. That is why it is **off for players**.' },
-        { tag: 'next', title: 'Next: the card, memory and polish', text: 'The next work is about the cost on the graphics card and its memory, control delay, and fixes. There is **no date**: the tests decide.' },
+        { tag: 'next', title: 'In the making: 0.1.10, about performance', text: 'The work now is the **cost on the graphics card and its memory**, above all on 6 and 8 GB cards, and steadier frames. Ready-made presets for weak PCs are on the list too. These are plans, with no measured gain yet. There is **no date**: the tests decide.' },
       ],
     },
     base: {
@@ -296,7 +297,7 @@ export const en: Content = {
         { q: 'Is what I see on the stream Porto?', a: 'Usually, yes: the published version or one being tested. The native engine, which is off for players, may show up turned on in tests.' },
         { q: 'What are the gates?', a: 'They are tests that Porto has to pass, like the levels of a game. Green means passed. G1 to G5 and G8 must be green before the new engine goes into the game. The others can come after that.' },
         { q: 'Why not use frame generation to reach 30?', a: 'Because it only invents frames between the real ones. The game itself would still be slow. We want 30 real frames first; frame generation is an extra after that.' },
-        { q: 'Will it work on my graphics card?', a: 'It needs ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer, or Intel Arc. 0.1.7 was measured on an RX 9060 XT and on an RTX 3060 laptop; nobody has tested this version on Intel.' },
+        { q: 'Will it work on my graphics card?', a: 'It needs ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer, or Intel Arc. 0.1.9 was tested on an RX 9060 XT and on an RTX 3060; nobody has tested this version on Intel.' },
         { q: 'How much memory will I need?', a: '16 GB of RAM at least, 32 GB recommended, and a graphics card with 6 GB or more.' },
         { q: 'Why DirectX 12 and not Vulkan?', a: 'They are two ways for a game to talk to the graphics card. The game was made for a kind of DirectX 12, so that is the shortest way. We look at Vulkan after Porto is ready, and only if it is faster.' },
         { q: 'Why can the progress number go down?', a: 'Because it counts tasks. When we split a big job into smaller tasks, the total grows and the percentage can drop. No work was lost.' },
