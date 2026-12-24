@@ -1,5 +1,5 @@
 import type { Content, Lang } from '../content/types'
-import { ranking, type RankingRow } from '../content'
+import { ranking, type RankingRow } from '../content/ranking'
 import { Card, Inline } from './ui'
 
 function formatPoints(n: number, lang: Lang) {

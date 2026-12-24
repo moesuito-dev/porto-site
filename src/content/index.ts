@@ -1,4 +1,5 @@
-import data from './data.json'
+// Named imports: the bundler then leaves the ranking out of the entry chunk (see ./ranking.ts).
+import { gates as rawGates, lastMerge as rawLastMerge, syncedAt, tasks as rawTasks, trackCounts as rawTrackCounts } from './data.json'
 import type { GateState, TaskState, Track } from './types'
 export type { GateState }
 
@@ -26,16 +27,16 @@ export interface Gate {
   state: GateState
 }
 
-export const tasks = data.tasks as Task[]
-export const gates = data.gates as Gate[]
-export const syncedAt = data.syncedAt
+export const tasks = rawTasks as Task[]
+export const gates = rawGates as Gate[]
+export { syncedAt }
 
 export interface LastMerge {
   at: string
   repo: string
   number: number
 }
-export const lastMerge = (data.lastMerge ?? null) as LastMerge | null
+export const lastMerge = (rawLastMerge ?? null) as LastMerge | null
 
 export const stateOrder: TaskState[] = ['done', 'in-progress', 'free', 'blocked', 'needs-maintainer', 'open']
 export const trackOrder: Track[] = ['bench', 'study', 'poc', 'core']
@@ -49,42 +50,9 @@ export function countBy(list: Task[]) {
   return n
 }
 
-const storedCounts = (data as { trackCounts?: Record<Track, Partial<Record<TaskState, number>>> }).trackCounts
+const storedCounts = rawTrackCounts as Record<Track, Partial<Record<TaskState, number>>> | undefined
 /** The progress card's numbers: the issues of each track, by state (scripts/track-counts.mjs). Older data: the task files. */
 export const trackCounts = Object.fromEntries(
   trackOrder.map((t) => [t, { ...countBy([]), ...(storedCounts?.[t] ?? countBy(tasks.filter((x) => x.track === t))) }]),
 ) as Record<Track, Record<TaskState, number>>
 export const sum = (n: Record<TaskState, number>) => stateOrder.reduce((total, s) => total + n[s], 0)
-
-// Contributor ranking, computed by scripts/sync.mjs (scripts/ranking.mjs). Only public logins and avatar URLs.
-export interface RankedPr {
-  repo: string
-  number: number
-  size: number
-  /** null: not graded yet, only the size counts. */
-  difficulty: number | null
-  evidence: number | null
-  total: number
-}
-export interface RankingRow {
-  rank: number
-  login: string
-  avatar: string
-  points: number
-  prs: number
-  reviews: number
-  reviewPoints: number
-  firstMerge: string | null
-  list: RankedPr[]
-}
-export interface Ranking {
-  generatedAt: string
-  repos: string[]
-  rows: RankingRow[]
-}
-const stored = ((data as unknown as { ranking?: Ranking }).ranking ?? null) as Ranking | null
-// Data synced before the weighted ranking has no list of pull requests: show the people without it.
-export const ranking: Ranking | null = stored && {
-  ...stored,
-  rows: stored.rows.map((r) => ({ ...r, list: r.list ?? [], reviewPoints: r.reviewPoints ?? 0 })),
-}

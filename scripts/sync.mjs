@@ -31,7 +31,7 @@ for (const dir of readdirSync(join(porto, 'docs/tasks'))) {
   const full = join(porto, 'docs/tasks', dir)
   if (!statSync(full).isDirectory()) continue
   for (const f of readdirSync(full)) {
-    if (!/^[MEVN]\d{2}[a-z]?-.*\.md$/.test(f)) continue
+    if (!/^[MEVN]\d{2,}[a-z]?-.*\.md$/.test(f)) continue
     const fm = parseFrontMatter(readFileSync(join(full, f), 'utf8'))
     if (fm?.kind === 'parent') {
       parents.add(Number(fm.issue))

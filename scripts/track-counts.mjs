@@ -3,7 +3,7 @@
 import { TRACKS } from './validate-data.mjs'
 
 /** Parent issues: split into sub-tasks and never claimed. The parent task files add theirs. The task board uses the same list. */
-export const PARENTS = [28, 41, 72, 168]
+export const PARENTS = [28, 41, 72, 168, 1038]
 
 /**
  * Every issue with a `track:` label counts once, when it is open or closed as completed.
