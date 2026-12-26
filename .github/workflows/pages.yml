@@ -31,11 +31,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Take a snapshot of the public releases
+        # Shown until GitHub answers the visitor, or when it does not. Keeps the committed one if this fails.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run releases
+
       - name: Build the static page
         # base_path comes from Pages itself (/porto-site); empty on a custom domain.
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-        run: npm run build
+        run: npm run build && npm run test:names
 
       - uses: actions/upload-pages-artifact@v3
         with:

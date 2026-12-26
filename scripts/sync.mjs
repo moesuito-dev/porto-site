@@ -1,6 +1,6 @@
 // Pulls the public progress data from a local checkout of the (private) porto repository
 // into src/content/data.json: task IDs, tracks, stages and states, and the gates.
-// Nothing else crosses: no titles (the page has its own plain labels, in src/content/en.ts and pt.ts),
+// Nothing else crosses: no titles,
 // no links to the private repositories, no file paths, no issue text, and no people except the contributor
 // ranking (scripts/ranking.mjs), which keeps only public GitHub logins and avatar URLs.
 //

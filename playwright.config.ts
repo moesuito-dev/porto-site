@@ -16,10 +16,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     reducedMotion: 'reduce',
     locale: 'en-GB',
+    timezoneId: 'Europe/London',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `npm run build && npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
+    // Not `vite preview`: it answers every address, and GitHub Pages does not.
+    command: `npm run build && node scripts/pages-server.mjs ${PORT}`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

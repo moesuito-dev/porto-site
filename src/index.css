@@ -23,7 +23,7 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', monospace;
 
-  /* Neon Vice City: a night-purple base, hot-pink accent, cyan and sunset orange as second voices. */
+  /* A neon night: purple base, hot-pink accent, cyan and sunset orange as second voices. */
   --color-void: #0e0720;
   --color-panel: #170c2e;
   --color-panel-2: #1f1240;
@@ -37,9 +37,10 @@
   --color-accent-ink: #1a0414;
   --color-cyan: #05d9e8;
   --color-sunset: #ff8c42;
-  --color-neon-purple: #7b2ff7;
-  --color-logo-pink: #e62a87;
-  --color-discord: #5865f2;
+  --color-quiet: #6b5b8a;
+  /* the bars of the charts: today's path and our engine */
+  --color-bar-today: #e0722a;
+  --color-bar-native: #0ca5b4;
 }
 
 @layer base {
@@ -56,21 +57,10 @@
   ::selection {
     background: rgb(255 60 172 / 0.35);
   }
-  /* Neon glow on headings: soft enough that the letters stay crisp. */
-  h1,
-  h2 {
-    text-shadow:
-      0 0 22px rgb(255 60 172 / 0.35),
-      0 0 2px rgb(255 60 172 / 0.25);
-  }
   :focus-visible {
     outline: 2px solid var(--color-cyan);
     outline-offset: 3px;
     border-radius: 6px;
-  }
-  /* scrollable regions (tables) clip an outside ring: draw it inside */
-  [role='region']:focus-visible {
-    outline-offset: -2px;
   }
   code {
     @apply font-mono text-[0.86em] rounded-md bg-panel-2 px-1.5 py-0.5 text-ink-2 border border-line-soft;
@@ -95,129 +85,287 @@
   }
 }
 
-/* The photo backdrop behind the top of every tab (src/components/Backdrop.tsx). The picture is
-   blurred a touch and covered by a night-purple shade and a vignette, so the text on it always
-   reads; the picture itself is set in src/content/hero.ts. */
-.backdrop-photo {
-  background-size: cover;
-  background-repeat: no-repeat;
-  filter: blur(1px) saturate(1.2);
-  transform: scale(1.04);
-}
-.backdrop-shade {
-  background:
-    linear-gradient(to bottom, transparent 72%, var(--color-void) 100%),
-    radial-gradient(ellipse 75% 60% at 50% 42%, rgb(14 7 32 / 0.25) 0%, rgb(14 7 32 / 0.8) 100%),
-    linear-gradient(120deg, rgb(123 47 247 / 0.35) 0%, rgb(255 60 172 / 0.16) 55%, rgb(255 140 66 / 0.14) 100%),
-    linear-gradient(to bottom, rgb(14 7 32 / 0.8) 0%, rgb(14 7 32 / 0.42) 30%, rgb(14 7 32 / 0.62) 65%, var(--color-void) 100%);
-}
-
-/* A few small dots drifting slowly over the backdrop. The reduced-motion rule below stops them. */
-.particle {
-  position: absolute;
-  border-radius: 9999px;
-  animation: drift var(--d, 18s) ease-in-out infinite alternate;
-  animation-delay: var(--delay, 0s);
-}
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0);
+/* A layer, so that a utility on an element (hidden, padding) wins over these. */
+@layer components {
+  /* The night city behind the top of the pages (src/components/Backdrop.tsx, scripts/scene.mjs). The shade keeps
+     the words readable: dark where they are, clear where the sun is. */
+  .scene {
+    background-size: cover;
+    background-position: 72% 100%;
+    background-repeat: no-repeat;
   }
-  to {
-    transform: translate3d(var(--dx, 12px), -48px, 0);
+  .shade-home {
+    background:
+      linear-gradient(to bottom, transparent 78%, var(--color-void) 100%),
+      linear-gradient(to right, rgb(14 7 32 / 0.92) 0%, rgb(14 7 32 / 0.8) 38%, rgb(14 7 32 / 0.1) 78%);
+    @media (width < 64rem) {
+      background:
+        linear-gradient(to bottom, transparent 80%, var(--color-void) 100%),
+        linear-gradient(to bottom, rgb(14 7 32 / 0.86) 0%, rgb(14 7 32 / 0.86) 50%, rgb(14 7 32 / 0.3) 80%);
+    }
   }
-}
-
-/* Frosted glass: the cards, the ranking rows, the header. */
-.glass {
-  background: rgb(26 13 50 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.09);
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.75);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-}
-
-/* Two-tone hero titles: the second line in the pink-to-orange gradient. `color` stays a solid
-   pink as the fallback (and for contrast checkers); only the fill is clipped to the gradient. */
-.text-sunset {
-  color: #ff6ac0;
-  background: linear-gradient(90deg, #ff3cac 0%, #ff6a8a 45%, #ff8c42 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 0 22px rgb(255 60 172 / 0.35));
-}
-
-/* Pill buttons */
-.btn-primary,
-.btn-glass {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  min-height: 2.75rem;
-  padding: 0.62rem 1.15rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s,
-    background-color 0.15s,
-    border-color 0.15s;
-}
-.btn-primary {
-  color: var(--color-accent-ink);
-  background: linear-gradient(90deg, #ff3cac, #ff8c42);
-  box-shadow: 0 10px 32px -8px rgb(255 60 172 / 0.65);
-}
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 38px -8px rgb(255 60 172 / 0.8);
-}
-.btn-glass {
-  color: var(--color-ink);
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-.btn-glass:hover {
-  background: rgb(255 255 255 / 0.11);
-  border-color: rgb(255 255 255 / 0.28);
-}
-
-/* One entrance at the top; nothing animates on scroll. */
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+  .shade-page {
+    background:
+      linear-gradient(to bottom, rgb(14 7 32 / 0.35) 0%, rgb(14 7 32 / 0.6) 55%, var(--color-void) 100%),
+      linear-gradient(to right, rgb(14 7 32 / 0.85) 0%, rgb(14 7 32 / 0.6) 60%, rgb(14 7 32 / 0.15) 100%);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.enter {
-  animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.enter-2 {
-  animation-delay: 0.08s;
-}
-.enter-3 {
-  animation-delay: 0.16s;
-}
 
-/* Moving dashes on the progress chain */
-@keyframes flow {
-  to {
-    stroke-dashoffset: -24;
+  /* Christmas: snow behind the words and string lights under the header (src/season.ts says when). Where the
+     words are, the snow is faint. */
+  .snowfall {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    @media (width >= 64rem) {
+      opacity: 1;
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25) 45%, #000 68%);
+    }
   }
-}
-.flow {
-  stroke-dasharray: 6 6;
-  animation: flow 1.2s linear infinite;
+  .flake {
+    position: absolute;
+    border-radius: 9999px;
+    background: #fff;
+    animation: fall var(--fall) linear var(--start) infinite;
+  }
+  @keyframes fall {
+    0% {
+      transform: translate3d(0, -60vh, 0) scale(0);
+    }
+    10% {
+      transform: translate3d(calc(var(--drift) * 0.2), -48vh, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(var(--drift), 0, 0) scale(1);
+    }
+    90% {
+      transform: translate3d(calc(var(--drift) * 0.2), 48vh, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(0, 60vh, 0) scale(0);
+    }
+  }
+  .bulbs {
+    animation: glow 4.4s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%,
+    60%,
+    100% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 0.35;
+    }
+  }
+
+  /* The launcher's window in the hero. */
+  .launcher {
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.16),
+      0 30px 60px -20px rgb(14 7 32 / 0.9);
+  }
+
+  .card {
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+    background: var(--color-panel);
+    padding: 1.25rem;
+    @media (width >= 40rem) {
+      padding: 1.5rem;
+    }
+  }
+
+  .link {
+    color: var(--color-accent-strong);
+    text-decoration: underline;
+    text-decoration-color: rgb(255 106 192 / 0.35);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 0.8rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    transition: color 0.15s;
+  }
+  .nav-link:hover {
+    color: #fff;
+  }
+  .nav-here {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  /* The way of a picture request (src/components/Lanes.tsx): boxes joined by a moving dashed line. */
+  .lane-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-panel-2);
+    padding: 0.75rem 1rem;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+  .lane-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 1.75rem;
+    width: 2px;
+    height: 1.75rem;
+    background: repeating-linear-gradient(to bottom, var(--lane) 0 5px, transparent 5px 10px);
+    background-size: 100% 10px;
+    animation: down 0.8s linear infinite;
+    @media (width >= 40rem) {
+      top: 50%;
+      left: 100%;
+      width: 2rem;
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--lane) 0 5px, transparent 5px 10px);
+      background-size: 10px 100%;
+      animation-name: along;
+    }
+  }
+  @keyframes down {
+    to {
+      background-position: 0 10px;
+    }
+  }
+  @keyframes along {
+    to {
+      background-position: 10px 0;
+    }
+  }
+  .lane-today {
+    --lane: var(--color-sunset);
+  }
+  .lane-native {
+    --lane: var(--color-cyan);
+  }
+  .lane-mark {
+    border: 2px solid var(--lane);
+    font-weight: 600;
+  }
+
+  /* The steps of the native work (src/content/site.json). */
+  .text-sunset-plain {
+    color: #ffa566;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding-block: 0.6rem;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .step-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-quiet);
+  }
+  .step[data-state='done'] .step-mark {
+    border-color: var(--color-cyan);
+    background: var(--color-cyan);
+    color: var(--color-void);
+  }
+  .step[data-state='now'] .step-mark {
+    border: 6px solid var(--color-sunset);
+  }
+
+  /* Two-tone hero titles: the second line in the pink-to-orange gradient. `color` stays a solid
+     pink as the fallback (and for contrast checkers); only the fill is clipped to the gradient. */
+  .text-sunset {
+    color: #ff6ac0;
+    background: linear-gradient(90deg, #ff3cac 0%, #ff6a8a 45%, #ff8c42 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Pill buttons */
+  .btn-primary,
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    min-height: 2.75rem;
+    padding: 0.62rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s,
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+  .btn-primary {
+    color: var(--color-accent-ink);
+    background: linear-gradient(90deg, #ff3cac, #ff8c42);
+    box-shadow: 0 10px 32px -8px rgb(255 60 172 / 0.65);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 38px -8px rgb(255 60 172 / 0.8);
+  }
+  .btn-glass {
+    color: var(--color-ink);
+    background: rgb(38 24 68 / 0.85);
+    border: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .btn-glass:hover {
+    background: rgb(59 36 99 / 0.95);
+    border-color: rgb(255 255 255 / 0.28);
+  }
+
+  .btn-primary:active,
+  .btn-glass:active {
+    transform: scale(0.98);
+  }
+
+  /* One entrance at the top; nothing animates on scroll. */
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .enter {
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter-2 {
+    animation-delay: 0.08s;
+  }
+  .enter-3 {
+    animation-delay: 0.16s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

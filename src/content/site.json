@@ -1,0 +1,56 @@
+{
+  "//": "What a new version does not bring by itself. `npm run version:check` says what is missing here. README.md, 'A new version'.",
+  "highlights": [
+    {
+      "version": "0.1.11-beta",
+      "pt": [
+        { "title": "Ray Reconstruction em placas RTX", "text": "Limpa o ruído da luz e dos reflexos do ray tracing. Liga e desliga com o jogo aberto, junto com o DLSS." },
+        { "title": "Qualidade gráfica Ultra", "text": "Um nível acima do Alto, em todas as marcas. Indicada para placas de 16 GB. Em RTX, já liga o Ray Reconstruction." },
+        { "title": "F10 que pausa o jogo", "text": "Dá para mexer nos ajustes com calma. Se preferir sem pausa, uma opção desliga." },
+        { "title": "XeSS com geração de quadros em AMD", "text": "Em uma RX 9070 XT com driver recente, o jogo foi de 9 para cerca de 30 FPS, sem contar os quadros gerados." },
+        { "title": "Processadores de até seis núcleos", "text": "Em um teste que imita seis núcleos, cada quadro saiu cerca de 12 % mais rápido. Liga sozinho." },
+        { "title": "Árvores ao longe em placas AMD", "text": "As linhas escuras no contorno sumiram." }
+      ],
+      "en": [
+        { "title": "Ray Reconstruction on RTX cards", "text": "Cleans the noise from ray traced light and reflections. It turns on and off while you play, together with DLSS." },
+        { "title": "Ultra graphics quality", "text": "One level above High, on every brand. Suggested for cards with 16 GB. On RTX it turns on Ray Reconstruction." },
+        { "title": "F10 that pauses the game", "text": "Take your time with the settings. If you prefer no pause, one option turns it off." },
+        { "title": "XeSS frame generation on AMD", "text": "On an RX 9070 XT with a recent driver, the game went from 9 to about 30 FPS, not counting the generated frames." },
+        { "title": "Processors with up to six cores", "text": "In a test that imitates six cores, each frame came out about 12% faster. It turns on by itself." },
+        { "title": "Distant trees on AMD cards", "text": "The dark lines at their edges are gone." }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "version": "0.1.12",
+      "pt": [
+        { "title": "Ray Regeneration em placas RX 9000", "text": "A tecnologia da AMD para limpar o ruído do ray tracing, como opção. Está sendo feita agora." },
+        { "title": "Renderização nativa", "text": "O nosso motor já desenha um mapa de sombra igual ao do jogo em uma cena leve. O próximo passo é o jogo deixar essa parte com a gente." },
+        { "title": "Placas de 6 e 8 GB", "text": "Texturas e modelos usando a memória que sobra na placa, para prédios perto não virarem a versão simplificada." },
+        { "title": "Menos RAM", "text": "Pedir menos memória ao Windows, pensando nos PCs de 16 GB." }
+      ],
+      "en": [
+        { "title": "Ray Regeneration on RX 9000 cards", "text": "AMD's technology for cleaning the noise of ray tracing, as an option. It is being made now." },
+        { "title": "Native rendering", "text": "Our engine already draws a shadow map equal to the game's in a light scene. The next step is for the game to leave that part to us." },
+        { "title": "Cards of 6 and 8 GB", "text": "Textures and models using the memory left over on the card, so that nearby buildings do not turn into the simplified version." },
+        { "title": "Less RAM", "text": "Asking Windows for less memory, with 16 GB PCs in mind." }
+      ]
+    }
+  ],
+  "native": {
+    "updated": "2026-12-25",
+    "steps": [
+      { "state": "done", "pt": "Medir quanto a sombra do sol custa", "en": "Measure what the sun's shadows cost" },
+      { "state": "done", "pt": "Ler os objetos da cena como o jogo lê", "en": "Read the scene's objects as the game does" },
+      { "state": "done", "pt": "Descobrir por que o nosso mapa de sombra tinha peças a mais", "en": "Find out why our shadow map had pieces too many" },
+      { "state": "done", "pt": "Desenhar um mapa igual ao do jogo em uma cena leve", "en": "Draw a map equal to the game's in a light scene" },
+      { "state": "now", "pt": "Passar em todas as comparações também na cena pesada", "en": "Pass every comparison in the heavy scene too" },
+      { "state": "next", "pt": "Tirar do jogo o que já é desenhado por nós e medir de novo", "en": "Take out of the game what we already draw, and measure again" },
+      { "state": "next", "pt": "Fazer o mesmo com os objetos repetidos, uns dois terços da sombra do sol", "en": "Do the same with repeated objects, about two thirds of the sun's shadows" },
+      { "state": "next", "pt": "Repetir tudo em uma placa NVIDIA", "en": "Repeat all of it on an NVIDIA card" },
+      { "state": "next", "pt": "Ligar para quem joga, se não perder FPS nem imagem", "en": "Turn it on for players, if no FPS or picture is lost" },
+      { "state": "next", "pt": "Passar para as outras partes do quadro", "en": "Move on to the other parts of the frame" }
+    ]
+  }
+}

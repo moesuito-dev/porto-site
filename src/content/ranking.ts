@@ -1,9 +1,10 @@
-// Apart from ./index so that only the lazy Ranking chunk carries the list of pull requests.
+// Apart from ./index so that only the lazy Contributors chunk carries the list of pull requests.
 import rawRanking from 'virtual:ranking'
+import type { RepoKey } from './types'
 
-// Contributor ranking, computed by scripts/sync.mjs (scripts/ranking.mjs). Only public logins and avatar URLs.
+// Contributor ranking, computed by scripts/sync.mjs (scripts/ranking.mjs). Only public logins.
 export interface RankedPr {
-  repo: string
+  repo: RepoKey
   number: number
   size: number
   /** null: not graded yet, only the size counts. */
@@ -14,7 +15,6 @@ export interface RankedPr {
 export interface RankingRow {
   rank: number
   login: string
-  avatar: string
   points: number
   prs: number
   reviews: number
@@ -24,7 +24,6 @@ export interface RankingRow {
 }
 export interface Ranking {
   generatedAt: string
-  repos: string[]
   rows: RankingRow[]
 }
 const stored = (rawRanking ?? null) as Ranking | null
