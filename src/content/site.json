@@ -59,9 +59,10 @@
       { "state": "done", "pt": "Passar em todas as comparações também na cena pesada", "en": "Pass every comparison in the heavy scene too" },
       { "state": "done", "pt": "Tirar do jogo o primeiro grupo de objetos já desenhado por nós", "en": "Take out of the game the first group of objects we already draw" },
       { "state": "done", "pt": "Desenhar também os objetos que se repetem, iguais aos do jogo", "en": "Draw the objects that repeat too, equal to the game's" },
+      { "state": "done", "pt": "Fechar os objetos soltos nas duas marcas: a mesma sombra do jogo em uma RX 9060 XT e em uma RTX 3060", "en": "Finish the loose objects on both brands: the game's own shadows on an RX 9060 XT and an RTX 3060" },
       { "state": "now", "pt": "Guardar a cena na placa e desenhar cada mapa de sombra com poucas ordens do processador", "en": "Keep the scene on the card and draw each shadow map with few orders from the processor" },
       { "state": "next", "pt": "Plantas e árvores que balançam no vento, mais de um terço dos desenhos da sombra do sol em uma rua cheia", "en": "Plants and trees that move in the wind, over a third of the sun's shadow drawings on a busy street" },
-      { "state": "next", "pt": "Repetir tudo em uma placa NVIDIA", "en": "Repeat all of it on an NVIDIA card" },
+      { "state": "next", "pt": "Repetir em uma placa NVIDIA também os objetos que se repetem", "en": "Repeat the objects that repeat on an NVIDIA card too" },
       { "state": "next", "pt": "Prédios, ruas e plantas da imagem, a parte maior", "en": "The picture's buildings, streets and plants, the largest part" },
       { "state": "next", "pt": "Entregar a quem joga, quando estiver boa o suficiente", "en": "Hand it to players, once it is good enough" }
     ]
