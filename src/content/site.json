@@ -26,13 +26,13 @@
       "version": "0.1.12",
       "pt": [
         { "title": "Ray Regeneration em placas RX 9000", "text": "A tecnologia da AMD para limpar o ruído do ray tracing, como opção. Está sendo feita agora." },
-        { "title": "Renderização nativa", "text": "O nosso motor já desenha um mapa de sombra igual ao do jogo em uma cena leve. O próximo passo é o jogo deixar essa parte com a gente." },
+        { "title": "Renderização nativa", "text": "Nos testes, o nosso motor já desenha uma parte da sombra do sol no lugar do jogo. Ainda sem ganho de FPS provado. Agora vêm mais objetos." },
         { "title": "Placas de 6 e 8 GB", "text": "Texturas e modelos usando a memória que sobra na placa, para prédios perto não virarem a versão simplificada." },
         { "title": "Menos RAM", "text": "Pedir menos memória ao Windows, pensando nos PCs de 16 GB." }
       ],
       "en": [
         { "title": "Ray Regeneration on RX 9000 cards", "text": "AMD's technology for cleaning the noise of ray tracing, as an option. It is being made now." },
-        { "title": "Native rendering", "text": "Our engine already draws a shadow map equal to the game's in a light scene. The next step is for the game to leave that part to us." },
+        { "title": "Native rendering", "text": "In our tests, our engine already draws part of the sun's shadow in the game's place. No proven gain in FPS yet. More objects come next." },
         { "title": "Cards of 6 and 8 GB", "text": "Textures and models using the memory left over on the card, so that nearby buildings do not turn into the simplified version." },
         { "title": "Less RAM", "text": "Asking Windows for less memory, with 16 GB PCs in mind." }
       ]
@@ -45,9 +45,10 @@
       { "state": "done", "pt": "Ler os objetos da cena como o jogo lê", "en": "Read the scene's objects as the game does" },
       { "state": "done", "pt": "Descobrir por que o nosso mapa de sombra tinha peças a mais", "en": "Find out why our shadow map had pieces too many" },
       { "state": "done", "pt": "Desenhar um mapa igual ao do jogo em uma cena leve", "en": "Draw a map equal to the game's in a light scene" },
-      { "state": "now", "pt": "Passar em todas as comparações também na cena pesada", "en": "Pass every comparison in the heavy scene too" },
-      { "state": "next", "pt": "Tirar do jogo o que já é desenhado por nós e medir de novo", "en": "Take out of the game what we already draw, and measure again" },
-      { "state": "next", "pt": "Fazer o mesmo com os objetos repetidos, uns dois terços da sombra do sol", "en": "Do the same with repeated objects, about two thirds of the sun's shadows" },
+      { "state": "done", "pt": "Passar em todas as comparações também na cena pesada", "en": "Pass every comparison in the heavy scene too" },
+      { "state": "done", "pt": "Tirar do jogo o primeiro grupo de objetos já desenhado por nós", "en": "Take out of the game the first group of objects we already draw" },
+      { "state": "now", "pt": "Incluir mais objetos: os que têm material próprio e os que têm furos", "en": "Add more objects: those with materials of their own and those with holes" },
+      { "state": "next", "pt": "Plantas e árvores que balançam no vento, mais de um terço dos desenhos da sombra do sol em uma rua cheia", "en": "Plants and trees that move in the wind, over a third of the sun's shadow drawings on a busy street" },
       { "state": "next", "pt": "Repetir tudo em uma placa NVIDIA", "en": "Repeat all of it on an NVIDIA card" },
       { "state": "next", "pt": "Ligar para quem joga, se não perder FPS nem imagem", "en": "Turn it on for players, if no FPS or picture is lost" },
       { "state": "next", "pt": "Passar para as outras partes do quadro", "en": "Move on to the other parts of the frame" }
