@@ -2,6 +2,19 @@
   "//": "What a new version does not bring by itself. `npm run version:check` says what is missing here. README.md, 'A new version'.",
   "highlights": [
     {
+      "version": "0.1.12-beta",
+      "pt": [
+        { "title": "A câmera não pula mais com o mouse", "text": "Em processadores de até seis núcleos, a 0.1.11 podia parar a câmera por um instante e depois andar o dobro. Agora o mouse é lido na hora em que se move." },
+        { "title": "O desempenho continua", "text": "O ganho da 0.1.11 para processadores de até seis núcleos ficou como estava." },
+        { "title": "Mouse, teclado e controle na frente", "text": "Em todos os processadores, eles agora são lidos antes do trabalho do quadro." }
+      ],
+      "en": [
+        { "title": "The camera no longer jumps with the mouse", "text": "On processors with up to six cores, 0.1.11 could stop the camera for a moment and then move it double. The mouse is now read as it moves." },
+        { "title": "The performance stays", "text": "What processors with up to six cores gained in 0.1.11 is as it was." },
+        { "title": "Mouse, keyboard and controller first", "text": "On every processor they are now read ahead of the frame's work." }
+      ]
+    },
+    {
       "version": "0.1.11-beta",
       "pt": [
         { "title": "Ray Reconstruction em placas RTX", "text": "Limpa o ruído da luz e dos reflexos do ray tracing. Liga e desliga com o jogo aberto, junto com o DLSS." },
@@ -23,23 +36,21 @@
   ],
   "next": [
     {
-      "version": "0.1.12",
+      "version": "0.1.13",
       "pt": [
         { "title": "Ray Regeneration em placas RX 9000", "text": "A tecnologia da AMD para limpar o ruído do ray tracing, como opção. Está sendo feita agora." },
-        { "title": "Renderização nativa", "text": "Nos testes, o nosso motor já desenha uma parte da sombra do sol no lugar do jogo. Ainda sem ganho de FPS provado. Agora vêm mais objetos." },
         { "title": "Placas de 6 e 8 GB", "text": "Texturas e modelos usando a memória que sobra na placa, para prédios perto não virarem a versão simplificada." },
         { "title": "Menos RAM", "text": "Pedir menos memória ao Windows, pensando nos PCs de 16 GB." }
       ],
       "en": [
         { "title": "Ray Regeneration on RX 9000 cards", "text": "AMD's technology for cleaning the noise of ray tracing, as an option. It is being made now." },
-        { "title": "Native rendering", "text": "In our tests, our engine already draws part of the sun's shadow in the game's place. No proven gain in FPS yet. More objects come next." },
         { "title": "Cards of 6 and 8 GB", "text": "Textures and models using the memory left over on the card, so that nearby buildings do not turn into the simplified version." },
         { "title": "Less RAM", "text": "Asking Windows for less memory, with 16 GB PCs in mind." }
       ]
     }
   ],
   "native": {
-    "updated": "2026-12-25",
+    "updated": "2026-12-26",
     "steps": [
       { "state": "done", "pt": "Medir quanto a sombra do sol custa", "en": "Measure what the sun's shadows cost" },
       { "state": "done", "pt": "Ler os objetos da cena como o jogo lê", "en": "Read the scene's objects as the game does" },
@@ -47,11 +58,12 @@
       { "state": "done", "pt": "Desenhar um mapa igual ao do jogo em uma cena leve", "en": "Draw a map equal to the game's in a light scene" },
       { "state": "done", "pt": "Passar em todas as comparações também na cena pesada", "en": "Pass every comparison in the heavy scene too" },
       { "state": "done", "pt": "Tirar do jogo o primeiro grupo de objetos já desenhado por nós", "en": "Take out of the game the first group of objects we already draw" },
-      { "state": "now", "pt": "Incluir mais objetos: os que têm material próprio e os que têm furos", "en": "Add more objects: those with materials of their own and those with holes" },
+      { "state": "done", "pt": "Desenhar também os objetos que se repetem, iguais aos do jogo", "en": "Draw the objects that repeat too, equal to the game's" },
+      { "state": "now", "pt": "Guardar a cena na placa e desenhar cada mapa de sombra com poucas ordens do processador", "en": "Keep the scene on the card and draw each shadow map with few orders from the processor" },
       { "state": "next", "pt": "Plantas e árvores que balançam no vento, mais de um terço dos desenhos da sombra do sol em uma rua cheia", "en": "Plants and trees that move in the wind, over a third of the sun's shadow drawings on a busy street" },
       { "state": "next", "pt": "Repetir tudo em uma placa NVIDIA", "en": "Repeat all of it on an NVIDIA card" },
-      { "state": "next", "pt": "Ligar para quem joga, se não perder FPS nem imagem", "en": "Turn it on for players, if no FPS or picture is lost" },
-      { "state": "next", "pt": "Passar para as outras partes do quadro", "en": "Move on to the other parts of the frame" }
+      { "state": "next", "pt": "Prédios, ruas e plantas da imagem, a parte maior", "en": "The picture's buildings, streets and plants, the largest part" },
+      { "state": "next", "pt": "Entregar a quem joga, quando estiver boa o suficiente", "en": "Hand it to players, once it is good enough" }
     ]
   }
 }
