@@ -53,7 +53,7 @@ export const en: Content = {
         items: [
           '**The first start takes a while.** Porto prepares the shaders, the small programs the card uses to draw. It took 17 minutes on a PC with an RX 9060 XT and 28 on a laptop with an RTX 3060. After that, only when a new version asks for it.',
           '**This is a beta.** Save by hand before long missions.',
-          '**AMD cards:** keep ray tracing on. On some of them, the game may still close as you enter the world.',
+          '**AMD cards:** keep ray tracing on. Some of them can still be lost, as you enter the world or while you play. If it happens, send us the logs.',
         ],
       },
     },
@@ -224,7 +224,7 @@ export const en: Content = {
       items: [
         { q: 'Will it run on my card?', a: "It needs ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer. Our tests are on an RX 9060 XT and on a laptop's RTX 3060. On Intel cards, nobody has tested yet." },
         { q: 'Why does the first start take so long?', a: "Porto is translating the game's shaders for your card. That is done once and kept. Some new versions ask for it again, and the notes say so." },
-        { q: 'The game closed by itself. What now?', a: 'Open the launcher, go to Settings, press Save logs and send the file on Discord. We have fixed one cause of crashes on AMD cards, but there may be others.' },
+        { q: 'The game closed by itself. What now?', a: 'Open the launcher, go to Settings, press Save logs and send the file on Discord. We have fixed one cause of crashes on AMD cards, but there are others: some cards can still be lost, as you enter the world or while you play.' },
         { q: 'Can I use frame generation to reach 30 FPS?', a: 'You can, but the result is not good: the picture gets smoother and the controls stay slow. It works best when the game is already above 30.' },
         { q: 'Why DirectX 12 and not Vulkan?', a: 'The console game was written for a relative of DirectX 12, so that is the shortest way. Vulkan may be looked at later.' },
         { q: 'When is the next version?', a: 'The idea is one every 3 or 4 days, but with no set date: it comes out when it passes the tests. What we are working on is on the home page.' },

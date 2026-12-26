@@ -56,7 +56,7 @@ export const pt: Content = {
         items: [
           '**A primeira abertura demora.** O Porto prepara os shaders, os pequenos programas que a placa usa para desenhar. Levou 17 minutos em um PC com RX 9060 XT e 28 em um notebook com RTX 3060. Depois, só quando uma versão nova pedir.',
           '**É uma versão beta.** Salve à mão antes de missões longas.',
-          '**Placas AMD:** deixe o ray tracing ligado. Em algumas, o jogo ainda pode fechar ao entrar no mundo.',
+          '**Placas AMD:** deixe o ray tracing ligado. Em algumas, a placa ainda pode cair, ao entrar no mundo ou jogando. Se acontecer, mande os logs.',
         ],
       },
     },
@@ -227,7 +227,7 @@ export const pt: Content = {
       items: [
         { q: 'Vai rodar na minha placa?', a: 'Ela precisa ter ray tracing e 6 GB ou mais: RTX 20 ou mais nova, RX 6000 ou mais nova. Os nossos testes são em uma RX 9060 XT e em uma RTX 3060 de notebook. Em placas Intel, ninguém testou ainda.' },
         { q: 'Por que a primeira abertura demora tanto?', a: 'O Porto está traduzindo os shaders do jogo para a sua placa. Isso é feito uma vez e fica guardado. Algumas versões novas pedem para refazer, e as notas avisam.' },
-        { q: 'O jogo fechou sozinho. E agora?', a: 'Abra o launcher, vá em Configurações, aperte Salvar logs e mande o arquivo no Discord. Já corrigimos uma causa de queda em placas AMD, mas pode haver outras.' },
+        { q: 'O jogo fechou sozinho. E agora?', a: 'Abra o launcher, vá em Configurações, aperte Salvar logs e mande o arquivo no Discord. Já corrigimos uma causa de queda em placas AMD, mas há outras: em algumas, a placa ainda pode cair, ao entrar no mundo ou jogando.' },
         { q: 'Posso usar geração de quadros para chegar a 30 FPS?', a: 'Pode, mas o resultado não é bom: a imagem fica mais fluida e o comando continua lento. Ela funciona melhor quando o jogo já passa de 30.' },
         { q: 'Por que DirectX 12, e não Vulkan?', a: 'O jogo de console já foi escrito para um parente do DirectX 12, então esse é o caminho mais curto. Vulkan pode ser avaliado depois.' },
         { q: 'Quando sai a próxima versão?', a: 'A ideia é uma a cada 3 ou 4 dias, mas sem data marcada: ela sai quando passar nos testes. O que está sendo feito aparece na página inicial.' },
