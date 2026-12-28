@@ -213,7 +213,7 @@ export const en: Content = {
       steps: [
         { title: 'It starts turned off', text: 'Every new thing begins behind a switch. If it goes wrong, it is turned off.' },
         { title: 'It is compared', text: 'On against off, in the same place in the game, looking at FPS, stutters and the picture.' },
-        { title: 'It runs on two brands', text: 'The engine runs on an AMD card and on an NVIDIA card. If the final package ran on only one of them, the notes say so.' },
+        { title: 'It runs on two brands', text: 'At least one AMD card and one NVIDIA card, before it comes out. If a version is an exception, the notes say so.' },
         { title: 'It ships, or it goes back', text: 'What makes FPS or stability worse stays out. What we could not test is said in the notes.' },
       ],
       tasks: 'project tasks done, out of',

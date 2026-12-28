@@ -216,7 +216,7 @@ export const pt: Content = {
       steps: [
         { title: 'Nasce desligada', text: 'Toda novidade começa atrás de um interruptor. Se der errado, desliga.' },
         { title: 'É comparada', text: 'Ligada contra desligada, no mesmo lugar do jogo, olhando FPS, travadas e a imagem.' },
-        { title: 'Roda em duas marcas', text: 'O motor roda em uma placa AMD e em uma NVIDIA. Se o pacote final só rodou em uma delas, as notas dizem.' },
+        { title: 'Roda em duas marcas', text: 'Pelo menos uma placa AMD e uma NVIDIA, antes de sair. Se uma versão for exceção, as notas dizem.' },
         { title: 'Sai, ou volta', text: 'O que piora FPS ou estabilidade fica de fora. O que não deu para testar é dito nas notas.' },
       ],
       tasks: 'tarefas do projeto prontas, de um total de',
