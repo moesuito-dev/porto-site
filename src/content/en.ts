@@ -35,7 +35,7 @@ export const en: Content = {
     news: { title: 'New in version', all: 'See every version' },
     native: {
       title: 'Native rendering, in the works',
-      text: "Today your PC's processor translates the game's picture requests, in every frame. We are replacing that translator, part by part, with an engine made for the PC. It is still being tested and is off for players.",
+      text: "Today your PC's processor translates the game's picture requests, in every frame. We are replacing that translator, part by part, with an engine made for the PC. It is still being tested. The first part, the sun's shadows, is the plan for the next version, 0.2.0.",
       more: 'See what we have proven',
     },
     next: { title: 'Coming in version', intro: "The idea is a version every 3 or 4 days, with something new whenever we can. The team's main work now is native rendering. Nothing here has a set date: each part comes out when it passes the tests." },
@@ -43,7 +43,7 @@ export const en: Content = {
       title: 'The PC you need',
       rows: [
         ['System', 'Windows 10 or 11, 64-bit'],
-        ['Graphics card', 'With ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer. On Intel Arc, nobody has tested yet.'],
+        ['Graphics card', 'With ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer. We do not recommend Intel Arc yet: on a B580 the picture was almost all white and the card was lost.'],
         ['RAM', '16 GB. We recommend 32 GB.'],
         ['Space', '15 GB free on an SSD, besides the game'],
         ['The game', 'Your own copy'],
@@ -142,8 +142,8 @@ export const en: Content = {
       items: [
         { solved: true, title: 'We read the scene correctly', text: "In 868 checked frames, in two views, our reading of the objects matched the game's. It covers 131 of 149 drawings in one view and 229 of 268 in the other." },
         { solved: true, title: 'Each object costs ten times less', text: "4.5 microseconds of the processor, against 47 to 53 on today's path, in a heavy scene. Measured only on the AMD card." },
-        { solved: true, title: "Our shadow took the place of the game's", text: "The game stopped drawing the plainest loose objects in its four sun-shadow maps, and we draw them in its place. In the heavy scene, all four maps came out the same. Comparing the objects alone, the 41 comparisons over both scenes matched to the last digit, and a fault put in on purpose was caught every time. If our drawing fails, the game draws again in the same frame. In the light scene, 1 map of 16 was still different." },
-        { solved: false, title: 'This is not FPS yet', text: "The processor's work on these lists fell from 4.9 to 2.7 ms per frame in the heavy scene, and from 3.1 to 2.2 in the light one, added up over the threads. But no gain in FPS is proven: these objects are the smaller part of the shadow. And the shadow has a ceiling. Without any sun shadow, the frame was only 1.4 to 1.6 ms shorter with the Ryzen 7 5700X. With the RTX 3060, the card was already the limit." },
+        { solved: true, title: "Our shadow took the place of the game's", text: "The game stopped drawing the plainest loose objects in its four sun-shadow maps, and we draw them in its place. In the heavy scene, all four maps came out the same. Comparing the objects alone, the 41 comparisons over both scenes matched to the last digit, and a fault put in on purpose was caught every time. If our drawing fails, the game draws again in the same frame. Both scenes now come out the same, on an RX 9060 XT and on an RTX 3060." },
+        { solved: false, title: 'The gain is still small', text: "With nearly all of the sun's shadow drawn by us, on a PC with a Ryzen 7 5700X and an RX 9060 XT, the threads that prepare it went from 23.9 to 14.5 ms per frame, added up. The frame came out 0.4 ms shorter in a light scene of 18.2 ms, and 0.8 in a heavy one of 22.1. That was one run, and it has to be repeated. On the laptop with the RTX 3060 the threads worked 10.7 ms less, but the frame did not change: the card was already the limit. And the shadow has a ceiling. Without any sun shadow, the frame would be only 1.85 ms shorter in the heavy scene." },
       ],
       steps: 'The steps of phase 2',
       states: { done: 'done', now: 'now', next: 'later' },
@@ -213,7 +213,7 @@ export const en: Content = {
       steps: [
         { title: 'It starts turned off', text: 'Every new thing begins behind a switch. If it goes wrong, it is turned off.' },
         { title: 'It is compared', text: 'On against off, in the same place in the game, looking at FPS, stutters and the picture.' },
-        { title: 'It runs on two brands', text: 'At least one AMD card and one NVIDIA card, before it comes out.' },
+        { title: 'It runs on two brands', text: 'At least one AMD card and one NVIDIA card, before it comes out. If a version is an exception, the notes say so.' },
         { title: 'It ships, or it goes back', text: 'What makes FPS or stability worse stays out. What we could not test is said in the notes.' },
       ],
       tasks: 'project tasks done, out of',
@@ -222,7 +222,7 @@ export const en: Content = {
     faq: {
       title: 'Frequent questions',
       items: [
-        { q: 'Will it run on my card?', a: "It needs ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer. Our tests are on an RX 9060 XT and on a laptop's RTX 3060. On Intel cards, nobody has tested yet." },
+        { q: 'Will it run on my card?', a: "It needs ray tracing and 6 GB or more: RTX 20 or newer, RX 6000 or newer. Our tests are on an RX 9060 XT and on a laptop's RTX 3060. We do not recommend Intel Arc yet: on a B580 the picture was almost all white and the card was lost. We are looking for the cause with the help of the person who tested." },
         { q: 'Why does the first start take so long?', a: "Porto is translating the game's shaders for your card. That is done once and kept. Some new versions ask for it again, and the notes say so." },
         { q: 'The game closed by itself. What now?', a: 'Open the launcher, go to Settings, press Save logs and send the file on Discord. We have fixed one cause of crashes on AMD cards, but there are others: some cards can still be lost, as you enter the world or while you play.' },
         { q: 'Can I use frame generation to reach 30 FPS?', a: 'You can, but the result is not good: the picture gets smoother and the controls stay slow. It works best when the game is already above 30.' },

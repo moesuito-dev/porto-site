@@ -2,6 +2,25 @@
   "//": "What a new version does not bring by itself. `npm run version:check` says what is missing here. README.md, 'A new version'.",
   "highlights": [
     {
+      "version": "0.1.13-beta",
+      "pt": [
+        { "title": "O mapa abre com a memória cheia", "text": "Em placas com menos de 10 GB, o Porto abre espaço para o mapa e depois devolve. Em uma RTX 3060 de 6 GB, 6 de 6 mapas abriram em até 1 segundo." },
+        { "title": "Saves mais seguros", "text": "Com a memória da placa cheia, o save automático passa na frente. Em todas as placas, o jogo espera até 10 segundos antes de desistir de um save que ainda nem tentou." },
+        { "title": "Menos trabalho do processador", "text": "Em uma RX 9060 XT, imitando 6 núcleos e com a cena parada, uma cena pesada foi de 39,6 para 42,9 FPS. Se a placa já é o limite, nada muda." },
+        { "title": "Menos RAM", "text": "O Porto solta os shaders que já usou: de 564 a 1.032 MB a menos em uma RX 9070 XT, com o mesmo tempo por quadro." },
+        { "title": "Até 16 GB de disco de volta", "text": "Com 6 núcleos e 12 threads ou mais, e sem HD, o Porto não guarda mais arquivos do jogo já abertos. Dá para ligar de novo." },
+        { "title": "Lâmpadas com sombra", "text": "A opção agora funciona. Em um jardim ao anoitecer, sem nenhuma dessas sombras, cada quadro ficou cerca de 10 % mais curto em uma RX 9070 XT." }
+      ],
+      "en": [
+        { "title": "The map opens with the memory full", "text": "On cards with less than 10 GB, Porto makes room for the map and gives it back afterwards. On a 6 GB RTX 3060, 6 of 6 maps opened within 1 second." },
+        { "title": "Safer saves", "text": "With the card's memory full, the autosave goes first. On every card, the game waits up to 10 seconds before it gives up a save it has not even tried yet." },
+        { "title": "Less processor work", "text": "On an RX 9060 XT, imitating 6 cores and with the scene standing still, a heavy scene went from 39.6 to 42.9 FPS. If the card is already the limit, nothing changes." },
+        { "title": "Less RAM", "text": "Porto lets go of shaders it has already used: 564 to 1,032 MB less on an RX 9070 XT, with the same time a frame." },
+        { "title": "Up to 16 GB of disk back", "text": "With 6 cores and 12 threads or more, and no hard disk, Porto no longer keeps unpacked game files. You can turn it on again." },
+        { "title": "Lamps with shadows", "text": "The option now works. In a garden at dusk, with none of these shadows, each frame came out about 10% shorter on an RX 9070 XT." }
+      ]
+    },
+    {
       "version": "0.1.12-beta",
       "pt": [
         { "title": "A câmera não pula mais com o mouse", "text": "Em processadores de até seis núcleos, a 0.1.11 podia parar a câmera por um instante e depois andar o dobro. Agora o mouse é lido na hora em que se move." },
@@ -13,44 +32,23 @@
         { "title": "The performance stays", "text": "What processors with up to six cores gained in 0.1.11 is as it was." },
         { "title": "Mouse, keyboard and controller first", "text": "On every processor they are now read ahead of the frame's work." }
       ]
-    },
-    {
-      "version": "0.1.11-beta",
-      "pt": [
-        { "title": "Ray Reconstruction em placas RTX", "text": "Limpa o ruído da luz e dos reflexos do ray tracing. Liga e desliga com o jogo aberto, junto com o DLSS." },
-        { "title": "Qualidade gráfica Ultra", "text": "Um nível acima do Alto, em todas as marcas. Indicada para placas de 16 GB. Em RTX, já liga o Ray Reconstruction." },
-        { "title": "F10 que pausa o jogo", "text": "Dá para mexer nos ajustes com calma. Se preferir sem pausa, uma opção desliga." },
-        { "title": "XeSS com geração de quadros em AMD", "text": "Em uma RX 9070 XT com driver recente, o jogo foi de 9 para cerca de 30 FPS, sem contar os quadros gerados." },
-        { "title": "Processadores de até seis núcleos", "text": "Em um teste que imita seis núcleos, cada quadro saiu cerca de 12 % mais rápido. Liga sozinho." },
-        { "title": "Árvores ao longe em placas AMD", "text": "As linhas escuras no contorno sumiram." }
-      ],
-      "en": [
-        { "title": "Ray Reconstruction on RTX cards", "text": "Cleans the noise from ray traced light and reflections. It turns on and off while you play, together with DLSS." },
-        { "title": "Ultra graphics quality", "text": "One level above High, on every brand. Suggested for cards with 16 GB. On RTX it turns on Ray Reconstruction." },
-        { "title": "F10 that pauses the game", "text": "Take your time with the settings. If you prefer no pause, one option turns it off." },
-        { "title": "XeSS frame generation on AMD", "text": "On an RX 9070 XT with a recent driver, the game went from 9 to about 30 FPS, not counting the generated frames." },
-        { "title": "Processors with up to six cores", "text": "In a test that imitates six cores, each frame came out about 12% faster. It turns on by itself." },
-        { "title": "Distant trees on AMD cards", "text": "The dark lines at their edges are gone." }
-      ]
     }
   ],
   "next": [
     {
-      "version": "0.1.13",
+      "version": "0.2.0",
       "pt": [
-        { "title": "Ray Regeneration em placas RX 9000", "text": "A tecnologia da AMD para limpar o ruído do ray tracing, como opção. Está sendo feita agora." },
-        { "title": "Placas de 6 e 8 GB", "text": "Texturas e modelos usando a memória que sobra na placa, para prédios perto não virarem a versão simplificada." },
-        { "title": "Menos RAM", "text": "Pedir menos memória ao Windows, pensando nos PCs de 16 GB." }
+        { "title": "Sombras do sol nativas", "text": "A primeira parte da imagem desenhada direto pelo Porto, sem o tradutor. Já funciona nos nossos testes em AMD e NVIDIA. Faltam acertos da revisão e partidas longas nas duas marcas." },
+        { "title": "Com opção para desligar", "text": "Ficará em Gráficos, no F10 e no launcher. Se algo nosso falhar, as sombras voltam a ser do jogo." }
       ],
       "en": [
-        { "title": "Ray Regeneration on RX 9000 cards", "text": "AMD's technology for cleaning the noise of ray tracing, as an option. It is being made now." },
-        { "title": "Cards of 6 and 8 GB", "text": "Textures and models using the memory left over on the card, so that nearby buildings do not turn into the simplified version." },
-        { "title": "Less RAM", "text": "Asking Windows for less memory, with 16 GB PCs in mind." }
+        { "title": "Native sun shadows", "text": "The first part of the picture that Porto draws directly, without the translator. It already works in our tests on AMD and NVIDIA. What is missing is the review's corrections and long runs on both brands." },
+        { "title": "With a way to turn it off", "text": "It will be in Graphics, in F10 and in the launcher. If something of ours fails, the shadows go back to the game." }
       ]
     }
   ],
   "native": {
-    "updated": "2026-12-26",
+    "updated": "2026-12-28",
     "steps": [
       { "state": "done", "pt": "Medir quanto a sombra do sol custa", "en": "Measure what the sun's shadows cost" },
       { "state": "done", "pt": "Ler os objetos da cena como o jogo lê", "en": "Read the scene's objects as the game does" },
@@ -60,11 +58,12 @@
       { "state": "done", "pt": "Tirar do jogo o primeiro grupo de objetos já desenhado por nós", "en": "Take out of the game the first group of objects we already draw" },
       { "state": "done", "pt": "Desenhar também os objetos que se repetem, iguais aos do jogo", "en": "Draw the objects that repeat too, equal to the game's" },
       { "state": "done", "pt": "Fechar os objetos soltos nas duas marcas: a mesma sombra do jogo em uma RX 9060 XT e em uma RTX 3060", "en": "Finish the loose objects on both brands: the game's own shadows on an RX 9060 XT and an RTX 3060" },
-      { "state": "now", "pt": "Guardar a cena na placa e desenhar cada mapa de sombra com poucas ordens do processador", "en": "Keep the scene on the card and draw each shadow map with few orders from the processor" },
-      { "state": "next", "pt": "Plantas e árvores que balançam no vento, mais de um terço dos desenhos da sombra do sol em uma rua cheia", "en": "Plants and trees that move in the wind, over a third of the sun's shadow drawings on a busy street" },
-      { "state": "next", "pt": "Repetir em uma placa NVIDIA também os objetos que se repetem", "en": "Repeat the objects that repeat on an NVIDIA card too" },
-      { "state": "next", "pt": "Prédios, ruas e plantas da imagem, a parte maior", "en": "The picture's buildings, streets and plants, the largest part" },
-      { "state": "next", "pt": "Entregar a quem joga, quando estiver boa o suficiente", "en": "Hand it to players, once it is good enough" }
+      { "state": "done", "pt": "Guardar a cena na placa e desenhar cada mapa de sombra com poucas ordens do processador", "en": "Keep the scene on the card and draw each shadow map with few orders from the processor" },
+      { "state": "done", "pt": "Repetir em uma placa NVIDIA também os objetos que se repetem", "en": "Repeat the objects that repeat on an NVIDIA card too" },
+      { "state": "now", "pt": "Plantas e árvores que balançam no vento: já desenhadas por nós nas duas marcas, faltam os acertos que a revisão pediu", "en": "Plants and trees that move in the wind: already drawn by us on both brands, the corrections the review asked for are missing" },
+      { "state": "next", "pt": "Jogar 40 minutos seguidos sem erro, em uma AMD e em uma NVIDIA", "en": "Play 40 minutes in a row without an error, on an AMD card and on an NVIDIA card" },
+      { "state": "next", "pt": "Entregar as sombras do sol a quem joga, na 0.2.0", "en": "Hand the sun's shadows to players, in 0.2.0" },
+      { "state": "next", "pt": "Prédios, ruas e plantas da imagem, a parte maior", "en": "The picture's buildings, streets and plants, the largest part" }
     ]
   }
 }

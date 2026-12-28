@@ -38,7 +38,7 @@ export const pt: Content = {
     news: { title: 'Novidades da versão', all: 'Ver todas as versões' },
     native: {
       title: 'Renderização nativa, em construção',
-      text: 'Hoje o processador do seu PC traduz os pedidos de imagem do jogo, em todos os quadros. Estamos trocando esse tradutor, parte por parte, por um motor feito para PC. Ainda está em testes e vem desligado para quem joga.',
+      text: 'Hoje o processador do seu PC traduz os pedidos de imagem do jogo, em todos os quadros. Estamos trocando esse tradutor, parte por parte, por um motor feito para PC. Ainda está em testes. A primeira parte, as sombras do sol, é o plano da próxima versão, a 0.2.0.',
       more: 'Ver o que já provamos',
     },
     next: { title: 'O que vem na versão', intro: 'A ideia é lançar uma versão a cada 3 ou 4 dias, com algo novo sempre que der. O trabalho principal da equipe agora é a renderização nativa. Nada aqui tem data marcada: cada parte sai quando passar nos testes.' },
@@ -46,7 +46,7 @@ export const pt: Content = {
       title: 'O PC de que você precisa',
       rows: [
         ['Sistema', 'Windows 10 ou 11, 64 bits'],
-        ['Placa de vídeo', 'Com ray tracing e 6 GB ou mais: RTX 20 ou mais nova, RX 6000 ou mais nova. Em Intel Arc, ninguém testou ainda.'],
+        ['Placa de vídeo', 'Com ray tracing e 6 GB ou mais: RTX 20 ou mais nova, RX 6000 ou mais nova. Ainda não recomendamos Intel Arc: em uma B580, a imagem saiu quase toda branca e a placa caiu.'],
         ['Memória RAM', '16 GB. Recomendamos 32 GB.'],
         ['Espaço', '15 GB livres em um SSD, além do jogo'],
         ['O jogo', 'A sua própria cópia'],
@@ -145,8 +145,8 @@ export const pt: Content = {
       items: [
         { solved: true, title: 'Lemos a cena certo', text: 'Em 868 quadros conferidos, em duas vistas, a nossa leitura dos objetos bateu com a do jogo. Ela cobre 131 de 149 desenhos em uma vista e 229 de 268 na outra.' },
         { solved: true, title: 'Cada objeto custa dez vezes menos', text: '4,5 microssegundos do processador, contra 47 a 53 no caminho de hoje, em uma cena pesada. Medimos só na placa AMD.' },
-        { solved: true, title: 'A nossa sombra entrou no lugar da do jogo', text: 'O jogo deixou de desenhar os objetos soltos mais simples nos quatro mapas de sombra do sol, e nós desenhamos no lugar dele. Na cena pesada, os quatro mapas saíram iguais. Comparando só os objetos, as 41 comparações das duas cenas bateram até o último dígito, e um erro posto de propósito foi acusado todas as vezes. Se o nosso desenho falha, o jogo volta a desenhar no mesmo quadro. Na cena leve, 1 de 16 mapas ainda saiu diferente.' },
-        { solved: false, title: 'Isso ainda não virou FPS', text: 'O trabalho do processador nessas listas caiu de 4,9 para 2,7 ms por quadro na cena pesada, e de 3,1 para 2,2 na leve, somando as threads. Mas não há ganho de FPS provado: esses objetos são a parte menor da sombra. E a sombra tem um teto. Sem nenhuma sombra do sol, o quadro ficou só 1,4 a 1,6 ms mais curto com o Ryzen 7 5700X. Com a RTX 3060, a placa já era o limite.' },
+        { solved: true, title: 'A nossa sombra entrou no lugar da do jogo', text: 'O jogo deixou de desenhar os objetos soltos mais simples nos quatro mapas de sombra do sol, e nós desenhamos no lugar dele. Na cena pesada, os quatro mapas saíram iguais. Comparando só os objetos, as 41 comparações das duas cenas bateram até o último dígito, e um erro posto de propósito foi acusado todas as vezes. Se o nosso desenho falha, o jogo volta a desenhar no mesmo quadro. Hoje as duas cenas saem iguais, em uma RX 9060 XT e em uma RTX 3060.' },
+        { solved: false, title: 'O ganho ainda é pequeno', text: 'Com quase toda a sombra do sol desenhada por nós, em um PC com Ryzen 7 5700X e RX 9060 XT, as threads que a preparam foram de 23,9 para 14,5 ms por quadro, somando todas. O quadro ficou 0,4 ms mais curto em uma cena leve, de 18,2 ms, e 0,8 em uma pesada, de 22,1. Foi uma partida só, e falta repetir. No notebook com RTX 3060, as threads trabalharam 10,7 ms a menos, mas o quadro não mudou: a placa já era o limite. E a sombra tem um teto. Sem nenhuma sombra do sol, o quadro ficaria só 1,85 ms mais curto na cena pesada.' },
       ],
       steps: 'Os passos da fase 2',
       states: { done: 'feito', now: 'agora', next: 'depois' },
@@ -216,7 +216,7 @@ export const pt: Content = {
       steps: [
         { title: 'Nasce desligada', text: 'Toda novidade começa atrás de um interruptor. Se der errado, desliga.' },
         { title: 'É comparada', text: 'Ligada contra desligada, no mesmo lugar do jogo, olhando FPS, travadas e a imagem.' },
-        { title: 'Roda em duas marcas', text: 'Pelo menos uma placa AMD e uma NVIDIA, antes de sair.' },
+        { title: 'Roda em duas marcas', text: 'Pelo menos uma placa AMD e uma NVIDIA, antes de sair. Se uma versão for exceção, as notas dizem.' },
         { title: 'Sai, ou volta', text: 'O que piora FPS ou estabilidade fica de fora. O que não deu para testar é dito nas notas.' },
       ],
       tasks: 'tarefas do projeto prontas, de um total de',
@@ -225,7 +225,7 @@ export const pt: Content = {
     faq: {
       title: 'Perguntas frequentes',
       items: [
-        { q: 'Vai rodar na minha placa?', a: 'Ela precisa ter ray tracing e 6 GB ou mais: RTX 20 ou mais nova, RX 6000 ou mais nova. Os nossos testes são em uma RX 9060 XT e em uma RTX 3060 de notebook. Em placas Intel, ninguém testou ainda.' },
+        { q: 'Vai rodar na minha placa?', a: 'Ela precisa ter ray tracing e 6 GB ou mais: RTX 20 ou mais nova, RX 6000 ou mais nova. Os nossos testes são em uma RX 9060 XT e em uma RTX 3060 de notebook. Ainda não recomendamos Intel Arc: em uma B580, a imagem saiu quase toda branca e a placa caiu. Estamos procurando a causa com a ajuda de quem testou.' },
         { q: 'Por que a primeira abertura demora tanto?', a: 'O Porto está traduzindo os shaders do jogo para a sua placa. Isso é feito uma vez e fica guardado. Algumas versões novas pedem para refazer, e as notas avisam.' },
         { q: 'O jogo fechou sozinho. E agora?', a: 'Abra o launcher, vá em Configurações, aperte Salvar logs e mande o arquivo no Discord. Já corrigimos uma causa de queda em placas AMD, mas há outras: em algumas, a placa ainda pode cair, ao entrar no mundo ou jogando.' },
         { q: 'Posso usar geração de quadros para chegar a 30 FPS?', a: 'Pode, mas o resultado não é bom: a imagem fica mais fluida e o comando continua lento. Ela funciona melhor quando o jogo já passa de 30.' },
