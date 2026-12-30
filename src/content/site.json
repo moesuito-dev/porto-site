@@ -2,6 +2,19 @@
   "//": "What a new version does not bring by itself. `npm run version:check` says what is missing here. README.md, 'A new version'.",
   "highlights": [
     {
+      "version": "0.1.14-beta",
+      "pt": [
+        { "title": "A memória da placa não enche mais por nossa causa", "text": "Em placas AMD que caíram nos últimos 15 dias, a 0.1.13 pegava memória da placa e não devolvia: mais de 600 MB em 20 minutos em uma RX 6600. Está consertado." },
+        { "title": "O Porto não muda mais sozinho o que você escolheu", "text": "Com pouca memória na placa, ele baixava o upscaler e o gerador de quadros no meio do jogo. Agora só avisa, e quem decide é você." },
+        { "title": "Aviso de memória cheia", "text": "Uma mensagem pequena no canto diz o que baixar, no máximo uma vez a cada 10 minutos. Dá para desligar no F10." }
+      ],
+      "en": [
+        { "title": "The card's memory no longer fills because of us", "text": "On AMD cards that were lost in the last 15 days, 0.1.13 took memory of the card and did not give it back: over 600 MB in 20 minutes on an RX 6600. It is mended." },
+        { "title": "Porto no longer changes by itself what you chose", "text": "With little memory left on the card, it lowered the upscaler and the frame generator in the middle of play. Now it only tells you, and the choice is yours." },
+        { "title": "A notice when the memory is full", "text": "A small message in a corner says what to lower, once in 10 minutes at most. You can turn it off in F10." }
+      ]
+    },
+    {
       "version": "0.1.13-beta",
       "pt": [
         { "title": "O mapa abre com a memória cheia", "text": "Em placas com menos de 10 GB, o Porto abre espaço para o mapa e depois devolve. Em uma RTX 3060 de 6 GB, 6 de 6 mapas abriram em até 1 segundo." },
@@ -38,17 +51,17 @@
     {
       "version": "0.2.0",
       "pt": [
-        { "title": "Sombras do sol nativas", "text": "A primeira parte da imagem desenhada direto pelo Porto, sem o tradutor. Já funciona nos nossos testes em AMD e NVIDIA. Faltam acertos da revisão e partidas longas nas duas marcas." },
+        { "title": "Sombras do sol nativas", "text": "A primeira parte da imagem desenhada direto pelo Porto, sem o tradutor. A imagem já saiu igual nos nossos testes em AMD e NVIDIA. Em uma RTX 3060, porém, a placa parou em partidas longas: o conserto está escrito e em prova." },
         { "title": "Com opção para desligar", "text": "Ficará em Gráficos, no F10 e no launcher. Se algo nosso falhar, as sombras voltam a ser do jogo." }
       ],
       "en": [
-        { "title": "Native sun shadows", "text": "The first part of the picture that Porto draws directly, without the translator. It already works in our tests on AMD and NVIDIA. What is missing is the review's corrections and long runs on both brands." },
+        { "title": "Native sun shadows", "text": "The first part of the picture that Porto draws directly, without the translator. The picture already came out equal in our tests on AMD and NVIDIA. On an RTX 3060, though, the card stopped in long runs: the mend is written and being proven." },
         { "title": "With a way to turn it off", "text": "It will be in Graphics, in F10 and in the launcher. If something of ours fails, the shadows go back to the game." }
       ]
     }
   ],
   "native": {
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "steps": [
       { "state": "done", "pt": "Medir quanto a sombra do sol custa", "en": "Measure what the sun's shadows cost" },
       { "state": "done", "pt": "Ler os objetos da cena como o jogo lê", "en": "Read the scene's objects as the game does" },
